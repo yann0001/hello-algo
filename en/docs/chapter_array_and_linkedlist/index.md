@@ -1,9 +1,9 @@
-# Arrays and Linked Lists
+# Arrays and linked lists
 
-![Arrays and Linked Lists](../assets/covers/chapter_array_and_linkedlist.jpg)
+![Arrays and linked lists](../assets/covers/chapter_array_and_linkedlist.jpg)
 
 !!! abstract
 
-    The world of data structures is like a solid brick wall.
+    The bricks of an array are neatly arranged, each pressed against the next.
 
-    The bricks of an array are neatly aligned, each pressed tightly against the next. The bricks of a linked list are scattered about, with connecting vines weaving freely through the gaps between them.
+    The bricks of a linked list lie scattered, joined by vines across the gaps between them.

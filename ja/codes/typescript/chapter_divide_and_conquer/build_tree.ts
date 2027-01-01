@@ -7,7 +7,7 @@
 import { printTree } from '../modules/PrintUtil';
 import { TreeNode } from '../modules/TreeNode';
 
-/* 二分木を構築：分割統治 */
+/* 二分木の構築：分割統治法 */
 function dfs(
     preorder: number[],
     inorderMap: Map<number, number>,
@@ -15,11 +15,11 @@ function dfs(
     l: number,
     r: number
 ): TreeNode | null {
-    // 部分木区間が空なら終了する
+    // 部分木の区間が空なら終了する
     if (r - l < 0) return null;
-    // ルートノードを初期化する
+    // 根ノードを初期化する
     const root: TreeNode = new TreeNode(preorder[i]);
-    // m を求めて左右部分木を分割する
+    // m を調べて左右の部分木を分ける
     const m = inorderMap.get(preorder[i]);
     // 部分問題：左部分木を構築する
     root.left = dfs(preorder, inorderMap, i + 1, l, m - 1);
@@ -29,9 +29,9 @@ function dfs(
     return root;
 }
 
-/* 二分木を構築 */
+/* 二分木の構築 */
 function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
-    // inorder の要素からインデックスへの対応を格納するハッシュテーブルを初期化する
+    // ハッシュ表を初期化し、inorder の各要素に対応するインデックスを格納する
     let inorderMap = new Map<number, number>();
     for (let i = 0; i < inorder.length; i++) {
         inorderMap.set(inorder[i], i);
@@ -40,11 +40,11 @@ function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
     return root;
 }
 
-/* Driver Code */
+/* 実行例 */
 const preorder = [3, 9, 2, 1, 7];
 const inorder = [9, 3, 1, 2, 7];
-console.log('前順走査 = ' + JSON.stringify(preorder));
-console.log('中順走査 = ' + JSON.stringify(inorder));
+console.log('行きがけ順 = ' + JSON.stringify(preorder));
+console.log('通りがけ順 = ' + JSON.stringify(inorder));
 const root = buildTree(preorder, inorder);
 console.log('構築した二分木：');
 printTree(root);

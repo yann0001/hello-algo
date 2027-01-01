@@ -1,86 +1,86 @@
 # Exercises
 
-## Concept Review
+## Check your understanding
 
-### Data Relationships in Everyday Situations
+### Data relationships in everyday situations
 
-Based on the relationships among the data, choose one of "linear structure," "tree structure," and "network structure" for each situation below, and explain why:
-
-<!-- numbered-subquestions -->
-
-1. Students stand in a line; we consider only each student's immediate neighbors in front of and behind them.
-2. A school is organized in levels: "school → grade → class."
-3. City roads connect many intersections. One intersection may lead to several others, and the roads may form cycles.
-
-??? success "Answer"
-
-    1. This is a linear structure. Except for the first and last students, each person is adjacent to exactly one person in front and one behind, so the relationships extend along a single line.
-
-    2. This is a tree structure. Each class belongs to one grade, and each grade belongs to the school, so the relationships form levels from top to bottom.
-
-    3. This is a network structure. An intersection can connect to several other intersections, and the routes can form cycles, so they cannot be arranged in a single order or a strict hierarchy.
-
-        To identify a structure, first examine the relationships among the elements rather than how much space it uses in memory.
-
-### Storing a Logical Order in Memory
-
-Consider two simplified memory layouts for storing the logical order `A → B → C`:
-
-- Layout A: `A, B, C` are stored in memory cells numbered `20, 21, 22`, respectively.
-- Layout B: `A, B, C` are stored in memory cells numbered `20, 7, 31`, respectively. `A` records the location of `B`, and `B` records the location of `C`.
+For each scenario, examine the relationships between elements. Choose a linear, tree, or network structure and explain your reasoning.
 
 <!-- numbered-subquestions -->
 
-1. Which layout uses contiguous-space storage, and which uses dispersed-space storage?
-2. Which layout is more like an array, and which is more like a linked list?
-3. The memory-cell numbers in Layout B are not in increasing order. Why can it still represent the logical order `A → B → C`?
+1. Students stand in a single line. Each student cares only about the people immediately in front of and behind them.
+2. A school is organized into levels: school → grade → class.
+3. City streets connect intersections. One intersection can lead to several others, and routes may form cycles.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. Layout A uses consecutive memory cells, so it uses contiguous-space storage. The nodes in Layout B are scattered across different locations, so it uses dispersed-space storage.
+    1. The line is a linear structure. Except at the two ends, each student has one neighbor in front and one behind, so the relationships form a single sequence.
 
-    2. Layout A is more like an array, and Layout B is more like a linked list.
+    2. The school has a tree structure. Each class belongs to one grade, and each grade belongs to the school, forming a hierarchy from top to bottom.
 
-    3. The logical order is determined by the links recorded between nodes, not by the numerical order of the memory-cell numbers.
-        The location stored by `A` leads to `B`, and the location stored by `B` then leads to `C`, so `A, B, C` can still be visited in order.
+    3. The streets form a network. An intersection can connect to several others, and routes can form cycles, so the relationships do not fit a single sequence or a strict hierarchy.
 
-        This also shows that logical structure and physical structure are two different ways of viewing the same data.
+        To identify a structure, first examine how the elements relate to one another. How much memory they occupy is a separate question.
 
-### Data Types and Structures in Homework Records
+### How is logical order represented in memory?
 
-A study group records, in seating order, whether each of four students submitted their homework:
+Consider two simplified memory layouts that represent the logical order `A → B → C`.
+
+- Layout A stores `A, B, C` in memory cells `20, 21, 22`, respectively.
+- Layout B stores `A, B, C` in memory cells `20, 7, 31`, respectively. In addition, `A` records the location of `B`, and `B` records the location of `C`.
+
+<!-- numbered-subquestions -->
+
+1. Which layout uses contiguous storage? Which uses noncontiguous storage?
+2. Which layout more closely resembles an array, and which a linked list?
+3. The memory cell numbers in layout B are out of order. How can they still represent the logical order `A → B → C`?
+
+??? success "Sample answer"
+
+    1. Layout A uses consecutive memory cells, so its storage is contiguous. The nodes in layout B occupy scattered locations, so its storage is noncontiguous.
+
+    2. Layout A more closely resembles an array, and layout B a linked list.
+
+    3. The links recorded between nodes determine their logical order, regardless of the numerical order of the memory cells.
+        The location stored in `A` leads to `B`, and the location stored in `B` leads to `C`. You can therefore still visit `A, B, C` in order.
+
+        Logical and physical structure thus describe two different aspects of the same data.
+
+### Data types and structures in a homework record
+
+A study group records whether four students turned in their homework, in seating order, and obtains the following:
 
 `[true, false, true, true]`
 
 <!-- numbered-subquestions -->
 
-1. Which basic data type is suitable for each element?
-2. The four elements are arranged in a line by seating order. What logical structure does this use?
-3. Suppose the group later records each student's homework score as `[90, 0, 85, 100]`. Does this change the data's "content type" or its "organization"? Explain why.
+1. Which basic data type suits each element?
+2. What logical structure do the four elements form when arranged in seating order?
+3. Suppose the group switches to recording each student's homework score, `[90, 0, 85, 100]`. Does this change the type of data or the way it is organized? Explain.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. Each element represents only "yes" or "no," so the Boolean type `bool` is suitable.
+    1. Each element represents only yes or no, so the Boolean type `bool` is a good fit.
 
-    2. The elements are arranged in seating order, forming a linear structure that can be stored in an array.
+    2. The elements form a linear structure in seating order and can be stored in an array.
 
-    3. The content type changes: the elements change from Boolean values to integers. The organization does not change.
-        The data is still arranged in a line by seating order and can still be stored in an array, which is a linear structure.
+    3. The type of data changes from Boolean values to integers. The organization stays the same:
+        the values still form a sequence in seating order, so an array is still a suitable linear structure.
 
-        A basic data type describes "what is stored," while a data structure describes "how the data is organized."
+        A basic data type describes what is stored. A data structure describes how the data is organized.
 
-## Programming Exercises
+## Programming exercises
 
-### Count the 1s in a Binary Representation
+### Count the ones in a binary representation
 
-Given a non-negative integer `n`, count the number of 1s in its binary representation.
+Given a nonnegative integer `n`, count the ones in its binary representation.
 
-Use bitwise operations. Do not convert the binary representation to a string or use a built-in function that directly counts 1s.
+Use bitwise operations. Do not convert the number to a binary string or use a built-in function that counts ones directly.
 
 ??? tip "Hints"
 
-    1. n & 1 extracts the rightmost bit of n, which tells you whether that bit is 1
-    2. Shifting right by one discards the current rightmost bit; most languages use the operator >>
-    3. After implementing the method that checks and shifts one bit at a time, observe that n & (n - 1) turns the rightmost 1 in n into 0
+    1. Use n & 1 to extract the rightmost bit of n and check whether it is 1.
+    2. Shifting right by one discards the current rightmost bit. Most languages use the >> operator.
+    3. After implementing the method that checks each bit and shifts right, observe what n & (n - 1) does: it clears the rightmost 1 in n.
 
 [LeetCode](https://leetcode.com/problems/number-of-1-bits/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }

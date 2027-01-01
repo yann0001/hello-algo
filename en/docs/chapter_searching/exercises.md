@@ -1,96 +1,95 @@
 # Exercises
 
-## Concept Review
+## Check your understanding
 
-### How Binary Search Narrows the Search Interval
+### How binary search narrows the search interval
 
 Search for 16 in the sorted array `[2, 5, 8, 12, 16, 23, 38]`.
-Use the closed interval `[i, j]` and calculate the midpoint as
-$m=i+(j-i)/2$, rounded down.
+Use the closed interval `[i, j]` and compute the midpoint as
+$m=i+(j-i)/2$ (round down).
 
-For each round, write `(i, j, m)`, the middle element, and how the interval is narrowed next,
-until the target is found.
+For each iteration, give `(i, j, m)`, the element at the midpoint, and how you narrow the interval next.
+Continue until you find the target.
 
-??? success "Answer"
+??? success "Sample answer"
 
     The search proceeds as follows:
 
-    | Round | `(i, j, m)` | Middle element | Next step |
+    | Iteration | `(i, j, m)` | Midpoint element | Next step |
     | --- | --- | --- | --- |
-    | 1 | `(0, 6, 3)` | 12 | `12 < 16`, set `i = 4` |
-    | 2 | `(4, 6, 5)` | 23 | `23 > 16`, set `j = 4` |
-    | 3 | `(4, 4, 4)` | 16 | Target found; return index 4 |
+    | 1 | `(0, 6, 3)` | 12 | Since `12 < 16`, set `i = 4` |
+    | 2 | `(4, 6, 5)` | 23 | Since `23 > 16`, set `j = 4` |
+    | 3 | `(4, 4, 4)` | 16 | Found the target. Return index 4 |
 
-    Because the array is sorted, when the middle value is smaller than the target, the middle and everything to its left can be excluded.
-    When the middle value is greater than the target, the middle and everything to its right can be excluded.
+    Because the array is sorted, if the midpoint value is less than the target, you can rule out the midpoint and everything to its left.
+    If the midpoint value is greater than the target, you can rule out the midpoint and everything to its right.
 
-### Left and Right Boundaries of Duplicate Elements
+### Left and right boundaries of a repeated value
 
 Search for the number 2 in the array `[1, 2, 2, 2, 4, 6]`.
-A student uses binary search, returns immediately after finding the target at index 2, and says,
-"Index 2 is the left boundary of the number 2."
+A student uses binary search, finds the target at index 2, and returns immediately, saying,
+“Index 2 is the left boundary of the value 2.”
 
 <!-- numbered-subquestions -->
 
-1. Is the student's statement correct? What are the left and right boundaries of 2? Explain why.
-2. When searching for the left boundary, if the middle element equals the target, which side should be searched next?
-3. When searching for the right boundary, which side should be searched next? State only the direction; you do not need to write the complete search process.
+1. Is the student correct? What are the left and right boundaries of the value 2? Explain your reasoning.
+2. When searching for the left boundary, which side should you search next if the midpoint element equals the target?
+3. Which side should you search for the right boundary? Just give the directions. You do not need to trace the entire search.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. The student's statement is incorrect. Returning as soon as a 2 is found guarantees only that some occurrence of 2 was found, not the leftmost or rightmost one.
-        Here, the left boundary is index 1 and the right boundary is index 3.
+    1. The student is incorrect. Returning as soon as you find a 2 guarantees only that you have found one occurrence. It may be neither the leftmost nor the rightmost.
+        Here the left boundary is index 1, and the right boundary is index 3.
 
-    2. When searching for the left boundary, continue searching on the left even if the middle element equals 2.
+    2. To find the left boundary, keep searching to the left even if the midpoint element equals 2.
         For example, with a closed interval, set `j = m - 1`.
 
-    3. When searching for the right boundary, continue searching on the right after the middle element equals 2.
+    3. To find the right boundary, keep searching to the right when the midpoint element equals 2.
         For example, set `i = m + 1`.
 
-### Choosing a Search Method for Different Data
+### Choosing a search method
 
-For each situation below, choose an appropriate method from "linear search," "binary search," and "hash table," and explain why:
+For each of the following scenarios, choose linear search, binary search, or a hash table. Explain your choice.
 
 <!-- numbered-subquestions -->
 
-1. Repeatedly search among $10^7$ integers that are already sorted and never change, without building any additional data structure.
-2. Repeatedly test whether a key exists in a collection with frequent insertions and deletions. The collection need not remain sorted, and no range searches are needed.
-3. Search an unsorted array for a value only once.
+1. Search repeatedly among $10^7$ sorted integers that will never change, without building an additional data structure.
+2. Repeatedly check whether a key exists in a dataset with frequent insertions and deletions. You do not need to keep the data sorted or perform range searches.
+3. Search for a value just once in an unsorted array.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. Binary search: the data is sorted and static, so searching takes $O(\log n)$ time without extra space.
-    2. Hash table: when the hash function distributes keys fairly evenly among the buckets, insertion, deletion, and lookup by key all take $O(1)$ time on average.
-    3. Scan directly from beginning to end. When searching only once, sorting the array or building a hash table still requires processing the entire array first,
-        so neither reduces the total work for this single task.
+    1. Binary search. The data is sorted and static, so a search takes $O(\log n)$ time and needs no additional storage for the data.
+    2. Hash table. When the hash function distributes keys fairly evenly across buckets, insertion, deletion, and lookup by key all take $O(1)$ time on average.
+    3. Scan the array from start to finish. For a single search, sorting or building a hash table requires processing the entire array first,
+        so neither reduces the total work for this task.
 
-        The choice depends on whether the data is sorted, whether an additional structure is allowed, how many searches are needed, and which operations must be supported.
+        The choice depends on whether the data is sorted, whether you can build an additional structure, how many queries you expect, and which operations you need.
 
-## Programming Exercises
+## Programming exercises
 
-### Binary Search in a Sorted Array
+### Binary search in a sorted array
 
-Given an integer array `nums` in strictly increasing order and a target value `target`, use binary search to find `target`. If it exists, return its array index; otherwise, return -1.
+Given a strictly increasing array of integers `nums` and a target value `target`, use binary search to find `target`. Return its index if it is present or -1 if it is absent.
 
 ??? tip "Hints"
 
-    1. The initial interval is left = 0 and right = n - 1; it is nonempty while left <= right
-    2. Calculate the midpoint with mid = left + (right - left) // 2
-    3. If `nums[mid]` is less than `target`, move the left boundary to `mid + 1`; if `nums[mid]` is greater than `target`, move the right boundary to `mid - 1`; if they are equal, return immediately
+    1. Start with left = 0 and right = n - 1. The interval is nonempty as long as left <= right.
+    2. Compute the midpoint with mid = left + (right - left) // 2.
+    3. If `nums[mid]` is less than `target`, move the left boundary to `mid + 1`. If `nums[mid]` is greater than `target`, move the right boundary to `mid - 1`. Return immediately on a match.
 
 [LeetCode](https://leetcode.com/problems/binary-search/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }
 
-### Insertion Point in a Sorted Array
+### Finding an insertion point in a sorted array
 
-You are given an integer array `nums` in strictly increasing order and a target value `target`.
+You are given a strictly increasing array of integers `nums` and a target value `target`.
 
-Return the index of `target` if it is already in the array. Otherwise, return the insertion point at which `target` can be inserted while keeping the array in strictly increasing order.
-The insertion point may be 0 or may equal the array's length. Use binary search.
+If `target` is already in the array, return its index. Otherwise, return the position where you could insert `target` and keep the array strictly increasing. The answer can range from 0 to the length of the array, inclusive. Use binary search.
 
 ??? tip "Hints"
 
-    1. The answer may be 0 or the array length n
-    2. With a closed interval, if `nums[mid]` is greater than or equal to `target`, set `right = mid - 1` and continue checking farther left; otherwise, set `left = mid + 1`
-    3. When the loop ends, left is the insertion point
+    1. The answer can be 0 or the array length n.
+    2. With a closed interval, if `nums[mid]` is greater than or equal to `target`, set `right = mid - 1` to keep checking positions to the left. Otherwise, set `left = mid + 1`.
+    3. When the loop ends, left is the insertion point.
 
 [LeetCode](https://leetcode.com/problems/search-insert-position/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }

@@ -37,22 +37,23 @@ def rot_hash(key: str) -> int:
     hash = 0
     modulus = 1000000007
     for c in key:
-        hash = (hash << 4) ^ (hash >> 28) ^ ord(c)
-    return hash % modulus
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+        hash = (hash ^ ord(c)) % modulus
+    return hash
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello アルゴリズム"
+    key = "Hello Algo"
 
     hash = add_hash(key)
-    print(f"加算ハッシュ値は {hash}")
+    print(f"加算ハッシュの値は {hash}")
 
     hash = mul_hash(key)
-    print(f"乗算ハッシュ値は {hash}")
+    print(f"乗算ハッシュの値は {hash}")
 
     hash = xor_hash(key)
-    print(f"XOR ハッシュ値は {hash}")
+    print(f"XOR ハッシュの値は {hash}")
 
     hash = rot_hash(key)
-    print(f"回転ハッシュ値は {hash}")
+    print(f"回転ハッシュの値は {hash}")

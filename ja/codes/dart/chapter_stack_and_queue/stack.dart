@@ -5,11 +5,11 @@
  */
 
 void main() {
-  /* スタックを初期化 */
-  // Dart には組み込みのスタッククラスがないため、List をスタックとして使える
+  /* スタックを初期化する */
+  // Dart には組み込みのスタッククラスがないので、List をスタックとして使える
   final List<int> stack = [];
 
-  /* 要素をプッシュ */
+  /* 要素をプッシュする */
   stack.add(1);
   stack.add(3);
   stack.add(2);
@@ -17,19 +17,19 @@ void main() {
   stack.add(4);
   print("スタック stack = $stack");
 
-  /* スタックトップの要素にアクセス */
+  /* スタックのトップを参照する */
   final int peek = stack.last;
-  print("スタックトップの要素 peek = $peek");
+  print("スタックのトップの要素 peek = $peek");
 
-  /* 要素をポップ */
+  /* 要素をポップする */
   final int pop = stack.removeLast();
-  print("ポップした要素 pop = $pop ，ポップ後の stack = $stack");
+  print("ポップした要素 pop = $pop 、ポップ後の stack = $stack");
 
-  /* スタックの長さを取得 */
+  /* スタックの要素数を取得する */
   final int size = stack.length;
-  print("スタックの長さ size = $size");
+  print("スタックの要素数 size = $size");
 
-  /* 空かどうかを判定 */
+  /* 空かどうかを判定する */
   final bool isEmpty = stack.isEmpty;
-  print("スタックが空かどうか = $isEmpty");
+  print("スタックは空か = $isEmpty");
 }

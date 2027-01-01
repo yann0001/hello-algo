@@ -9,11 +9,11 @@ use hello_algo_rust::include::{print_util, ListNode};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* 連結リストベースのスタック */
+/* 連結リストを使ったスタック */
 #[allow(dead_code)]
 pub struct LinkedListStack<T> {
-    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // 先頭ノードをスタックトップとする
-    stk_size: usize,                              // スタックの長さ
+    stack_peek: Option<Rc<RefCell<ListNode<T>>>>, // 先頭ノードをスタックのトップとする
+    stk_size: usize,                              // スタックの要素数
 }
 
 impl<T: Copy> LinkedListStack<T> {
@@ -24,17 +24,17 @@ impl<T: Copy> LinkedListStack<T> {
         }
     }
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     pub fn size(&self) -> usize {
         return self.stk_size;
     }
 
-    /* スタックが空かどうかを判定 */
+    /* スタックが空かどうかを判定する */
     pub fn is_empty(&self) -> bool {
         return self.size() == 0;
     }
 
-    /* プッシュ */
+    /* プッシュする */
     pub fn push(&mut self, num: T) {
         let node = ListNode::new(num);
         node.borrow_mut().next = self.stack_peek.take();
@@ -42,7 +42,7 @@ impl<T: Copy> LinkedListStack<T> {
         self.stk_size += 1;
     }
 
-    /* ポップ */
+    /* ポップする */
     pub fn pop(&mut self) -> Option<T> {
         self.stack_peek.take().map(|old_head| {
             self.stack_peek = old_head.borrow_mut().next.take();
@@ -52,12 +52,12 @@ impl<T: Copy> LinkedListStack<T> {
         })
     }
 
-    /* スタックトップの要素にアクセス */
+    /* スタックのトップのノードを参照する */
     pub fn peek(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.stack_peek.as_ref()
     }
 
-    /* List を Array に変換して返す */
+    /* 連結リストを Vec に変換して返す */
     pub fn to_array(&self) -> Vec<T> {
         fn _to_array<T: Sized + Copy>(head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
             if let Some(node) = head {
@@ -72,12 +72,12 @@ impl<T: Copy> LinkedListStack<T> {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fn main() {
-    /* スタックを初期化 */
+    /* スタックを初期化する */
     let mut stack = LinkedListStack::new();
 
-    /* 要素をプッシュ */
+    /* 要素をプッシュする */
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -86,20 +86,20 @@ fn main() {
     print!("スタック stack = ");
     print_util::print_array(&stack.to_array());
 
-    /* スタックトップの要素にアクセス */
+    /* スタックのトップを参照する */
     let peek = stack.peek().unwrap().borrow().val;
-    print!("\nスタックトップ要素 peek = {}", peek);
+    print!("\nスタックのトップの要素 peek = {}", peek);
 
-    /* 要素をポップ */
+    /* 要素をポップする */
     let pop = stack.pop().unwrap();
-    print!("\n取り出した要素 pop = {}、取り出し後 stack = ", pop);
+    print!("\nポップした要素 pop = {}、ポップ後の stack = ", pop);
     print_util::print_array(&stack.to_array());
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     let size = stack.size();
-    print!("\nスタックの長さ size = {}", size);
+    print!("\nスタックの要素数 size = {}", size);
 
-    /* 空かどうかを判定 */
+    /* 空かどうかを判定する */
     let is_empty = stack.is_empty();
-    print!("\nスタックが空かどうか = {}", is_empty);
+    print!("\nスタックは空か = {}", is_empty);
 }

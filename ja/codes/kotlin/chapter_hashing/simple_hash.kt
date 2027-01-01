@@ -33,32 +33,32 @@ fun xorHash(key: String): Int {
     for (c in key.toCharArray()) {
         hash = hash xor c.code
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
 /* 回転ハッシュ */
 fun rotHash(key: String): Int {
-    var hash = 0L
-    val MODULUS = 1000000007
+    var hash = 0u
+    val MODULUS = 1000000007u
     for (c in key.toCharArray()) {
-        hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+        hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
     }
     return hash.toInt()
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
-    val key = "Hello アルゴリズム"
+    val key = "Hello Algo"
 
     var hash = addHash(key)
-    println("加算ハッシュ値は $hash")
+    println("加算ハッシュの値は $hash")
 
     hash = mulHash(key)
-    println("乗算ハッシュ値は $hash")
+    println("乗算ハッシュの値は $hash")
 
     hash = xorHash(key)
-    println("XORハッシュ値は $hash")
+    println("XOR ハッシュの値は $hash")
 
     hash = rotHash(key)
-    println("回転ハッシュ値は $hash")
+    println("回転ハッシュの値は $hash")
 }

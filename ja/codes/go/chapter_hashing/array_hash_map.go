@@ -6,20 +6,20 @@ package chapter_hashing
 
 import "fmt"
 
-/* キーと値の組 */
+/* キーと値のペア */
 type pair struct {
 	key int
 	val string
 }
 
-/* 配列ベースのハッシュテーブル */
+/* 配列で実装したハッシュ表 */
 type arrayHashMap struct {
 	buckets []*pair
 }
 
-/* ハッシュテーブルを初期化 */
+/* ハッシュ表を初期化する */
 func newArrayHashMap() *arrayHashMap {
-	// 100 個のバケットを含む配列を初期化
+	// 100 個のバケットを持つ配列を初期化する
 	buckets := make([]*pair, 100)
 	return &arrayHashMap{buckets: buckets}
 }
@@ -30,7 +30,7 @@ func (a *arrayHashMap) hashFunc(key int) int {
 	return index
 }
 
-/* 検索操作 */
+/* 検索 */
 func (a *arrayHashMap) get(key int) string {
 	index := a.hashFunc(key)
 	pair := a.buckets[index]
@@ -40,21 +40,21 @@ func (a *arrayHashMap) get(key int) string {
 	return pair.val
 }
 
-/* 追加操作 */
+/* 追加 */
 func (a *arrayHashMap) put(key int, val string) {
 	pair := &pair{key: key, val: val}
 	index := a.hashFunc(key)
 	a.buckets[index] = pair
 }
 
-/* 削除操作 */
+/* 削除 */
 func (a *arrayHashMap) remove(key int) {
 	index := a.hashFunc(key)
-	// nil に設定し、削除を表す
+	// nil を代入して削除する
 	a.buckets[index] = nil
 }
 
-/* すべてのキーのペアを取得する */
+/* キーと値のペアをすべて取得する */
 func (a *arrayHashMap) pairSet() []*pair {
 	var pairs []*pair
 	for _, pair := range a.buckets {
@@ -65,7 +65,7 @@ func (a *arrayHashMap) pairSet() []*pair {
 	return pairs
 }
 
-/* すべてのキーを取得 */
+/* すべてのキーを取得する */
 func (a *arrayHashMap) keySet() []int {
 	var keys []int
 	for _, pair := range a.buckets {
@@ -76,7 +76,7 @@ func (a *arrayHashMap) keySet() []int {
 	return keys
 }
 
-/* すべての値を取得 */
+/* すべての値を取得する */
 func (a *arrayHashMap) valueSet() []string {
 	var values []string
 	for _, pair := range a.buckets {
@@ -87,7 +87,7 @@ func (a *arrayHashMap) valueSet() []string {
 	return values
 }
 
-/* ハッシュテーブルを出力 */
+/* ハッシュ表を表示する */
 func (a *arrayHashMap) print() {
 	for _, pair := range a.buckets {
 		if pair != nil {

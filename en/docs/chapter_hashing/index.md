@@ -1,9 +1,9 @@
-# Hashing
+# Hash tables
 
-![Hashing](../assets/covers/chapter_hashing.jpg)
+![Hash tables](../assets/covers/chapter_hashing.jpg)
 
 !!! abstract
 
-    In the world of computing, a hash table is like a clever librarian.
-
-    It knows how to compute call numbers, allowing it to quickly locate the desired book.
+    A hash table is like a beam of light in a library.
+    
+    Give it a single clue, and it cuts past thousands of volumes to point straight to the target.

@@ -27,22 +27,22 @@ public class simple_hash {
         return (int)hash;
     }
 
-    /* XOR-хеширование */
+    /* Хеширование с помощью XOR */
     int XorHash(string key) {
         int hash = 0;
         const int MODULUS = 1000000007;
         foreach (char c in key) {
             hash ^= c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* Хеширование с циклическим сдвигом */
     int RotHash(string key) {
-        long hash = 0;
-        const int MODULUS = 1000000007;
+        uint hash = 0;
+        const uint MODULUS = 1000000007;
         foreach (char c in key) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ c) % MODULUS;
+            hash = (uint.RotateLeft(hash, 4) ^ c) % MODULUS;
         }
         return (int)hash;
     }
@@ -52,15 +52,15 @@ public class simple_hash {
         string key = "Hello Algo";
 
         int hash = AddHash(key);
-        Console.WriteLine("Хеш-сумма сложением = " + hash);
+        Console.WriteLine("Аддитивный хеш: " + hash);
 
         hash = MulHash(key);
-        Console.WriteLine("Хеш-сумма умножением = " + hash);
+        Console.WriteLine("Мультипликативный хеш: " + hash);
 
         hash = XorHash(key);
-        Console.WriteLine("Хеш-сумма XOR = " + hash);
+        Console.WriteLine("Хеш на основе XOR: " + hash);
 
         hash = RotHash(key);
-        Console.WriteLine("Хеш-сумма с циклическим сдвигом = " + hash);
+        Console.WriteLine("Хеш с циклическим сдвигом: " + hash);
     }
 }

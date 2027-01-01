@@ -4,7 +4,7 @@
 
 package chapter_hashing
 
-import "fmt"
+import "math/bits"
 
 /* Аддитивное хеширование */
 func addHash(key string) int {
@@ -30,26 +30,22 @@ func mulHash(key string) int {
 	return int(hash)
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 func xorHash(key string) int {
 	hash := 0
 	modulus := 1000000007
 	for _, b := range []byte(key) {
-		fmt.Println(int(b))
 		hash ^= int(b)
-		hash = (31*hash + int(b)) % modulus
 	}
-	return hash & modulus
+	return hash % modulus
 }
 
 /* Хеширование с циклическим сдвигом */
 func rotHash(key string) int {
-	var hash int64
-	var modulus int64
-
-	modulus = 1000000007
+	var hash uint32
+	const modulus = 1000000007
 	for _, b := range []byte(key) {
-		hash = ((hash << 4) ^ (hash >> 28) ^ int64(b)) % modulus
+		hash = (bits.RotateLeft32(hash, 4) ^ uint32(b)) % modulus
 	}
 	return int(hash)
 }

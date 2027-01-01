@@ -12,22 +12,22 @@ from modules import TreeNode, print_tree, list_to_tree
 
 
 def is_solution(state: list[TreeNode]) -> bool:
-    """現在の状態が解かどうかを判定"""
+    """現在の状態が解かどうか判定する"""
     return state and state[-1].val == 7
 
 
 def record_solution(state: list[TreeNode], res: list[list[TreeNode]]):
-    """解を記録"""
+    """解を記録する"""
     res.append(list(state))
 
 
 def is_valid(state: list[TreeNode], choice: TreeNode) -> bool:
-    """現在の状態で、この選択が有効かどうかを判定"""
+    """現在の状態でその選択が可能か判定する"""
     return choice is not None and choice.val != 3
 
 
 def make_choice(state: list[TreeNode], choice: TreeNode):
-    """状態を更新"""
+    """状態を更新する"""
     state.append(choice)
 
 
@@ -40,19 +40,19 @@ def backtrack(
     state: list[TreeNode], choices: list[TreeNode], res: list[list[TreeNode]]
 ):
     """バックトラッキング：例題 3"""
-    # 解かどうかを確認
+    # 解かどうか調べる
     if is_solution(state):
-        # 解を記録
+        # 解を記録する
         record_solution(state, res)
-    # すべての選択肢を走査
+    # すべての選択肢を調べる
     for choice in choices:
-        # 枝刈り：選択が妥当かを確認する
+        # 枝刈り：その選択が可能か調べる
         if is_valid(state, choice):
-            # 試行: 選択を行い、状態を更新
+            # 試行：選択して状態を更新する
             make_choice(state, choice)
-            # 次の選択へ進む
+            # 次の選択に進む
             backtrack(state, [choice.left, choice.right], res)
-            # バックトラック：選択を取り消し、前の状態に戻す
+            # 後戻り：選択を取り消し、元の状態に戻す
             undo_choice(state, choice)
 
 
@@ -62,10 +62,10 @@ if __name__ == "__main__":
     print("\n二分木を初期化")
     print_tree(root)
 
-    # バックトラッキング法
+    # バックトラッキング
     res = []
     backtrack(state=[], choices=[root], res=res)
 
-    print("\n根ノードからノード 7 までの経路をすべて出力し、経路には値が 3 のノードを含まないことを条件とする")
+    print("\n根から値が 7 のノードまでの経路のうち、値が 3 のノードを含まないものをすべて出力")
     for path in res:
         print([node.val for node in path])

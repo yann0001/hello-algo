@@ -37,34 +37,34 @@ fn xor_hash(key: &str) -> i32 {
         hash ^= c as i64;
     }
 
-    (hash & MODULUS) as i32
+    (hash % MODULUS) as i32
 }
 
 /* 回転ハッシュ */
 fn rot_hash(key: &str) -> i32 {
-    let mut hash = 0_i64;
-    const MODULUS: i64 = 1000000007;
+    let mut hash = 0_u32;
+    const MODULUS: u32 = 1000000007;
 
     for c in key.chars() {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c as i64) % MODULUS;
+        hash = (hash.rotate_left(4) ^ c as u32) % MODULUS;
     }
 
     hash as i32
 }
 
-/* Driver Code */
+/* 実行例 */
 fn main() {
-    let key = "Hello アルゴリズム";
+    let key = "Hello Algo";
 
     let hash = add_hash(key);
-    println!("加算ハッシュ値は {hash}");
+    println!("加算ハッシュの値は {hash}");
 
     let hash = mul_hash(key);
-    println!("乗算ハッシュ値は {hash}");
+    println!("乗算ハッシュの値は {hash}");
 
     let hash = xor_hash(key);
-    println!("XORハッシュ値は {hash}");
+    println!("XOR ハッシュの値は {hash}");
 
     let hash = rot_hash(key);
-    println!("回転ハッシュ値は {hash}");
+    println!("回転ハッシュの値は {hash}");
 }

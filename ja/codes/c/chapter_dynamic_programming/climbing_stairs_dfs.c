@@ -6,9 +6,9 @@
 
 #include "../utils/common.h"
 
-/* 検索 */
+/* 探索 */
 int dfs(int i) {
-    // dp[1] と dp[2] は既知なので返す
+    // 既知の値 dp[1] と dp[2] のうち、該当する方を返す
     if (i == 1 || i == 2)
         return i;
     // dp[i] = dp[i-1] + dp[i-2]
@@ -16,17 +16,17 @@ int dfs(int i) {
     return count;
 }
 
-/* 階段登り：探索 */
+/* 階段の登り方：探索 */
 int climbingStairsDFS(int n) {
     return dfs(n);
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
     int n = 9;
 
     int res = climbingStairsDFS(n);
-    printf("%d 段の階段を登る方法は全部で %d 通りです\n", n, res);
+    printf("全 %d 段の階段の登り方は %d 通り\n", n, res);
 
     return 0;
 }

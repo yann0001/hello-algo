@@ -7,9 +7,9 @@ package chapter_sorting
 /* 選択ソート */
 func selectionSort(nums []int) {
 	n := len(nums)
-	// 外側ループ：未整列区間は [i, n-1]
+	// 外側のループ：未整列区間は [i, n-1]
 	for i := 0; i < n-1; i++ {
-		// 内側のループ：未ソート区間の最小要素を見つける
+		// 内側のループ：未整列区間の最小要素を探す
 		k := i
 		for j := i + 1; j < n; j++ {
 			if nums[j] < nums[k] {
@@ -17,7 +17,7 @@ func selectionSort(nums []int) {
 				k = j
 			}
 		}
-		// その最小要素を未整列区間の先頭要素と交換する
+		// その最小要素と未整列区間の先頭要素を交換
 		nums[i], nums[k] = nums[k], nums[i]
 
 	}

@@ -6,7 +6,7 @@
 
 #include "../utils/common.h"
 
-/* 方法 1：総当たり列挙 */
+/* 方法 1：総当たり */
 int *twoSumBruteForce(int *nums, int numsSize, int target, int *returnSize) {
     for (int i = 0; i < numsSize; ++i) {
         for (int j = i + 1; j < numsSize; ++j) {
@@ -26,17 +26,17 @@ int *twoSumBruteForce(int *nums, int numsSize, int target, int *returnSize) {
 typedef struct {
     int key;
     int val;
-    UT_hash_handle hh; // uthash.h を用いて実装
+    UT_hash_handle hh; // uthash.h を使った実装
 } HashTable;
 
-/* ハッシュテーブルを検索する */
+/* ハッシュテーブルの検索 */
 HashTable *find(HashTable *h, int key) {
     HashTable *tmp;
     HASH_FIND_INT(h, &key, tmp);
     return tmp;
 }
 
-/* ハッシュテーブルに要素を挿入する */
+/* ハッシュテーブルへの要素の挿入 */
 void insert(HashTable **h, int key, int val) {
     HashTable *t = find(*h, key);
     if (t == NULL) {
@@ -48,39 +48,48 @@ void insert(HashTable **h, int key, int val) {
     }
 }
 
-/* 方法 2：補助ハッシュテーブル */
+/* 方法 2：補助のハッシュテーブルを使う */
 int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
     HashTable *hashtable = NULL;
+    int *res = NULL;
+    *returnSize = 0;
     for (int i = 0; i < numsSize; i++) {
         HashTable *t = find(hashtable, target - nums[i]);
         if (t != NULL) {
-            int *res = malloc(sizeof(int) * 2);
+            res = malloc(sizeof(int) * 2);
             res[0] = t->val, res[1] = i;
             *returnSize = 2;
-            return res;
+            break;
         }
         insert(&hashtable, nums[i], i);
     }
-    *returnSize = 0;
-    return NULL;
+    // ハッシュ表を解放する
+    HashTable *curr, *tmp;
+    HASH_ITER(hh, hashtable, curr, tmp) {
+        HASH_DEL(hashtable, curr);
+        free(curr);
+    }
+    return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    // ======= Test Case =======
+    // ======= テストケース =======
     int nums[] = {2, 7, 11, 15};
     int target = 13;
-    // ====== Driver Code ======
+    // ====== 実行例 ======
     int returnSize;
     int *res = twoSumBruteForce(nums, sizeof(nums) / sizeof(int), target, &returnSize);
     // 方法 1
-    printf("方法1 res = ");
+    printf("方法 1 の res = ");
     printArray(res, returnSize);
+    free(res);
 
     // 方法 2
     res = twoSumHashTable(nums, sizeof(nums) / sizeof(int), target, &returnSize);
-    printf("方法2 res = ");
+    printf("方法 2 の res = ");
     printArray(res, returnSize);
+    free(res);
 
     return 0;
 }

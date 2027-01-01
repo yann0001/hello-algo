@@ -1,9 +1,9 @@
-# 回溯
+# 回溯法
 
-![回溯](../assets/covers/chapter_backtracking.jpg)
+![回溯法](../assets/covers/chapter_backtracking.jpg)
 
 !!! abstract
 
-    我們如同迷宮中的探索者，在前進的道路上可能會遇到困難。
+    迷宮中的探索者，在前進的道路上屢屢受挫。
     
-    回溯的力量讓我們能夠重新開始，不斷嘗試，最終找到通往光明的出口。
+    回溯能夠不斷試錯，最終找到通往光明的出口。

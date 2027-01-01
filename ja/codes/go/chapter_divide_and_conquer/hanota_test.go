@@ -13,7 +13,7 @@ import (
 )
 
 func TestHanota(t *testing.T) {
-	// リスト末尾が柱の頂上
+	// リストの末尾が棒の一番上に対応する
 	A := list.New()
 	for i := 5; i > 0; i-- {
 		A.PushBack(i)
@@ -30,7 +30,7 @@ func TestHanota(t *testing.T) {
 
 	solveHanota(A, B, C)
 
-	fmt.Println("円盤の移動完了後：")
+	fmt.Println("円盤をすべて移した後：")
 	fmt.Print("A = ")
 	PrintList(A)
 	fmt.Print("B = ")

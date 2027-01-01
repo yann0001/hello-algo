@@ -8,40 +8,40 @@ import (
 	"math/rand"
 )
 
-/* Случайный доступ к элементу */
+/* Чтение случайного элемента */
 func randomAccess(nums []int) (randomNum int) {
-	// Случайным образом выбрать число из интервала [0, nums.length)
+	// Выбрать случайное число из интервала [0, nums.length)
 	randomIndex := rand.Intn(len(nums))
 	// Получить и вернуть случайный элемент
 	randomNum = nums[randomIndex]
 	return
 }
 
-/* Увеличить длину массива */
+/* Увеличение длины массива */
 func extend(nums []int, enlarge int) []int {
-	// Инициализировать массив увеличенной длины
+	// Создать массив увеличенной длины
 	res := make([]int, len(nums)+enlarge)
-	// Скопировать все элементы исходного массива в новый массив
+	// Скопировать все элементы исходного массива в новый
 	for i, num := range nums {
 		res[i] = num
 	}
-	// Вернуть новый массив после расширения
+	// Вернуть новый массив увеличенной длины
 	return res
 }
 
-/* Вставить элемент num по индексу index в массив */
+/* Вставить num в массив по индексу index */
 func insert(nums []int, num int, index int) {
-	// Сдвинуть элемент с индексом index и все последующие элементы на одну позицию назад
+	// Сдвинуть на одну позицию вправо все элементы начиная с index
 	for i := len(nums) - 1; i > index; i-- {
 		nums[i] = nums[i-1]
 	}
-	// Присвоить num элементу по индексу index
+	// Записать num по индексу index
 	nums[index] = num
 }
 
 /* Удалить элемент по индексу index */
 func remove(nums []int, index int) {
-	// Сдвинуть все элементы после индекса index на одну позицию вперед
+	// Сдвинуть все элементы после index на одну позицию влево
 	for i := index; i < len(nums)-1; i++ {
 		nums[i] = nums[i+1]
 	}
@@ -50,23 +50,23 @@ func remove(nums []int, index int) {
 /* Обход массива */
 func traverse(nums []int) {
 	count := 0
-	// Обход массива по индексам
+	// Обойти массив по индексам
 	for i := 0; i < len(nums); i++ {
 		count += nums[i]
 	}
 	count = 0
-	// Непосредственно обходить элементы массива
+	// Перебрать элементы массива напрямую
 	for _, num := range nums {
 		count += num
 	}
-	// Одновременно обходить индексы и элементы данных
+	// Одновременно перебирать индексы и элементы
 	for i, num := range nums {
 		count += nums[i]
 		count += num
 	}
 }
 
-/* Найти заданный элемент в массиве */
+/* Поиск заданного элемента в массиве */
 func find(nums []int, target int) (index int) {
 	index = -1
 	for i := 0; i < len(nums); i++ {

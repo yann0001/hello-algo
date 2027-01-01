@@ -1,10 +1,15 @@
-# Ignore all
+# すべてを無視する
 *
-# Unignore all with extensions
+# 拡張子のあるファイルはすべて対象に戻す
 !*.*
-# Unignore all dirs
+# すべてのディレクトリを対象に戻す
 !*/
 
 *.dSYM/
+*.exe
 
 build/
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json

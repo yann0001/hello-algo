@@ -1,9 +1,9 @@
-# Tree
+# Trees
 
-![Tree](../assets/covers/chapter_tree.jpg)
+![Trees](../assets/covers/chapter_tree.jpg)
 
 !!! abstract
 
-    Towering trees are full of vitality, with deep roots, lush foliage, and sprawling branches.
-
-    They offer a vivid illustration of divide-and-conquer in data structures.
+    A great tree has deep roots, lush foliage, and spreading branches.
+    
+    It gives vivid form to how data is divided and conquered.

@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* キーと値の組 Number -> String */
+/* キーと値のペア Number -> String */
 class Pair {
     key: number;
     val: string;
@@ -14,13 +14,13 @@ class Pair {
     }
 }
 
-/* チェイン法ハッシュテーブル */
+/* チェイン法によるハッシュ表 */
 class HashMapChaining {
-    #size: number; // キーと値のペア数
-    #capacity: number; // ハッシュテーブル容量
-    #loadThres: number; // リサイズを発動する負荷率のしきい値
-    #extendRatio: number; // 拡張倍率
-    #buckets: Pair[][]; // バケット配列
+    #size: number; // キーと値のペアの数
+    #capacity: number; // ハッシュ表の容量
+    #loadThres: number; // 表を拡張する負荷率のしきい値
+    #extendRatio: number; // 容量の拡張倍率
+    #buckets: Pair[][]; // バケットの配列
 
     /* コンストラクタ */
     constructor() {
@@ -41,46 +41,46 @@ class HashMapChaining {
         return this.#size / this.#capacity;
     }
 
-    /* 検索操作 */
+    /* 検索 */
     get(key: number): string | null {
         const index = this.#hashFunc(key);
         const bucket = this.#buckets[index];
-        // バケットを走査し、key が見つかれば対応する val を返す
+        // バケットを走査し、key が見つかったら対応する val を返す
         for (const pair of bucket) {
             if (pair.key === key) {
                 return pair.val;
             }
         }
-        // key が見つからない場合は null を返す
+        // key が見つからなければ null を返す
         return null;
     }
 
-    /* 追加操作 */
+    /* 追加 */
     put(key: number, val: string): void {
-        // 負荷率がしきい値を超えたら、リサイズを実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if (this.#loadFactor() > this.#loadThres) {
             this.#extend();
         }
         const index = this.#hashFunc(key);
         const bucket = this.#buckets[index];
-        // バケットを走査し、指定した key が見つかれば対応する val を更新して返す
+        // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
         for (const pair of bucket) {
             if (pair.key === key) {
                 pair.val = val;
                 return;
             }
         }
-        // その key が存在しなければ、キーと値のペアを末尾に追加
+        // key がなければ末尾にペアを追加する
         const pair = new Pair(key, val);
         bucket.push(pair);
         this.#size++;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     remove(key: number): void {
         const index = this.#hashFunc(key);
         let bucket = this.#buckets[index];
-        // バケットを走査してキーと値のペアを削除
+        // バケットを走査し、該当するペアを削除する
         for (let i = 0; i < bucket.length; i++) {
             if (bucket[i].key === key) {
                 bucket.splice(i, 1);
@@ -90,15 +90,15 @@ class HashMapChaining {
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     #extend(): void {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         const bucketsTmp = this.#buckets;
-        // リサイズ後の新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         this.#capacity *= this.#extendRatio;
         this.#buckets = new Array(this.#capacity).fill(null).map((x) => []);
         this.#size = 0;
-        // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+        // 元のハッシュ表から新しい表にペアを移す
         for (const bucket of bucketsTmp) {
             for (const pair of bucket) {
                 this.put(pair.key, pair.val);
@@ -106,7 +106,7 @@ class HashMapChaining {
         }
     }
 
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     print(): void {
         for (const bucket of this.#buckets) {
             let res = [];
@@ -118,29 +118,29 @@ class HashMapChaining {
     }
 }
 
-/* Driver Code */
-/* ハッシュテーブルを初期化 */
+/* 実行例 */
+/* ハッシュ表を初期化する */
 const map = new HashMapChaining();
 
-/* 追加操作 */
-// ハッシュテーブルにキーと値のペア (key, value) を追加
-map.put(12836, 'シャオハー');
-map.put(15937, 'シャオルオ');
-map.put(16750, 'シャオスワン');
-map.put(13276, 'シャオファー');
-map.put(10583, 'シャオヤー');
-console.log('\n追加完了後，ハッシュテーブルは\nKey -> Value');
+/* 追加 */
+// ハッシュ表にペア (key, value) を追加する
+map.put(12836, '小哈');
+map.put(15937, '小啰');
+map.put(16750, '小算');
+map.put(13276, '小法');
+map.put(10583, '小鸭');
+console.log('\n追加後のハッシュ表\nKey -> Value');
 map.print();
 
-/* 検索操作 */
-// キー key をハッシュテーブルに渡し、値 value を取得
+/* 検索 */
+// ハッシュ表でキー key に対応する値 value を取得する
 const name = map.get(13276);
-console.log('\n学籍番号 13276 を入力し，見つかった氏名 ' + name);
+console.log('\n学籍番号 13276 に対応する名前は ' + name);
 
-/* 削除操作 */
-// ハッシュテーブルからキーと値のペア (key, value) を削除
+/* 削除 */
+// ハッシュ表からペア (key, value) を削除する
 map.remove(12836);
-console.log('\n12836 を削除した後，ハッシュテーブルは\nKey -> Value');
+console.log('\n12836 を削除した後のハッシュ表\nKey -> Value');
 map.print();
 
 export {};

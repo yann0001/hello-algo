@@ -18,7 +18,7 @@
 extern "C" {
 #endif
 
-/* Print array */
+/* Print an array */
 void printArray(int arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -31,7 +31,7 @@ void printArray(int arr[], int size) {
     printf("%d]\n", arr[size - 1]);
 }
 
-/* Print array */
+/* Print an array */
 void printArrayFloat(float arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -44,7 +44,7 @@ void printArrayFloat(float arr[], int size) {
     printf("%.2f]\n", arr[size - 1]);
 }
 
-/* Print linked list */
+/* Print a linked list */
 void printLinkedList(ListNode *node) {
     if (node == NULL) {
         return;
@@ -58,16 +58,8 @@ void printLinkedList(ListNode *node) {
 
 typedef struct Trunk {
     struct Trunk *prev;
-    char *str;
+    const char *str;
 } Trunk;
-
-Trunk *newTrunk(Trunk *prev, char *str) {
-    Trunk *trunk = (Trunk *)malloc(sizeof(Trunk));
-    trunk->prev = prev;
-    trunk->str = (char *)malloc(sizeof(char) * 10);
-    strcpy(trunk->str, str);
-    return trunk;
-}
 
 void showTrunks(Trunk *trunk) {
     if (trunk == NULL) {
@@ -78,50 +70,51 @@ void showTrunks(Trunk *trunk) {
 }
 
 /**
- * Print binary tree
- * This tree printer is borrowed from TECHIE DELIGHT
+ * Print a binary tree
+ * This tree printer comes from Techie Delight
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
 void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     if (node == NULL) {
         return;
     }
-    char *prev_str = "    ";
-    Trunk *trunk = newTrunk(prev, prev_str);
-    printTreeHelper(node->right, trunk, true);
+    const char *prev_str = "    ";
+    Trunk trunk = {prev, prev_str};
+    printTreeHelper(node->right, &trunk, true);
     if (prev == NULL) {
-        trunk->str = "———";
+        trunk.str = "———";
     } else if (isRight) {
-        trunk->str = "/———";
+        trunk.str = "/———";
         prev_str = "   |";
     } else {
-        trunk->str = "\\———";
+        trunk.str = "\\———";
         prev->str = prev_str;
     }
-    showTrunks(trunk);
+    showTrunks(&trunk);
     printf("%d\n", node->val);
 
     if (prev != NULL) {
         prev->str = prev_str;
     }
-    trunk->str = "   |";
+    trunk.str = "   |";
 
-    printTreeHelper(node->left, trunk, false);
+    printTreeHelper(node->left, &trunk, false);
 }
 
-/* Print binary tree */
+/* Print a binary tree */
 void printTree(TreeNode *root) {
     printTreeHelper(root, NULL, false);
 }
 
-/* Print heap */
+/* Print a heap */
 void printHeap(int arr[], int size) {
     TreeNode *root;
-    printf("Heap array representation:");
+    printf("Array representation of the heap: ");
     printArray(arr, size);
-    printf("Heap tree representation:\n");
+    printf("Tree representation of the heap:\n");
     root = arrayToTree(arr, size);
     printTree(root);
+    freeMemoryTree(root);
 }
 
 #ifdef __cplusplus

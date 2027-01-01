@@ -6,7 +6,7 @@ Author: krahets (krahets@163.com)
 
 
 def add_hash(key: str) -> int:
-    """Additive hash"""
+    """Additive hashing"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -15,7 +15,7 @@ def add_hash(key: str) -> int:
 
 
 def mul_hash(key: str) -> int:
-    """Multiplicative hash"""
+    """Multiplicative hashing"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -24,7 +24,7 @@ def mul_hash(key: str) -> int:
 
 
 def xor_hash(key: str) -> int:
-    """XOR hash"""
+    """XOR hashing"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -33,26 +33,27 @@ def xor_hash(key: str) -> int:
 
 
 def rot_hash(key: str) -> int:
-    """Rotational hash"""
+    """Rotation hashing"""
     hash = 0
     modulus = 1000000007
     for c in key:
-        hash = (hash << 4) ^ (hash >> 28) ^ ord(c)
-    return hash % modulus
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+        hash = (hash ^ ord(c)) % modulus
+    return hash
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello algo"
+    key = "Hello Algo"
 
     hash = add_hash(key)
-    print(f"Additive hash value is {hash}")
+    print(f"Additive hash value: {hash}")
 
     hash = mul_hash(key)
-    print(f"Multiplicative hash value is {hash}")
+    print(f"Multiplicative hash value: {hash}")
 
     hash = xor_hash(key)
-    print(f"XOR hash value is {hash}")
+    print(f"XOR hash value: {hash}")
 
     hash = rot_hash(key)
-    print(f"Rotational hash value is {hash}")
+    print(f"Rotation hash value: {hash}")

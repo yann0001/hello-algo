@@ -6,26 +6,26 @@
 
 use std::collections::HashSet;
 
-/* バックトラッキング：順列 II */
+/* バックトラッキングによる全順列 II */
 fn backtrack(mut state: Vec<i32>, choices: &[i32], selected: &mut [bool], res: &mut Vec<Vec<i32>>) {
-    // 状態の長さが要素数に等しければ、解を記録
+    // 状態の長さが要素数に達したら解を記録する
     if state.len() == choices.len() {
         res.push(state);
         return;
     }
-    // すべての選択肢を走査
+    // すべての選択肢を調べる
     let mut duplicated = HashSet::<i32>::new();
     for i in 0..choices.len() {
         let choice = choices[i];
-        // 枝刈り：要素の重複選択を許可せず、同値要素の重複選択も許可しない
+        // 枝刈り：同じ要素は二度選ばず、この段階で同じ値の要素も繰り返し試さない
         if !selected[i] && !duplicated.contains(&choice) {
-            // 試行: 選択を行い、状態を更新
-            duplicated.insert(choice); // 選択済みの要素値を記録
+            // 試行：選択して状態を更新する
+            duplicated.insert(choice); // 選んだ要素の値を記録する
             selected[i] = true;
             state.push(choice);
-            // 次の選択へ進む
+            // 次の選択に進む
             backtrack(state.clone(), choices, selected, res);
-            // バックトラック：選択を取り消し、前の状態に戻す
+            // 後戻り：選択を取り消し、元の状態に戻す
             selected[i] = false;
             state.pop();
         }
@@ -39,7 +39,7 @@ fn permutations_ii(nums: &mut [i32]) -> Vec<Vec<i32>> {
     res
 }
 
-/* Driver Code */
+/* 実行例 */
 pub fn main() {
     let mut nums = [1, 2, 2];
 

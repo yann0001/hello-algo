@@ -1,5 +1,5 @@
-# Hello Algo
+# Hello Algorithms
 
-Data structures and algorithms tutorial with animated illustrations and ready-to-run code.
+A tutorial on data structures and algorithms with animated diagrams and code you can run with one click.
 
-[Hello Algo](chapter_hello_algo/)
+[Start reading](chapter_hello_algo/)

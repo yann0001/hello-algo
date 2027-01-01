@@ -6,43 +6,64 @@
 
 #include "../utils/common.h"
 
+/* 盤面の大きさの上限と解のリスト */
 #define MAX_SIZE 100
 
-/* バックトラッキング：N クイーン */
-void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-               bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
-    // すべての行への配置が完了したら、解を記録する
+typedef struct {
+    char ***boards;
+    size_t size;
+    size_t capacity;
+} Solutions;
+
+/* バックトラッキングによる n クイーン問題 */
+void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+               bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    // すべての行に置いたら解を記録する
     if (row == n) {
-        res[*resSize] = (char **)malloc(sizeof(char *) * n);
-        for (int i = 0; i < n; ++i) {
-            res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-            strcpy(res[*resSize][i], state[i]);
+        // 結果の配列がいっぱいになったら容量を 2 倍にする
+        if (res->size == res->capacity) {
+            res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+            res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+            if (res->boards == NULL)
+                exit(EXIT_FAILURE);
         }
-        (*resSize)++;
+        char **board = malloc(n * sizeof(char *));
+        if (board == NULL)
+            exit(EXIT_FAILURE);
+        for (int i = 0; i < n; ++i) {
+            board[i] = malloc(n + 1);
+            if (board[i] == NULL)
+                exit(EXIT_FAILURE);
+            strcpy(board[i], state[i]);
+        }
+        res->boards[res->size++] = board;
         return;
     }
-    // すべての列を走査
+    // すべての列を調べる
     for (int col = 0; col < n; col++) {
-        // このマスに対応する主対角線と副対角線を計算
+        // このマスを通る主対角線と副対角線を求める
         int diag1 = row - col + n - 1;
         int diag2 = row + col;
-        // 枝刈り：そのマスの列、主対角線、副対角線にクイーンがあってはならない
+        // 枝刈り：このマスと同じ列、主対角線、副対角線にクイーンがあってはならない
         if (!cols[col] && !diags1[diag1] && !diags2[diag2]) {
-            // 試行：そのマスにクイーンを置く
+            // 試行：このマスにクイーンを置く
             state[row][col] = 'Q';
             cols[col] = diags1[diag1] = diags2[diag2] = true;
-            // 次の行に配置する
-            backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
-            // 戻す：そのマスを空きマスに戻す
+            // 次の行に置く
+            backtrack(row + 1, n, state, res, cols, diags1, diags2);
+            // 後戻り：このマスを空きに戻す
             state[row][col] = '#';
             cols[col] = diags1[diag1] = diags2[diag2] = false;
         }
     }
 }
 
-/* N クイーンを解く */
-char ***nQueens(int n, int *returnSize) {
-    char state[MAX_SIZE][MAX_SIZE];
+/* n クイーン問題を解く */
+char ***nQueens(int n, size_t *returnSize) {
+    *returnSize = 0;
+    if (n < 1 || n > MAX_SIZE)
+        return NULL;
+    char state[MAX_SIZE][MAX_SIZE + 1];
     // n*n の盤面を初期化する。'Q' はクイーン、'#' は空きマスを表す
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
@@ -50,25 +71,25 @@ char ***nQueens(int n, int *returnSize) {
         }
         state[i][n] = '\0';
     }
-    bool cols[MAX_SIZE] = {false};           // 列にクイーンがあるか記録
-    bool diags1[2 * MAX_SIZE - 1] = {false}; // 主対角線にクイーンがあるかを記録
-    bool diags2[2 * MAX_SIZE - 1] = {false}; // 副対角線にクイーンがあるかを記録
+    bool cols[MAX_SIZE] = {false};           // 各列にクイーンがあるか記録する
+    bool diags1[2 * MAX_SIZE - 1] = {false}; // 各主対角線にクイーンがあるか記録する
+    bool diags2[2 * MAX_SIZE - 1] = {false}; // 各副対角線にクイーンがあるか記録する
 
-    char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-    *returnSize = 0;
-    backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-    return res;
+    Solutions res = {0};
+    backtrack(0, n, state, &res, cols, diags1, diags2);
+    *returnSize = res.size;
+    return res.boards;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
     int n = 4;
-    int returnSize;
+    size_t returnSize;
     char ***res = nQueens(n, &returnSize);
 
-    printf("盤面の縦横は%d\n", n);
-    printf("クイーンの配置方法は全部で %d 通り\n", returnSize);
-    for (int i = 0; i < returnSize; ++i) {
+    printf("盤面の一辺の長さ：%d\n", n);
+    printf("クイーンの配置は全部で %zu 通り\n", returnSize);
+    for (size_t i = 0; i < returnSize; ++i) {
         for (int j = 0; j < n; ++j) {
             printf("[");
             for (int k = 0; res[i][j][k] != '\0'; ++k) {
@@ -83,7 +104,7 @@ int main() {
     }
 
     // メモリを解放する
-    for (int i = 0; i < returnSize; ++i) {
+    for (size_t i = 0; i < returnSize; ++i) {
         for (int j = 0; j < n; ++j) {
             free(res[i][j]);
         }

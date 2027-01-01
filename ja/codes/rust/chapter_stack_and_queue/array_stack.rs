@@ -6,40 +6,40 @@
 
 use hello_algo_rust::include::print_util;
 
-/* 配列ベースのスタック */
+/* 配列を使ったスタック */
 struct ArrayStack<T> {
     stack: Vec<T>,
 }
 
 impl<T> ArrayStack<T> {
-    /* スタックを初期化 */
+    /* スタックを初期化する */
     fn new() -> ArrayStack<T> {
         ArrayStack::<T> {
             stack: Vec::<T>::new(),
         }
     }
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     fn size(&self) -> usize {
         self.stack.len()
     }
 
-    /* スタックが空かどうかを判定 */
+    /* スタックが空かどうかを判定する */
     fn is_empty(&self) -> bool {
         self.size() == 0
     }
 
-    /* プッシュ */
+    /* プッシュする */
     fn push(&mut self, num: T) {
         self.stack.push(num);
     }
 
-    /* ポップ */
+    /* ポップする */
     fn pop(&mut self) -> Option<T> {
         self.stack.pop()
     }
 
-    /* スタックトップの要素にアクセス */
+    /* スタックのトップを参照する */
     fn peek(&self) -> Option<&T> {
         if self.is_empty() {
             panic!("スタックが空です")
@@ -47,18 +47,18 @@ impl<T> ArrayStack<T> {
         self.stack.last()
     }
 
-    /* &Vec を返す */
+    /* Vec への参照（&Vec）を返す */
     fn to_array(&self) -> &Vec<T> {
         &self.stack
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fn main() {
-    // スタックを初期化
+    // スタックを初期化する
     let mut stack = ArrayStack::<i32>::new();
 
-    // 要素をプッシュ
+    // 要素をプッシュする
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -67,20 +67,20 @@ fn main() {
     print!("スタック stack = ");
     print_util::print_array(stack.to_array());
 
-    // スタックトップの要素にアクセス
+    //スタックのトップを参照する
     let peek = stack.peek().unwrap();
-    print!("\nスタックトップ要素 peek = {}", peek);
+    print!("\nスタックのトップの要素 peek = {}", peek);
 
-    // 要素をポップ
+    // 要素をポップする
     let pop = stack.pop().unwrap();
-    print!("\n取り出した要素 pop = {pop}、取り出し後 stack = ");
+    print!("\nポップした要素 pop = {pop}、ポップ後の stack = ");
     print_util::print_array(stack.to_array());
 
-    // スタックの長さを取得
+    // スタックの要素数を取得する
     let size = stack.size();
-    print!("\nスタックの長さ size = {size}");
+    print!("\nスタックの要素数 size = {size}");
 
-    // 空かどうかを判定
+    // 空かどうかを判定する
     let is_empty = stack.is_empty();
-    print!("\nスタックが空かどうか = {is_empty}");
+    print!("\nスタックは空か = {is_empty}");
 }

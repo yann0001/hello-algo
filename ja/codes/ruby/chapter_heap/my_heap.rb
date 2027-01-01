@@ -10,138 +10,138 @@ require_relative '../utils/print_util'
 class MaxHeap
   attr_reader :max_heap
 
-  ### コンストラクタ。入力リストに基づいてヒープを構築 ###
+  ### 入力リストからヒープを構築するコンストラクタ ###
   def initialize(nums)
-    # リスト要素をそのままヒープに追加
+    # リストの要素をそのままヒープに追加する
     @max_heap = nums
-    # 葉ノード以外のすべてのノードをヒープ化
+    # 葉以外のすべてのノードをヒープ化する
     parent(size - 1).downto(0) do |i|
       sift_down(i)
     end
   end
 
-  ### 左子ノードのインデックスを取得 ###
+  ### 左の子のインデックスを取得する ###
   def left(i)
     2 * i + 1
   end
 
-  ### 右子ノードのインデックスを取得 ###
+  ### 右の子のインデックスを取得する ###
   def right(i)
     2 * i + 2
   end
 
-  ### 親ノードのインデックスを取得 ###
+  ### 親のインデックスを取得する ###
   def parent(i)
-    (i - 1) / 2     # 切り捨て除算
+    (i - 1) / 2     # 商を負の無限大方向に切り捨てる
   end
 
-  ### 要素を交換 ###
+  ### 要素を交換する ###
   def swap(i, j)
     @max_heap[i], @max_heap[j] = @max_heap[j], @max_heap[i]
   end
 
-  ### ヒープのサイズを取得 ###
+  ### ヒープのサイズを取得する ###
   def size
     @max_heap.length
   end
 
-  ### ヒープが空かどうかを判定 ###
+  ### ヒープが空か判定する ###
   def is_empty?
     size == 0
   end
 
-  ### ヒープ先頭要素を参照 ###
+  ### ヒープの根の要素を参照する ###
   def peek
     @max_heap[0]
   end
 
-  ### 要素をヒープに挿入 ###
+  ### 要素をヒープに挿入する ###
   def push(val)
-    # ノードを追加
+    # ノードを追加する
     @max_heap << val
-    # 下から上へヒープ化
+    # 上に向かってヒープ化する
     sift_up(size - 1)
   end
 
-  ### ノード i から下から上へヒープ化 ###
+  ### ノード i から上に向かってヒープ化する ###
   def sift_up(i)
     loop do
-      # ノード i の親ノードを取得
+      # ノード i の親を取得する
       p = parent(i)
-      # 「根ノードを越えた」または「ノードの修復が不要」になったらヒープ化を終了
+      # 根を越えるか、ノードを調整する必要がなくなれば、ヒープ化を終える
       break if p < 0 || @max_heap[i] <= @max_heap[p]
-      # 2 つのノードを交換
+      # 2 つのノードを交換する
       swap(i, p)
-      # ループで下から上へヒープ化
+      # 上へのヒープ化を繰り返す
       i = p
     end
   end
 
-  ### 要素をヒープから取り出す ###
+  ### 根の要素をヒープから取り出す ###
   def pop
-    # 空判定の処理
+    # 空の場合の処理
     raise IndexError, "ヒープが空です" if is_empty?
-    # 根ノードと最も右の葉ノードを交換（先頭要素と末尾要素を交換）
+    # 根と最も右の葉（先頭要素と末尾要素）を交換する
     swap(0, size - 1)
-    # ノードを削除
+    # ノードを削除する
     val = @max_heap.pop
-    # 上から下へヒープ化
+    # 下に向かってヒープ化する
     sift_down(0)
-    # ヒープ先頭要素を返す
+    # 根の要素を返す
     val
   end
 
-  ### ノード i から上から下へヒープ化 ###
+  ### ノード i から下に向かってヒープ化する ###
   def sift_down(i)
     loop do
-      # ノード i, l, r のうち値が最大のノードを ma とする
+      # ノード i、l、r のうち値が最大のものを ma とする
       l, r, ma = left(i), right(i), i
       ma = l if l < size && @max_heap[l] > @max_heap[ma]
       ma = r if r < size && @max_heap[r] > @max_heap[ma]
 
-      # ノード i が最大、またはインデックス l, r が範囲外なら、ヒープ化は不要なので抜ける
+      # ノード i が最大か、インデックス l と r がともに範囲外なら、ヒープ化を終えてループを抜ける
       break if ma == i
 
-      # 2 つのノードを交換
+      # 2 つのノードを交換する
       swap(i, ma)
-      # ループで上から下へヒープ化
+      # 下へのヒープ化を繰り返す
       i = ma
     end
   end
 
-  # ## ヒープを表示（二分木）###
+  ### ヒープを二分木として表示する###
   def __print__
     print_heap(@max_heap)
   end
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
-  # 最大ヒープを初期化
+  # 最大ヒープを初期化する
   max_heap = MaxHeap.new([9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2])
-  puts "\nリストを入力してヒープを構築した後"
+  puts "\n入力リストから構築したヒープ："
   max_heap.__print__
 
-  # ヒープ頂点の要素を取得
+  # ヒープの根の要素を取得する
   peek = max_heap.peek
-  puts "\nヒープの先頭要素は #{peek}"
+  puts "\nヒープの根の要素：#{peek}"
 
-  # 要素をヒープに追加
+  # 要素をヒープに挿入する
   val = 7
   max_heap.push(val)
-  puts "\n要素 #{val} をヒープに追加した後"
+  puts "\n要素 #{val} の挿入後："
   max_heap.__print__
 
-  # ヒープ頂点の要素を取り出す
+  # 根の要素を取り出す
   peek = max_heap.pop
-  puts "\nヒープの先頭要素 #{peek} を取り出した後"
+  puts "\n根の要素 #{peek} を取り出した後："
   max_heap.__print__
 
-  # ヒープのサイズを取得
+  # ヒープのサイズを取得する
   size = max_heap.size
-  puts "\nヒープ要素数は #{size}"
+  puts "\nヒープの要素数：#{size}"
 
-  # ヒープが空かどうかを判定
+  # ヒープが空か判定する
   is_empty = max_heap.is_empty?
-  puts "\nヒープが空かどうかは #{is_empty}"
+  puts "\nヒープは空か：#{is_empty}"
 end

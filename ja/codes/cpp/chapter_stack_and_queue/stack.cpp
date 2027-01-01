@@ -6,12 +6,12 @@
 
 #include "../utils/common.hpp"
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    /* スタックを初期化 */
+    /* スタックを初期化する */
     stack<int> stack;
 
-    /* 要素をプッシュ */
+    /* 要素をプッシュする */
     stack.push(1);
     stack.push(3);
     stack.push(2);
@@ -20,22 +20,22 @@ int main() {
     cout << "スタック stack = ";
     printStack(stack);
 
-    /* スタックトップの要素にアクセス */
+    /* スタックのトップを参照する */
     int top = stack.top();
-    cout << "トップ要素 top = " << top << endl;
+    cout << "スタックのトップの要素 top = " << top << endl;
 
-    /* 要素をポップ */
+    /* 要素をポップする */
     stack.pop(); // 戻り値なし
-    cout << "取り出した要素 pop = " << top << "、取り出し後の stack = ";
+    cout << "ポップした要素 pop = " << top << "、ポップ後の stack = ";
     printStack(stack);
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     int size = stack.size();
-    cout << "スタックの長さ size = " << size << endl;
+    cout << "スタックの要素数 size = " << size << endl;
 
-    /* 空かどうかを判定 */
+    /* 空かどうかを判定する */
     bool empty = stack.empty();
-    cout << "スタックが空かどうか = " << empty << endl;
+    cout << "スタックは空か = " << empty << endl;
 
     return 0;
 }

@@ -4,25 +4,25 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* バックトラッキング：順列 II */
+/* バックトラッキングによる全順列 II */
 function backtrack(state, choices, selected, res) {
-    // 状態の長さが要素数に等しければ、解を記録
+    // 状態の長さが要素数に達したら解を記録する
     if (state.length === choices.length) {
         res.push([...state]);
         return;
     }
-    // すべての選択肢を走査
+    // すべての選択肢を調べる
     const duplicated = new Set();
     choices.forEach((choice, i) => {
-        // 枝刈り：要素の重複選択を許可せず、同値要素の重複選択も許可しない
+        // 枝刈り：同じ要素は二度選ばず、この段階で同じ値の要素も繰り返し試さない
         if (!selected[i] && !duplicated.has(choice)) {
-            // 試行: 選択を行い、状態を更新
-            duplicated.add(choice); // 選択済みの要素値を記録
+            // 試行：選択して状態を更新する
+            duplicated.add(choice); // 選んだ要素の値を記録する
             selected[i] = true;
             state.push(choice);
-            // 次の選択へ進む
+            // 次の選択に進む
             backtrack(state, choices, selected, res);
-            // バックトラック：選択を取り消し、前の状態に戻す
+            // 後戻り：選択を取り消し、元の状態に戻す
             selected[i] = false;
             state.pop();
         }
@@ -36,7 +36,7 @@ function permutationsII(nums) {
     return res;
 }
 
-// Driver Code
+// 実行例
 const nums = [1, 2, 2];
 const res = permutationsII(nums);
 

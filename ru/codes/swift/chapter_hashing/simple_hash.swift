@@ -8,10 +8,8 @@
 func addHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (hash + Int(b)) % MODULUS
     }
     return hash
 }
@@ -20,54 +18,49 @@ func addHash(key: String) -> Int {
 func mulHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (31 * hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (31 * hash + Int(b)) % MODULUS
     }
     return hash
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
 /* Хеширование с циклическим сдвигом */
 func rotHash(key: String) -> Int {
-    var hash = 0
-    let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = ((hash << 4) ^ (hash >> 28) ^ Int(scalar.value)) % MODULUS
-        }
+    var hash: UInt32 = 0
+    let MODULUS: UInt32 = 1_000_000_007
+    for b in key.utf8 {
+        hash = (hash << 4) | (hash >> 28)
+        hash = (hash ^ UInt32(b)) % MODULUS
     }
-    return hash
+    return Int(hash)
 }
 
 @main
 enum SimpleHash {
-    /* Driver Code */
+    /* Демонстрационный код */
     static func main() {
         let key = "Hello Algo"
 
         var hash = addHash(key: key)
-        print("Хеш-сумма сложением = \(hash)")
+        print("Аддитивный хеш: \(hash)")
 
         hash = mulHash(key: key)
-        print("Хеш-сумма умножением = \(hash)")
+        print("Мультипликативный хеш: \(hash)")
 
         hash = xorHash(key: key)
-        print("Хеш-сумма XOR = \(hash)")
+        print("Хеш на основе XOR: \(hash)")
 
         hash = rotHash(key: key)
-        print("Хеш-сумма с циклическим сдвигом = \(hash)")
+        print("Хеш с циклическим сдвигом: \(hash)")
     }
 }

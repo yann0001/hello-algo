@@ -4,6 +4,7 @@
  * Author: Gonglja (glj0@outlook.com)
  */
 
+#include <stdint.h>
 #include "../utils/common.h"
 
 /* 加法哈希 */
@@ -34,15 +35,16 @@ int xorHash(char *key) {
     for (int i = 0; i < strlen(key); i++) {
         hash ^= (unsigned char)key[i];
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* 旋转哈希 */
 int rotHash(char *key) {
-    long long hash = 0;
+    uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (int i = 0; i < strlen(key); i++) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (unsigned char)key[i]) % MODULUS;
+        hash = (hash << 4) | (hash >> 28);
+        hash = (hash ^ (unsigned char)key[i]) % MODULUS;
     }
 
     return (int)hash;
@@ -50,7 +52,7 @@ int rotHash(char *key) {
 
 /* Driver Code */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
     printf("加法哈希值为 %d\n", hash);

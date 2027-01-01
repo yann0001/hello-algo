@@ -7,47 +7,49 @@
 #include "../utils/common.hpp"
 
 /* ハッシュ探索（配列） */
-int hashingSearchArray(unordered_map<int, int> map, int target) {
-    // ハッシュテーブルの key: 目標要素、value: インデックス
-    // ハッシュテーブルにこの key がなければ -1 を返す
-    if (map.find(target) == map.end())
+int hashingSearchArray(const unordered_map<int, int> &map, int target) {
+    // ハッシュテーブルのキーは目標の要素、値はインデックス
+    // このキーがハッシュテーブルになければ -1 を返す
+    auto iter = map.find(target);
+    if (iter == map.end())
         return -1;
-    return map[target];
+    return iter->second;
 }
 
 /* ハッシュ探索（連結リスト） */
-ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
-    // ハッシュテーブルの key: 対象ノードの値、value: ノードオブジェクト
-    // ハッシュテーブルにその key がなければ nullptr を返す
-    if (map.find(target) == map.end())
+ListNode *hashingSearchLinkedList(const unordered_map<int, ListNode *> &map, int target) {
+    // ハッシュテーブルのキーは目標ノードの値、値はノードオブジェクト
+    // このキーがハッシュテーブルになければ nullptr を返す
+    auto iter = map.find(target);
+    if (iter == map.end())
         return nullptr;
-    return map[target];
+    return iter->second;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
     int target = 3;
 
     /* ハッシュ探索（配列） */
     vector<int> nums = {1, 5, 3, 2, 4, 7, 5, 9, 10, 8};
-    // ハッシュテーブルを初期化
+    // ハッシュテーブルを初期化する
     unordered_map<int, int> map;
     for (int i = 0; i < nums.size(); i++) {
-        map[nums[i]] = i; // key: 要素、value: インデックス
+        map[nums[i]] = i; // キーは要素、値はインデックス
     }
     int index = hashingSearchArray(map, target);
-    cout << "対象要素 3 のインデックス = " << index << endl;
+    cout << "目標値 3 のインデックス = " << index << endl;
 
     /* ハッシュ探索（連結リスト） */
     ListNode *head = vecToLinkedList(nums);
-    // ハッシュテーブルを初期化
+    // ハッシュテーブルを初期化する
     unordered_map<int, ListNode *> map1;
-    while (head != nullptr) {
-        map1[head->val] = head; // key: ノード値、value: ノード
-        head = head->next;
+    for (ListNode *cur = head; cur != nullptr; cur = cur->next) {
+        map1[cur->val] = cur; // キーはノードの値、値はノード
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
-    cout << "対象ノード値 3 に対応するノードオブジェクトは " << node << endl;
+    cout << "目標値 3 に対応するノードオブジェクトは " << node << endl;
 
+    freeMemoryLinkedList(head);
     return 0;
 }

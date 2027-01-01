@@ -4,70 +4,63 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* Additive hash */
+/* Additive hashing */
 func addHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (hash + Int(b)) % MODULUS
     }
     return hash
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 func mulHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = (31 * hash + Int(scalar.value)) % MODULUS
-        }
+    for b in key.utf8 {
+        hash = (31 * hash + Int(b)) % MODULUS
     }
     return hash
 }
 
-/* XOR hash */
+/* XOR hashing */
 func xorHash(key: String) -> Int {
     var hash = 0
     let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash ^= Int(scalar.value)
-        }
+    for b in key.utf8 {
+        hash ^= Int(b)
     }
-    return hash & MODULUS
+    return hash % MODULUS
 }
 
-/* Rotational hash */
+/* Rotation hashing */
 func rotHash(key: String) -> Int {
-    var hash = 0
-    let MODULUS = 1_000_000_007
-    for c in key {
-        for scalar in c.unicodeScalars {
-            hash = ((hash << 4) ^ (hash >> 28) ^ Int(scalar.value)) % MODULUS
-        }
+    var hash: UInt32 = 0
+    let MODULUS: UInt32 = 1_000_000_007
+    for b in key.utf8 {
+        hash = (hash << 4) | (hash >> 28)
+        hash = (hash ^ UInt32(b)) % MODULUS
     }
-    return hash
+    return Int(hash)
 }
 
 @main
 enum SimpleHash {
-    /* Driver Code */
+    /* Driver code */
     static func main() {
         let key = "Hello Algo"
 
         var hash = addHash(key: key)
-        print("Additive hash value is \(hash)")
+        print("Additive hash value: \(hash)")
 
         hash = mulHash(key: key)
-        print("Multiplicative hash value is \(hash)")
+        print("Multiplicative hash value: \(hash)")
 
         hash = xorHash(key: key)
-        print("XOR hash value is \(hash)")
+        print("XOR hash value: \(hash)")
 
         hash = rotHash(key: key)
-        print("Rotational hash value is \(hash)")
+        print("Rotation hash value: \(hash)")
     }
 }

@@ -17,7 +17,7 @@ func TestPreorderTraversalICompact(t *testing.T) {
 	fmt.Println("\n二分木を初期化")
 	PrintTree(root)
 
-	// 先行順走査
+	// 行きがけ順走査
 	res := make([]*TreeNode, 0)
 	preOrderI(root, &res)
 
@@ -34,12 +34,12 @@ func TestPreorderTraversalIICompact(t *testing.T) {
 	fmt.Println("\n二分木を初期化")
 	PrintTree(root)
 
-	// 先行順走査
+	// 行きがけ順走査
 	path := make([]*TreeNode, 0)
 	res := make([][]*TreeNode, 0)
 	preOrderII(root, &res, &path)
 
-	fmt.Println("\n根ノードからノード 7 までの経路をすべて出力")
+	fmt.Println("\n根から値が 7 のノードまでの経路をすべて出力")
 	for _, path := range res {
 		for _, node := range path {
 			fmt.Printf("%v ", node.Val)
@@ -54,12 +54,12 @@ func TestPreorderTraversalIIICompact(t *testing.T) {
 	fmt.Println("\n二分木を初期化")
 	PrintTree(root)
 
-	// 先行順走査
+	// 行きがけ順走査
 	path := make([]*TreeNode, 0)
 	res := make([][]*TreeNode, 0)
 	preOrderIII(root, &res, &path)
 
-	fmt.Println("\n根ノードからノード 7 までの経路をすべて出力（経路に値が 3 のノードを含まない）")
+	fmt.Println("\n根から値が 7 のノードまでの経路のうち、値が 3 のノードを含まないものをすべて出力")
 	for _, path := range res {
 		for _, node := range path {
 			fmt.Printf("%v ", node.Val)
@@ -74,14 +74,14 @@ func TestPreorderTraversalIIITemplate(t *testing.T) {
 	fmt.Println("\n二分木を初期化")
 	PrintTree(root)
 
-	// バックトラッキング法
+	// バックトラッキング
 	res := make([][]*TreeNode, 0)
 	state := make([]*TreeNode, 0)
 	choices := make([]*TreeNode, 0)
 	choices = append(choices, root)
 	backtrackIII(&state, &choices, &res)
 
-	fmt.Println("\n根ノードからノード 7 までの経路をすべて出力（経路に値が 3 のノードを含まない）")
+	fmt.Println("\n根から値が 7 のノードまでの経路のうち、値が 3 のノードを含まないものをすべて出力")
 	for _, path := range res {
 		for _, node := range path {
 			fmt.Printf("%v ", node.Val)

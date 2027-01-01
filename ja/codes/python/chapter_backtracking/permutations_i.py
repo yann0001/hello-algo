@@ -8,21 +8,21 @@ Author: krahets (krahets@163.com)
 def backtrack(
     state: list[int], choices: list[int], selected: list[bool], res: list[list[int]]
 ):
-    """バックトラッキング：順列 I"""
-    # 状態の長さが要素数に等しければ、解を記録
+    """バックトラッキングによる全順列 I"""
+    # 状態の長さが要素数に達したら解を記録する
     if len(state) == len(choices):
         res.append(list(state))
         return
-    # すべての選択肢を走査
+    # すべての選択肢を調べる
     for i, choice in enumerate(choices):
-        # 枝刈り：要素の重複選択を許可しない
+        # 枝刈り：同じ要素は二度選ばない
         if not selected[i]:
-            # 試行: 選択を行い、状態を更新
+            # 試行：選択して状態を更新する
             selected[i] = True
             state.append(choice)
-            # 次の選択へ進む
+            # 次の選択に進む
             backtrack(state, choices, selected, res)
-            # バックトラック：選択を取り消し、前の状態に戻す
+            # 後戻り：選択を取り消し、元の状態に戻す
             selected[i] = False
             state.pop()
 

@@ -6,112 +6,112 @@
 
 #include "../utils/common.h"
 
-/* 循環配列ベースの両端キュー */
+/* 循環配列を使った両端キュー */
 typedef struct {
-    int *nums;       // キュー要素を格納する配列
-    int front;       // 先頭ポインタ。先頭要素を指す
-    int queSize;     // 末尾ポインタ。キューの末尾 + 1 を指す
-    int queCapacity; // キューの容量
+    int *nums;       // 両端キューの要素を格納する配列
+    int front;       // 両端キューの先頭要素を指すインデックス
+    int queSize;     // 両端キューの要素数
+    int queCapacity; // 両端キューの容量
 } ArrayDeque;
 
-/* コンストラクタ */
+/* 生成関数 */
 ArrayDeque *newArrayDeque(int capacity) {
     ArrayDeque *deque = (ArrayDeque *)malloc(sizeof(ArrayDeque));
-    // 配列を初期化
+    // 配列を初期化する
     deque->queCapacity = capacity;
     deque->nums = (int *)malloc(sizeof(int) * deque->queCapacity);
     deque->front = deque->queSize = 0;
     return deque;
 }
 
-/* デストラクタ */
+/* 解放関数 */
 void delArrayDeque(ArrayDeque *deque) {
     free(deque->nums);
     free(deque);
 }
 
-/* 両端キューの容量を取得 */
+/* 両端キューの容量を取得する */
 int capacity(ArrayDeque *deque) {
     return deque->queCapacity;
 }
 
-/* 両端キューの長さを取得 */
+/* 両端キューの要素数を取得する */
 int size(ArrayDeque *deque) {
     return deque->queSize;
 }
 
-/* 両端キューが空かどうかを判定 */
+/* 両端キューが空かどうかを判定する */
 bool empty(ArrayDeque *deque) {
     return deque->queSize == 0;
 }
 
-/* 循環配列のインデックスを計算 */
+/* 循環配列のインデックスを求める */
 int dequeIndex(ArrayDeque *deque, int i) {
-    // 剰余演算により配列の先頭と末尾をつなげる
+    // 剰余を使って配列の先頭と末尾をつなぐ
     // i が配列の末尾を越えたら先頭に戻る
-    // i が配列の先頭を越えたら末尾に戻る
+    // i が配列の先頭より前に出たら末尾に回る
     return ((i + capacity(deque)) % capacity(deque));
 }
 
-/* キュー先頭にエンキュー */
+/* 先頭に追加する */
 void pushFirst(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("両端キューがいっぱいです\r\n");
+        printf("両端キューが満杯です\r\n");
         return;
     }
-    // 先頭ポインタを左に 1 つ移動する
-    // 剰余演算により front が配列の先頭を越えたあと末尾に戻るようにする
+    // 先頭のインデックスを左に 1 つ移す
+    // 剰余を使い、front が配列の先頭より前に出たら末尾に回るようにする
     deque->front = dequeIndex(deque, deque->front - 1);
-    // num をキューの先頭に追加
+    // num を両端キューの先頭に追加する
     deque->nums[deque->front] = num;
     deque->queSize++;
 }
 
-/* キュー末尾にエンキュー */
+/* 末尾に追加する */
 void pushLast(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("両端キューがいっぱいです\r\n");
+        printf("両端キューが満杯です\r\n");
         return;
     }
-    // キュー末尾ポインタを計算し、末尾インデックス + 1 を指す
+    // 両端キューの末尾要素の次の位置を示すインデックスを求める
     int rear = dequeIndex(deque, deque->front + deque->queSize);
-    // num をキュー末尾に追加
+    // num を両端キューの末尾に追加する
     deque->nums[rear] = num;
     deque->queSize++;
 }
 
-/* キュー先頭の要素にアクセス */
+/* 両端キューの先頭要素を参照する */
 int peekFirst(ArrayDeque *deque) {
-    // アクセス例外：双方向キューが空です
+    // 両端キューが空のときはアクセスできない
     assert(empty(deque) == 0);
     return deque->nums[deque->front];
 }
 
-/* キュー末尾の要素にアクセス */
+/* 両端キューの末尾要素を参照する */
 int peekLast(ArrayDeque *deque) {
-    // アクセス例外：双方向キューが空です
+    // 両端キューが空のときはアクセスできない
     assert(empty(deque) == 0);
     int last = dequeIndex(deque, deque->front + deque->queSize - 1);
     return deque->nums[last];
 }
 
-/* キュー先頭からデキュー */
+/* 先頭から取り出す */
 int popFirst(ArrayDeque *deque) {
     int num = peekFirst(deque);
-    // 先頭ポインタを 1 つ後ろへ進める
+    // 先頭のインデックスを 1 つ進める
     deque->front = dequeIndex(deque, deque->front + 1);
     deque->queSize--;
     return num;
 }
 
-/* キュー末尾からデキュー */
+/* 末尾から取り出す */
 int popLast(ArrayDeque *deque) {
     int num = peekLast(deque);
     deque->queSize--;
     return num;
 }
 
-/* 出力用の配列を返す */
+/* 表示用の配列を返す */
 int *toArray(ArrayDeque *deque, int *queSize) {
     *queSize = deque->queSize;
     int *res = (int *)calloc(deque->queSize, sizeof(int));
@@ -123,47 +123,58 @@ int *toArray(ArrayDeque *deque, int *queSize) {
     return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* 両端キューを初期化する */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
     printf("両端キュー deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* 要素にアクセス */
+    /* 要素を参照する */
     int peekFirstNum = peekFirst(deque);
     printf("先頭要素 peekFirst = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
     printf("末尾要素 peekLast = %d\r\n", peekLastNum);
 
-    /* 要素をエンキュー */
+    /* 要素を両端キューに追加する */
     pushLast(deque, 4);
-    printf("要素 4 を末尾に追加後 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    printf("末尾に 4 を追加した後の deque = ");
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     pushFirst(deque, 1);
-    printf("要素 1 を先頭に追加後 deque = ");
-    printArray(toArray(deque, &queSize), queSize);
+    printf("先頭に 1 を追加した後の deque = ");
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* 要素をデキュー */
+    /* 両端キューから要素を取り出す */
     int popLastNum = popLast(deque);
-    printf("末尾から取り出した要素 = %d ，末尾から取り出した後 deque= ", popLastNum);
-    printArray(toArray(deque, &queSize), queSize);
+    printf("末尾から取り出した要素 = %d 、末尾から取り出した後の deque= ", popLastNum);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
     int popFirstNum = popFirst(deque);
-    printf("先頭から取り出した要素 = %d ，先頭から取り出した後 deque= ", popFirstNum);
-    printArray(toArray(deque, &queSize), queSize);
+    printf("先頭から取り出した要素 = %d 、先頭から取り出した後の deque= ", popFirstNum);
+    arr = toArray(deque, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     int dequeSize = size(deque);
-    printf("両端キューの長さ size = %d\r\n", dequeSize);
+    printf("両端キューの要素数 size = %d\r\n", dequeSize);
 
-    /* キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     bool isEmpty = empty(deque);
-    printf("キューが空かどうか = %s\r\n", isEmpty ? "true" : "false");
+    printf("両端キューは空か = %s\r\n", isEmpty ? "true" : "false");
 
     // メモリを解放する
     delArrayDeque(deque);

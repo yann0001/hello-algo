@@ -6,33 +6,33 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 連結リストで実装したキュー ###
+### 連結リストを使ったキュー ###
 class LinkedListQueue
-  ### キューの長さを取得 ###
+  ### キューの要素数を取得する ###
   attr_reader :size
 
-  ### コンストラクタ ###
+  ### 初期化メソッド ###
   def initialize
     @front = nil  # 先頭ノード front
     @rear = nil   # 末尾ノード rear
     @size = 0
   end
 
-  ### キューが空か判定 ###
+  ### キューが空かどうかを判定する ###
   def is_empty?
     @front.nil?
   end
 
-  ### エンキュー ###
+  ### エンキューする ###
   def push(num)
-    # 末尾ノードの後ろに num を追加
+    # 値が num のノードを末尾ノードの後ろに追加する
     node = ListNode.new(num)
 
-    # キューが空なら、先頭ノードと末尾ノードの両方をそのノードに向ける
+    # キューが空なら、先頭と末尾の両方がこのノードを指すようにする
     if @front.nil?
       @front = node
       @rear = node
-    # キューが空でなければ、そのノードを末尾ノードの後ろに追加する
+    # キューが空でなければ、このノードを末尾ノードの後ろにつなぐ
     else
       @rear.next = node
       @rear = node
@@ -41,23 +41,23 @@ class LinkedListQueue
     @size += 1
   end
 
-  ### デキュー ###
+  ### デキューする ###
   def pop
     num = peek
-    # 先頭ノードを削除
+    # 先頭ノードを削除する
     @front = @front.next
     @size -= 1
     num
   end
 
-  ### 先頭要素にアクセス ###
+  ### キューの先頭要素を参照する ###
   def peek
-    raise IndexError, 'キューは空です' if is_empty?
+    raise IndexError, 'キューが空です' if is_empty?
 
     @front.val
   end
 
-  ### 連結リストを Array に変換して返す ###
+  ### 連結リストを配列に変換して返す ###
   def to_array
     queue = []
     temp = @front
@@ -69,12 +69,12 @@ class LinkedListQueue
   end
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
-  # キューを初期化
+  # キューを初期化する
   queue = LinkedListQueue.new
 
-  # 要素をキューに入れる
+  # 要素をキューに追加する
   queue.push(1)
   queue.push(3)
   queue.push(2)
@@ -82,20 +82,20 @@ if __FILE__ == $0
   queue.push(4)
   puts "キュー queue = #{queue.to_array}"
 
-  # キュー先頭の要素にアクセス
+  # キューの先頭要素を参照する
   peek = queue.peek
   puts "先頭要素 front = #{peek}"
 
-  # 要素をデキュー
+  # キューから要素を取り出す
   pop_front = queue.pop
-  puts "取り出した要素 pop = #{pop_front}"
-  puts "取り出し後 queue = #{queue.to_array}"
+  puts "デキューした要素 pop = #{pop_front}"
+  puts "デキュー後の queue = #{queue.to_array}"
 
-  # キューの長さを取得
+  # キューの要素数を取得する
   size = queue.size
-  puts "キューの長さ size = #{size}"
+  puts "キューの要素数 size = #{size}"
 
-  # キューが空かどうかを判定
+  # キューが空かどうかを判定する
   is_empty = queue.is_empty?
-  puts "キューが空かどうか = #{is_empty}"
+  puts "キューは空か = #{is_empty}"
 end

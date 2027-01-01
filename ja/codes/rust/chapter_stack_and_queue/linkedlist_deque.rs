@@ -9,11 +9,11 @@ use hello_algo_rust::include::print_util;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/* 双方向連結リストノード */
+/* 双方向連結リストのノード */
 pub struct ListNode<T> {
-    pub val: T,                                 // ノード値
-    pub next: Option<Rc<RefCell<ListNode<T>>>>, // 後継ノードへのポインタ
-    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // 前駆ノードへのポインタ
+    pub val: T,                                 // ノードの値
+    pub next: Option<Rc<RefCell<ListNode<T>>>>, // 次のノードへのポインタ
+    pub prev: Option<Rc<RefCell<ListNode<T>>>>, // 前のノードへのポインタ
 }
 
 impl<T> ListNode<T> {
@@ -26,12 +26,12 @@ impl<T> ListNode<T> {
     }
 }
 
-/* 双方向連結リストベースの両端キュー */
+/* 双方向連結リストを使った両端キュー */
 #[allow(dead_code)]
 pub struct LinkedListDeque<T> {
     front: Option<Rc<RefCell<ListNode<T>>>>, // 先頭ノード front
     rear: Option<Rc<RefCell<ListNode<T>>>>,  // 末尾ノード rear
-    que_size: usize,                         // 両端キューの長さ
+    que_size: usize,                         // 両端キューの要素数
 }
 
 impl<T: Copy> LinkedListDeque<T> {
@@ -43,28 +43,28 @@ impl<T: Copy> LinkedListDeque<T> {
         }
     }
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     pub fn size(&self) -> usize {
         return self.que_size;
     }
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     pub fn is_empty(&self) -> bool {
         return self.que_size == 0;
     }
 
-    /* エンキュー操作 */
+    /* 両端キューに要素を追加する */
     fn push(&mut self, num: T, is_front: bool) {
         let node = ListNode::new(num);
-        // 先頭へのエンキュー操作
+        // 先頭に追加する
         if is_front {
             match self.front.take() {
-                // 連結リストが空なら、front と rear の両方を node に向ける
+                // リストが空なら、front と rear の両方が node を指すようにする
                 None => {
                     self.rear = Some(node.clone());
                     self.front = Some(node);
                 }
-                // node を連結リストの先頭に追加
+                // node をリストの先頭に追加する
                 Some(old_front) => {
                     old_front.borrow_mut().prev = Some(node.clone());
                     node.borrow_mut().next = Some(old_front);
@@ -72,15 +72,15 @@ impl<T: Copy> LinkedListDeque<T> {
                 }
             }
         }
-        // 末尾へのエンキュー操作
+        // 末尾に追加する
         else {
             match self.rear.take() {
-                // 連結リストが空なら、front と rear の両方を node に向ける
+                // リストが空なら、front と rear の両方が node を指すようにする
                 None => {
                     self.front = Some(node.clone());
                     self.rear = Some(node);
                 }
-                // node を連結リストの末尾に追加
+                // node をリストの末尾に追加する
                 Some(old_rear) => {
                     old_rear.borrow_mut().next = Some(node.clone());
                     node.borrow_mut().prev = Some(old_rear);
@@ -88,26 +88,26 @@ impl<T: Copy> LinkedListDeque<T> {
                 }
             }
         }
-        self.que_size += 1; // キューの長さを更新
+        self.que_size += 1; // 両端キューの要素数を更新する
     }
 
-    /* キュー先頭にエンキュー */
+    /* 先頭に追加する */
     pub fn push_first(&mut self, num: T) {
         self.push(num, true);
     }
 
-    /* キュー末尾にエンキュー */
+    /* 末尾に追加する */
     pub fn push_last(&mut self, num: T) {
         self.push(num, false);
     }
 
-    /* デキュー操作 */
+    /* 両端キューから要素を取り出す */
     fn pop(&mut self, is_front: bool) -> Option<T> {
-        // キューが空なら、そのまま `None` を返す
+        // 両端キューが空なら、そのまま None を返す
         if self.is_empty() {
             return None;
         };
-        // キュー先頭からの取り出し
+        // 先頭から取り出す
         if is_front {
             self.front.take().map(|old_front| {
                 match old_front.borrow_mut().next.take() {
@@ -119,11 +119,11 @@ impl<T: Copy> LinkedListDeque<T> {
                         self.rear.take();
                     }
                 }
-                self.que_size -= 1; // キューの長さを更新
+                self.que_size -= 1; // 両端キューの要素数を更新する
                 old_front.borrow().val
             })
         }
-        // キュー末尾からの取り出し
+        // 末尾から取り出す
         else {
             self.rear.take().map(|old_rear| {
                 match old_rear.borrow_mut().prev.take() {
@@ -135,33 +135,33 @@ impl<T: Copy> LinkedListDeque<T> {
                         self.front.take();
                     }
                 }
-                self.que_size -= 1; // キューの長さを更新
+                self.que_size -= 1; // 両端キューの要素数を更新する
                 old_rear.borrow().val
             })
         }
     }
 
-    /* キュー先頭からデキュー */
+    /* 先頭から取り出す */
     pub fn pop_first(&mut self) -> Option<T> {
         return self.pop(true);
     }
 
-    /* キュー末尾からデキュー */
+    /* 末尾から取り出す */
     pub fn pop_last(&mut self) -> Option<T> {
         return self.pop(false);
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* 先頭ノードを参照する */
     pub fn peek_first(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.front.as_ref()
     }
 
-    /* キュー末尾の要素にアクセス */
+    /* 末尾ノードを参照する */
     pub fn peek_last(&self) -> Option<&Rc<RefCell<ListNode<T>>>> {
         self.rear.as_ref()
     }
 
-    /* 出力用の配列を返す */
+    /* 表示用の Vec を返す */
     pub fn to_array(&self, head: Option<&Rc<RefCell<ListNode<T>>>>) -> Vec<T> {
         let mut res: Vec<T> = Vec::new();
         fn recur<T: Copy>(cur: Option<&Rc<RefCell<ListNode<T>>>>, res: &mut Vec<T>) {
@@ -176,9 +176,9 @@ impl<T: Copy> LinkedListDeque<T> {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fn main() {
-    /* 両端キューを初期化 */
+    /* 両端キューを初期化する */
     let mut deque = LinkedListDeque::new();
     deque.push_last(3);
     deque.push_last(2);
@@ -186,33 +186,33 @@ fn main() {
     print!("両端キュー deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* 要素にアクセス */
+    /* 要素を参照する */
     let peek_first = deque.peek_first().unwrap().borrow().val;
     print!("\n先頭要素 peek_first = {}", peek_first);
     let peek_last = deque.peek_last().unwrap().borrow().val;
     print!("\n末尾要素 peek_last = {}", peek_last);
 
-    /* 要素をエンキュー */
+    /* 要素を両端キューに追加する */
     deque.push_last(4);
-    print!("\n要素 4 を末尾に追加後 deque = ");
+    print!("\n末尾に 4 を追加した後の deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
     deque.push_first(1);
-    print!("\n要素 1 を先頭に追加後 deque = ");
+    print!("\n先頭に 1 を追加した後の deque = ");
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* 要素をデキュー */
+    /* 両端キューから要素を取り出す */
     let pop_last = deque.pop_last().unwrap();
-    print!("\n末尾から取り出した要素 = {}、取り出し後 deque = ", pop_last);
+    print!("\n末尾から取り出した要素 = {}、末尾から取り出した後の deque = ", pop_last);
     print_util::print_array(&deque.to_array(deque.peek_first()));
     let pop_first = deque.pop_first().unwrap();
-    print!("\n先頭から取り出した要素 = {}、取り出し後 deque = ", pop_first);
+    print!("\n先頭から取り出した要素 = {}、先頭から取り出した後の deque = ", pop_first);
     print_util::print_array(&deque.to_array(deque.peek_first()));
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     let size = deque.size();
-    print!("\n両端キューの長さ size = {}", size);
+    print!("\n両端キューの要素数 size = {}", size);
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     let is_empty = deque.is_empty();
-    print!("\n両端キューが空かどうか = {}", is_empty);
+    print!("\n両端キューは空か = {}", is_empty);
 }

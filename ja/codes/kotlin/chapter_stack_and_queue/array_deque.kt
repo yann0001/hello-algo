@@ -6,96 +6,96 @@
 
 package chapter_stack_and_queue
 
-/* 循環配列ベースの両端キュー */
+/* 循環配列を使った両端キュー */
 /* コンストラクタ */
 class ArrayDeque(capacity: Int) {
     private var nums: IntArray = IntArray(capacity) // 両端キューの要素を格納する配列
-    private var front: Int = 0 // 先頭ポインタ。先頭要素を指す
-    private var queSize: Int = 0 // 両端キューの長さ
+    private var front: Int = 0 // 両端キューの先頭要素を指すインデックス
+    private var queSize: Int = 0 // 両端キューの要素数
 
-    /* 両端キューの容量を取得 */
+    /* 両端キューの容量を取得する */
     fun capacity(): Int {
         return nums.size
     }
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     fun size(): Int {
         return queSize
     }
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     fun isEmpty(): Boolean {
         return queSize == 0
     }
 
-    /* 循環配列のインデックスを計算 */
+    /* 循環配列のインデックスを求める */
     private fun index(i: Int): Int {
-        // 剰余演算により配列の先頭と末尾をつなげる
+        // 剰余を使って配列の先頭と末尾をつなぐ
         // i が配列の末尾を越えたら先頭に戻る
-        // i が配列の先頭を越えて前に出たら末尾に戻る
+        // i が配列の先頭より前に出たら末尾に回る
         return (i + capacity()) % capacity()
     }
 
-    /* キュー先頭にエンキュー */
+    /* 先頭に追加する */
     fun pushFirst(num: Int) {
         if (queSize == capacity()) {
-            println("双方向キューは満杯です")
+            println("両端キューが満杯です")
             return
         }
-        // 先頭ポインタを左に 1 つ移動する
-        // 剰余演算により、front が配列先頭を越えた後に末尾へ戻るようにする
+        // 先頭のインデックスを左に 1 つ移す
+        // 剰余を使い、front が配列の先頭より前に出たら末尾に回るようにする
         front = index(front - 1)
-        // num をキュー先頭に追加
+        // num を両端キューの先頭に追加する
         nums[front] = num
         queSize++
     }
 
-    /* キュー末尾にエンキュー */
+    /* 末尾に追加する */
     fun pushLast(num: Int) {
         if (queSize == capacity()) {
-            println("双方向キューは満杯です")
+            println("両端キューが満杯です")
             return
         }
-        // キュー末尾ポインタを計算し、末尾インデックス + 1 を指す
+        // 両端キューの末尾要素の次の位置を示すインデックスを求める
         val rear = index(front + queSize)
-        // num をキュー末尾に追加
+        // num を両端キューの末尾に追加する
         nums[rear] = num
         queSize++
     }
 
-    /* キュー先頭からデキュー */
+    /* 先頭から取り出す */
     fun popFirst(): Int {
         val num = peekFirst()
-        // 先頭ポインタを 1 つ後ろへ進める
+        // 先頭のインデックスを 1 つ進める
         front = index(front + 1)
         queSize--
         return num
     }
 
-    /* キュー末尾からデキュー */
+    /* 末尾から取り出す */
     fun popLast(): Int {
         val num = peekLast()
         queSize--
         return num
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* 両端キューの先頭要素を参照する */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return nums[front]
     }
 
-    /* キュー末尾の要素にアクセス */
+    /* 両端キューの末尾要素を参照する */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // 末尾要素のインデックスを計算
+        // 末尾要素のインデックスを求める
         val last = index(front + queSize - 1)
         return nums[last]
     }
 
-    /* 出力用の配列を返す */
+    /* 表示用の配列を返す */
     fun toArray(): IntArray {
-        // 有効長の範囲内のリスト要素のみを変換
+        // 両端キューの要素数に当たる範囲だけを変換する
         val res = IntArray(queSize)
         var i = 0
         var j = front
@@ -108,38 +108,38 @@ class ArrayDeque(capacity: Int) {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
-    /* 両端キューを初期化 */
+    /* 両端キューを初期化する */
     val deque = ArrayDeque(10)
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("双方向キュー deque = ${deque.toArray().contentToString()}")
+    println("両端キュー deque = ${deque.toArray().contentToString()}")
 
-    /* 要素にアクセス */
+    /* 要素を参照する */
     val peekFirst = deque.peekFirst()
     println("先頭要素 peekFirst = $peekFirst")
     val peekLast = deque.peekLast()
     println("末尾要素 peekLast = $peekLast")
 
-    /* 要素をエンキュー */
+    /* 要素を両端キューに追加する */
     deque.pushLast(4)
-    println("要素 4 を末尾に追加した後 deque = ${deque.toArray().contentToString()}")
+    println("末尾に 4 を追加した後の deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("要素 1 を先頭に追加した後 deque = ${deque.toArray().contentToString()}")
+    println("先頭に 1 を追加した後の deque = ${deque.toArray().contentToString()}")
 
-    /* 要素をデキュー */
+    /* 両端キューから要素を取り出す */
     val popLast = deque.popLast()
-    println("末尾から取り出した要素 = ${popLast}、末尾から取り出した後 deque = ${deque.toArray().contentToString()}")
+    println("末尾から取り出した要素 = ${popLast}、末尾から取り出した後の deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("先頭から取り出した要素 = ${popFirst}、先頭から取り出した後 deque = ${deque.toArray().contentToString()}")
+    println("先頭から取り出した要素 = ${popFirst}、先頭から取り出した後の deque = ${deque.toArray().contentToString()}")
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     val size = deque.size()
-    println("双方向キューの長さ size = $size")
+    println("両端キューの要素数 size = $size")
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     val isEmpty = deque.isEmpty()
-    println("双方向キューが空かどうか = $isEmpty")
+    println("両端キューは空か = $isEmpty")
 }

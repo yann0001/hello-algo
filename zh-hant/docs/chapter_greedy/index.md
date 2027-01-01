@@ -1,9 +1,9 @@
-# 貪婪
+# 貪婪法
 
-![貪婪](../assets/covers/chapter_greedy.jpg)
+![貪婪法](../assets/covers/chapter_greedy.jpg)
 
 !!! abstract
 
-    向日葵朝著太陽轉動，時刻追求自身成長的最大可能。
+    向日葵朝著太陽轉動，始終追尋充沛的陽光。
 
-    貪婪策略在一輪輪的簡單選擇中，逐步導向最佳答案。
+    貪婪法時刻追求眼前最好，最終導向理想答案。

@@ -18,7 +18,7 @@
 extern "C" {
 #endif
 
-/* 配列を出力する */
+/* 配列を表示する */
 void printArray(int arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -31,7 +31,7 @@ void printArray(int arr[], int size) {
     printf("%d]\n", arr[size - 1]);
 }
 
-/* 配列を出力する */
+/* 配列を表示する */
 void printArrayFloat(float arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -44,7 +44,7 @@ void printArrayFloat(float arr[], int size) {
     printf("%.2f]\n", arr[size - 1]);
 }
 
-/* 連結リストを出力 */
+/* 連結リストを表示する */
 void printLinkedList(ListNode *node) {
     if (node == NULL) {
         return;
@@ -58,16 +58,8 @@ void printLinkedList(ListNode *node) {
 
 typedef struct Trunk {
     struct Trunk *prev;
-    char *str;
+    const char *str;
 } Trunk;
-
-Trunk *newTrunk(Trunk *prev, char *str) {
-    Trunk *trunk = (Trunk *)malloc(sizeof(Trunk));
-    trunk->prev = prev;
-    trunk->str = (char *)malloc(sizeof(char) * 10);
-    strcpy(trunk->str, str);
-    return trunk;
-}
 
 void showTrunks(Trunk *trunk) {
     if (trunk == NULL) {
@@ -78,50 +70,51 @@ void showTrunks(Trunk *trunk) {
 }
 
 /**
- * 二分木を出力
- * This tree printer is borrowed from TECHIE DELIGHT
+ * 二分木を表示する
+ * 木の表示には TECHIE DELIGHT のコードを使用
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
 void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     if (node == NULL) {
         return;
     }
-    char *prev_str = "    ";
-    Trunk *trunk = newTrunk(prev, prev_str);
-    printTreeHelper(node->right, trunk, true);
+    const char *prev_str = "    ";
+    Trunk trunk = {prev, prev_str};
+    printTreeHelper(node->right, &trunk, true);
     if (prev == NULL) {
-        trunk->str = "———";
+        trunk.str = "———";
     } else if (isRight) {
-        trunk->str = "/———";
+        trunk.str = "/———";
         prev_str = "   |";
     } else {
-        trunk->str = "\\———";
+        trunk.str = "\\———";
         prev->str = prev_str;
     }
-    showTrunks(trunk);
+    showTrunks(&trunk);
     printf("%d\n", node->val);
 
     if (prev != NULL) {
         prev->str = prev_str;
     }
-    trunk->str = "   |";
+    trunk.str = "   |";
 
-    printTreeHelper(node->left, trunk, false);
+    printTreeHelper(node->left, &trunk, false);
 }
 
-/* 二分木を出力 */
+/* 二分木を表示する */
 void printTree(TreeNode *root) {
     printTreeHelper(root, NULL, false);
 }
 
-/* ヒープを出力 */
+/* ヒープを表示する */
 void printHeap(int arr[], int size) {
     TreeNode *root;
     printf("ヒープの配列表現：");
     printArray(arr, size);
-    printf("ヒープの木構造表現：\n");
+    printf("ヒープの木構造：\n");
     root = arrayToTree(arr, size);
     printTree(root);
+    freeMemoryTree(root);
 }
 
 #ifdef __cplusplus

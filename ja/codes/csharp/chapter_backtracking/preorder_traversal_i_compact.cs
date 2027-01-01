@@ -9,13 +9,13 @@ namespace hello_algo.chapter_backtracking;
 public class preorder_traversal_i_compact {
     List<TreeNode> res = [];
 
-    /* 前順走査：例題 1 */
+    /* 行きがけ順走査：例題 1 */
     void PreOrder(TreeNode? root) {
         if (root == null) {
             return;
         }
         if (root.val == 7) {
-            // 解を記録
+            // 解を記録する
             res.Add(root);
         }
         PreOrder(root.left);
@@ -28,7 +28,7 @@ public class preorder_traversal_i_compact {
         Console.WriteLine("\n二分木を初期化");
         PrintUtil.PrintTree(root);
 
-        // 先行順走査
+        // 行きがけ順走査
         PreOrder(root);
 
         Console.WriteLine("\n値が 7 のノードをすべて出力");

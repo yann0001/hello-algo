@@ -12,12 +12,15 @@ extern "C" {
 #endif
 
 #include <limits.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 #define MAX_NODE_SIZE 5000
 
-/* 二分木ノード構造体 */
+/* 二分木のノードを表す構造体 */
 typedef struct TreeNode {
-    int val;                // ノード値
+    int val;                // ノードの値
     int height;             // ノードの高さ
     struct TreeNode *left;  // 左の子ノードへのポインタ
     struct TreeNode *right; // 右の子ノードへのポインタ
@@ -35,59 +38,67 @@ TreeNode *newTreeNode(int val) {
     return node;
 }
 
-// シリアライズの符号化規則は以下を参照:
-// https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-// 二分木の配列表現:
+// シリアライズ時の符号化規則は以下を参照
+// https://www.hello-algo.com/ja/chapter_tree/array_representation_of_tree/
+// 二分木の配列表現：
 // [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
-// 二分木の連結リスト表現:
-// /——— 15
-// /——— 7
-// /——— 3
-// |    \——— 6
-// |        \——— 12
+// 二分木の連結表現：
+//             /——— 15
+//         /——— 7
+//     /——— 3
+//    |    \——— 6
+//    |        \——— 12
 // ——— 1
-// \——— 2
-// |    /——— 9
-// \——— 4
-// \——— 8
+//     \——— 2
+//        |    /——— 9
+//         \——— 4
+//             \——— 8
 
-/* リストを二分木にデシリアライズする: 再帰 */
+/* リストをデシリアライズして二分木を復元する（再帰） */
 TreeNode *arrayToTreeDFS(int *arr, int size, int i) {
     if (i < 0 || i >= size || arr[i] == INT_MAX) {
         return NULL;
     }
-    TreeNode *root = (TreeNode *)malloc(sizeof(TreeNode));
-    root->val = arr[i];
+    TreeNode *root = newTreeNode(arr[i]);
     root->left = arrayToTreeDFS(arr, size, 2 * i + 1);
     root->right = arrayToTreeDFS(arr, size, 2 * i + 2);
     return root;
 }
 
-/* リストを二分木にデシリアライズする */
+/* リストをデシリアライズして二分木を復元する */
 TreeNode *arrayToTree(int *arr, int size) {
     return arrayToTreeDFS(arr, size, 0);
 }
 
-/* 二分木をリストにシリアライズする: 再帰 */
-void treeToArrayDFS(TreeNode *root, int i, int *res, int *size) {
-    if (root == NULL) {
-        return;
+/* 二分木をリストにシリアライズする（再帰） */
+bool treeToArrayDFS(TreeNode *root, size_t i, int **res, int *size) {
+    if (root == NULL)
+        return true;
+    if (i >= INT_MAX || i >= SIZE_MAX / sizeof(int))
+        return false;
+    if (i >= (size_t)*size) {
+        int *tmp = realloc(*res, (i + 1) * sizeof(int));
+        if (tmp == NULL)
+            return false;
+        *res = tmp;
+        for (size_t j = *size; j < i; j++)
+            tmp[j] = INT_MAX;
+        *size = (int)i + 1;
     }
-    while (i >= *size) {
-        res = realloc(res, (*size + 1) * sizeof(int));
-        res[*size] = INT_MAX;
-        (*size)++;
-    }
-    res[i] = root->val;
-    treeToArrayDFS(root->left, 2 * i + 1, res, size);
-    treeToArrayDFS(root->right, 2 * i + 2, res, size);
+    (*res)[i] = root->val;
+    return treeToArrayDFS(root->left, 2 * i + 1, res, size) &&
+           treeToArrayDFS(root->right, 2 * i + 2, res, size);
 }
 
 /* 二分木をリストにシリアライズする */
 int *treeToArray(TreeNode *root, int *size) {
     *size = 0;
     int *res = NULL;
-    treeToArrayDFS(root, 0, res, size);
+    if (!treeToArrayDFS(root, 0, &res, size)) {
+        free(res);
+        *size = 0;
+        return NULL;
+    }
     return res;
 }
 

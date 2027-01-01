@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Searching is an adventure into the unknown, where we may need to traverse every corner of the mysterious space, or we may be able to quickly lock onto the target.
-
-    In this journey of discovery, each exploration may yield an unexpected answer.
+    The answer may be right before our eyes, or hidden deep within.
+    
+    Search with curiosity, and we will find it in the end.

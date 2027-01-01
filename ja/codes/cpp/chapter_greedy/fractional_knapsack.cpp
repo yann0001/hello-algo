@@ -16,33 +16,33 @@ class Item {
     }
 };
 
-/* 分数ナップサック：貪欲法 */
+/* 分割可能ナップサック（貪欲法） */
 double fractionalKnapsack(vector<int> &wgt, vector<int> &val, int cap) {
-    // 重さと価値の 2 属性を持つ品物リストを作成
+    // 重さと価値の 2 つの属性を持つ品物のリストを作る
     vector<Item> items;
     for (int i = 0; i < wgt.size(); i++) {
         items.push_back(Item(wgt[i], val[i]));
     }
-    // 単位価値 item.v / item.w の高い順にソートする
+    // 単位重量あたりの価値 item.v / item.w の降順にソートする
     sort(items.begin(), items.end(), [](Item &a, Item &b) { return (double)a.v / a.w > (double)b.v / b.w; });
     // 貪欲選択を繰り返す
     double res = 0;
     for (auto &item : items) {
         if (item.w <= cap) {
-            // 残り容量が十分なら、現在の品物を丸ごとナップサックに入れる
+            // 残り容量が十分なら、現在の品物を丸ごと入れる
             res += item.v;
             cap -= item.w;
         } else {
-            // 残り容量が足りない場合は、現在の品物の一部だけをナップサックに入れる
+            // 残り容量が足りなければ、現在の品物の一部を入れる
             res += (double)item.v / item.w * cap;
-            // 残り容量がないため、ループを抜ける
+            // 残り容量がないためループを抜ける
             break;
         }
     }
     return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
     vector<int> wgt = {10, 20, 30, 40, 50};
     vector<int> val = {50, 120, 150, 210, 240};
@@ -50,7 +50,7 @@ int main() {
 
     // 貪欲法
     double res = fractionalKnapsack(wgt, val, cap);
-    cout << "ナップサック容量を超えない最大価値は " << res << endl;
+    cout << "容量内で得られる品物の合計価値の最大値は " << res << endl;
 
     return 0;
 }

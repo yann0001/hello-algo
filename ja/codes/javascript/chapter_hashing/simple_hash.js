@@ -39,22 +39,23 @@ function rotHash(key) {
     let hash = 0;
     const MODULUS = 1000000007;
     for (const c of key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+        hash = (hash << 4) | (hash >>> 28);
+        hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
     }
     return hash;
 }
 
-/* Driver Code */
-const key = 'Hello アルゴリズム';
+/* 実行例 */
+const key = 'Hello Algo';
 
 let hash = addHash(key);
-console.log('加算ハッシュ値は ' + hash);
+console.log('加算ハッシュの値は ' + hash);
 
 hash = mulHash(key);
-console.log('乗算ハッシュ値は ' + hash);
+console.log('乗算ハッシュの値は ' + hash);
 
 hash = xorHash(key);
-console.log('XORハッシュ値は ' + hash);
+console.log('XOR ハッシュの値は ' + hash);
 
 hash = rotHash(key);
-console.log('回転ハッシュ値は ' + hash);
+console.log('回転ハッシュの値は ' + hash);

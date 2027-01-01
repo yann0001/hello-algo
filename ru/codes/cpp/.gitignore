@@ -1,10 +1,15 @@
-# Ignore all
+# Игнорировать всё
 *
-# Unignore all with extensions
+# Включить все файлы с расширением
 !*.*
-# Unignore all dirs
+# Включить все каталоги
 !*/
 
 *.dSYM/
+*.exe
 
 build/
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json

@@ -21,26 +21,26 @@ class Item {
 }
 
 public class fractional_knapsack {
-    /* 分数ナップサック：貪欲法 */
+    /* 分割可能ナップサック（貪欲法） */
     static double fractionalKnapsack(int[] wgt, int[] val, int cap) {
-        // 重さと価値の 2 属性を持つ品物リストを作成
+        // 重さと価値の 2 つの属性を持つ品物のリストを作る
         Item[] items = new Item[wgt.length];
         for (int i = 0; i < wgt.length; i++) {
             items[i] = new Item(wgt[i], val[i]);
         }
-        // 単位価値 item.v / item.w の高い順にソートする
+        // 単位重量あたりの価値 item.v / item.w の降順にソートする
         Arrays.sort(items, Comparator.comparingDouble(item -> -((double) item.v / item.w)));
         // 貪欲選択を繰り返す
         double res = 0;
         for (Item item : items) {
             if (item.w <= cap) {
-                // 残り容量が十分なら、現在の品物を丸ごとナップサックに入れる
+                // 残り容量が十分なら、現在の品物を丸ごと入れる
                 res += item.v;
                 cap -= item.w;
             } else {
-                // 残り容量が足りない場合は、現在の品物の一部だけをナップサックに入れる
+                // 残り容量が足りなければ、現在の品物の一部を入れる
                 res += (double) item.v / item.w * cap;
-                // 残り容量がないため、ループを抜ける
+                // 残り容量がないためループを抜ける
                 break;
             }
         }
@@ -54,6 +54,6 @@ public class fractional_knapsack {
 
         // 貪欲法
         double res = fractionalKnapsack(wgt, val, cap);
-        System.out.println("ナップサック容量を超えない最大価値は " + res);
+        System.out.println("容量内で得られる品物の合計価値の最大値は " + res);
     }
 }

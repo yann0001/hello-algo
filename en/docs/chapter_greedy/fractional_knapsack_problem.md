@@ -1,52 +1,52 @@
-# Fractional Knapsack Problem
+# Fractional knapsack problem
 
 !!! question
 
-    Given $n$ items, where the weight of the $i$-th item is $wgt[i-1]$ and its value is $val[i-1]$, and a knapsack with capacity $cap$. Each item can be selected only once, **but a fraction of an item may be selected, with its value proportional to the selected weight**. What is the maximum total value that can be placed in the knapsack under the capacity constraint? An example is shown in the figure below.
+    You are given $n$ items and a knapsack of capacity $cap$. Item $i$ has weight $wgt[i-1]$ and value $val[i-1]$. You can select each item only once, **but you may take a fraction of it and receive the corresponding fraction of its value**. What is the maximum total value you can pack within the weight limit? The figure below shows an example.
 
-![Example data for the fractional knapsack problem](fractional_knapsack_problem.assets/fractional_knapsack_example.png)
+![Example data for fractional knapsack](fractional_knapsack_problem.assets/fractional_knapsack_example.svg)
 
-The fractional knapsack problem is very similar overall to the 0-1 knapsack problem, with states including the current item $i$ and capacity $c$, and the goal being to maximize value under the limited knapsack capacity.
+Fractional knapsack closely resembles 0-1 knapsack. The state includes the current item $i$ and capacity $c$, and the goal is to maximize total value within the capacity limit.
 
-The difference is that this problem allows selecting only a fraction of an item. As shown in the figure below, **we can split an item arbitrarily and compute its value in proportion to the selected weight**.
+Here, however, we can take just part of an item. As the figure below shows, **we can divide an item at any point and calculate the value of the portion in proportion to its weight**.
 
-1. For item $i$, its value per unit weight is $val[i-1] / wgt[i-1]$, referred to as unit value.
-2. Suppose we put a portion of item $i$ with weight $w$ into the knapsack, then the value added to the knapsack is $w \times val[i-1] / wgt[i-1]$.
+1. For item $i$, the value per unit of weight is $val[i-1] / wgt[i-1]$. We call this its unit value.
+2. If we take a portion of item $i$ that weighs $w$, it adds $w \times val[i-1] / wgt[i-1]$ to the value in the knapsack.
 
-![Value of items per unit weight](fractional_knapsack_problem.assets/fractional_knapsack_unit_value.png)
+![Value per unit of weight](fractional_knapsack_problem.assets/fractional_knapsack_unit_value.svg)
 
-### Greedy Strategy Determination
+### Choosing a greedy strategy
 
-Maximizing the total value in the knapsack **essentially means prioritizing items with higher value per unit weight**. From this observation, we can derive the greedy strategy shown in the figure below.
+To maximize total value in the knapsack, **we want the greatest possible value for each unit of weight**. This leads to the greedy strategy shown below.
 
-1. Sort items by unit value from high to low.
-2. Iterate through all items, **greedily selecting the item with the highest unit value in each round**.
-3. If the remaining knapsack capacity is insufficient, use a portion of the current item to fill the knapsack.
+1. Sort the items in descending order of unit value.
+2. Go through the items, **choosing the one with the highest remaining unit value at each step**.
+3. If the current item does not fit, take just enough of it to fill the knapsack.
 
-![Greedy strategy for the fractional knapsack problem](fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.png)
+![Greedy strategy for fractional knapsack](fractional_knapsack_problem.assets/fractional_knapsack_greedy_strategy.svg)
 
-### Code Implementation
+### Implementation
 
-We define an `Item` class so that items can be sorted by unit value. We then iterate through the sorted items greedily, stopping once the knapsack is full and returning the result:
+We define an `Item` class so we can sort the items by unit value. The loop makes one greedy choice at a time. Once the knapsack is full, we exit the loop and return the result:
 
 ```src
 [file]{fractional_knapsack}-[class]{}-[func]{fractional_knapsack}
 ```
 
-Built-in sorting algorithms usually take $O(n \log n)$ time, and their space complexity is usually $O(\log n)$ or $O(n)$, depending on the specific implementation of the programming language.
+A built-in sort typically takes $O(n \log n)$ time and $O(\log n)$ or $O(n)$ space, depending on the language's implementation.
 
-Apart from sorting, in the worst case the entire item list needs to be traversed, **therefore the time complexity is $O(n)$**, where $n$ is the number of items.
+After sorting, we may have to scan the entire list in the worst case, **so the scan takes $O(n)$ time**, where $n$ is the number of items.
 
-Since an `Item` object list is initialized, **the space complexity is $O(n)$**.
+We create a list of `Item` objects, **so the space complexity is $O(n)$**.
 
-### Correctness Proof
+### Proof of correctness
 
-We use proof by contradiction. Suppose item $x$ has the highest unit value, and some algorithm produces an optimal value `res`, but the resulting solution does not include item $x$.
+We use proof by contradiction. Suppose item $x$ has the highest unit value and some algorithm finds a maximum value of `res` without including item $x$.
 
-Now remove one unit of weight from any item in the knapsack and replace it with one unit of weight from item $x$. Since item $x$ has the highest unit value, the total value after the replacement must be greater than `res`. **This contradicts the assumption that `res` is optimal, proving that any optimal solution must include item $x$**.
+Remove one unit of weight of any item in the knapsack and replace it with one unit of item $x$. Since item $x$ has the highest unit value, the new total must exceed `res`. **This contradicts the assumption that `res` is optimal, so an optimal solution must include item $x$**.
 
-We can construct the same contradiction for the other items in the solution as well. In summary, **items with higher unit value are always the better choice**, which proves that the greedy strategy is effective.
+We can make the same argument for the other items in the solution. In short, **an item with a higher unit value is always a better choice**, which establishes the greedy strategy.
 
-As shown in the figure below, if we treat item weight and unit value as the horizontal and vertical axes of a two-dimensional chart, then the fractional knapsack problem can be viewed as "finding the maximum area enclosed within a bounded interval on the horizontal axis." This analogy helps explain the effectiveness of the greedy strategy from a geometric perspective.
+The figure below plots weight on the horizontal axis and unit value on the vertical axis. In these terms, the fractional knapsack problem asks how much area we can cover within a fixed horizontal interval. This gives us a geometric way to see why the greedy strategy works.
 
-![Geometric representation of the fractional knapsack problem](fractional_knapsack_problem.assets/fractional_knapsack_area_chart.png)
+![A geometric view of fractional knapsack](fractional_knapsack_problem.assets/fractional_knapsack_area_chart.svg)

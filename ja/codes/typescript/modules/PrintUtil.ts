@@ -7,7 +7,7 @@
 import { ListNode } from './ListNode';
 import { TreeNode, arrToTree } from './TreeNode';
 
-/* 連結リストを出力 */
+/* 連結リストを表示する */
 function printLinkedList(head: ListNode | null): void {
     const list: string[] = [];
     while (head !== null) {
@@ -28,15 +28,15 @@ class Trunk {
 }
 
 /**
- * 二分木を出力
- * This tree printer is borrowed from TECHIE DELIGHT
+ * 二分木を表示する
+ * 木の表示には TECHIE DELIGHT のコードを使用
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
 function printTree(root: TreeNode | null) {
     printTreeHelper(root, null, false);
 }
 
-/* 二分木を出力 */
+/* 二分木を表示する */
 function printTreeHelper(
     root: TreeNode | null,
     prev: Trunk | null,
@@ -81,11 +81,11 @@ function showTrunks(p: Trunk | null) {
     process.stdout.write(p.str);
 }
 
-/* ヒープを出力 */
+/* ヒープを表示する */
 function printHeap(arr: number[]): void {
     console.log('ヒープの配列表現：');
     console.log(arr);
-    console.log('ヒープの木構造表現：');
+    console.log('ヒープの木構造：');
     const root = arrToTree(arr);
     printTree(root);
 }

@@ -19,15 +19,15 @@ struct ListNode {
     }
 };
 
-/* Десериализовать список в связный список */
+/* Восстановить связный список из списка значений */
 ListNode *vecToLinkedList(vector<int> list) {
-    ListNode *dum = new ListNode(0);
-    ListNode *head = dum;
+    ListNode dum(0);
+    ListNode *head = &dum;
     for (int val : list) {
         head->next = new ListNode(val);
         head = head->next;
     }
-    return dum->next;
+    return dum.next;
 }
 
 /* Освободить память, выделенную под связный список */

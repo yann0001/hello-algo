@@ -4,19 +4,19 @@ Created Time: 2024-05-07
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 最大容量：貪欲法 ###
+### 最大容量（貪欲法） ###
 def max_capacity(ht)
-  # i, j を初期化し、それぞれ配列の両端に置く
+  # i と j を配列の両端に置く
   i, j = 0, ht.length - 1
-  # 初期の最大容量は 0
+  # 最大容量の初期値は 0
   res = 0
 
-  # 2 枚の板が出会うまで貪欲選択を繰り返す
+  # 両方の板が同じ位置に来るまで貪欲選択を繰り返す
   while i < j
     # 最大容量を更新する
     cap = [ht[i], ht[j]].min * (j - i)
     res = [res, cap].max
-    # 短い方を内側へ動かす
+    # 低い板のポインタを内側へ動かす
     if ht[i] < ht[j]
       i += 1
     else
@@ -27,7 +27,7 @@ def max_capacity(ht)
   res
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
   ht = [3, 8, 5, 2, 7, 7, 3, 4]
 

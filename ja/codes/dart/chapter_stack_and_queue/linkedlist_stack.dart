@@ -6,26 +6,26 @@
 
 import '../utils/list_node.dart';
 
-/* 連結リストクラスに基づくスタック */
+/* 連結リストのクラスを使ったスタック */
 class LinkedListStack {
-  ListNode? _stackPeek; // 先頭ノードをスタックトップとする
-  int _stkSize = 0; // スタックの長さ
+  ListNode? _stackPeek; // 先頭ノードをスタックのトップとする
+  int _stkSize = 0; // スタックの要素数
 
   LinkedListStack() {
     _stackPeek = null;
   }
 
-  /* スタックの長さを取得 */
+  /* スタックの要素数を取得する */
   int size() {
     return _stkSize;
   }
 
-  /* スタックが空かどうかを判定 */
+  /* スタックが空かどうかを判定する */
   bool isEmpty() {
     return _stkSize == 0;
   }
 
-  /* プッシュ */
+  /* プッシュする */
   void push(int _num) {
     final ListNode node = ListNode(_num);
     node.next = _stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
     _stkSize++;
   }
 
-  /* ポップ */
+  /* ポップする */
   int pop() {
     final int _num = peek();
     _stackPeek = _stackPeek!.next;
@@ -41,7 +41,7 @@ class LinkedListStack {
     return _num;
   }
 
-  /* スタックトップの要素にアクセス */
+  /* スタックのトップを参照する */
   int peek() {
     if (_stackPeek == null) {
       throw Exception("スタックが空です");
@@ -62,12 +62,12 @@ class LinkedListStack {
   }
 }
 
-/* Driver Code */
+/* 実行例 */
 void main() {
-  /* スタックを初期化 */
+  /* スタックを初期化する */
   final LinkedListStack stack = LinkedListStack();
 
-  /* 要素をプッシュ */
+  /* 要素をプッシュする */
   stack.push(1);
   stack.push(3);
   stack.push(2);
@@ -75,19 +75,19 @@ void main() {
   stack.push(4);
   print("スタック stack = ${stack.toList()}");
 
-  /* スタックトップの要素にアクセス */
+  /* スタックのトップを参照する */
   final int peek = stack.peek();
-  print("スタックトップの要素 peek = $peek");
+  print("スタックのトップの要素 peek = $peek");
 
-  /* 要素をポップ */
+  /* 要素をポップする */
   final int pop = stack.pop();
-  print("ポップした要素 pop = $pop ，ポップ後の stack = ${stack.toList()}");
+  print("ポップした要素 pop = $pop 、ポップ後の stack = ${stack.toList()}");
 
-  /* スタックの長さを取得 */
+  /* スタックの要素数を取得する */
   final int size = stack.size();
-  print("スタックの長さ size = $size");
+  print("スタックの要素数 size = $size");
 
-  /* 空かどうかを判定 */
+  /* 空かどうかを判定する */
   final bool isEmpty = stack.isEmpty();
-  print("スタックが空かどうか = $isEmpty");
+  print("スタックは空か = $isEmpty");
 }

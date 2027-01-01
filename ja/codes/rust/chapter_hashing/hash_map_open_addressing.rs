@@ -10,14 +10,14 @@ mod array_hash_map;
 
 use array_hash_map::Pair;
 
-/* オープンアドレス法ハッシュテーブル */
+/* オープンアドレス法によるハッシュ表 */
 struct HashMapOpenAddressing {
-    size: usize,                // キーと値のペア数
-    capacity: usize,            // ハッシュテーブル容量
-    load_thres: f64,            // リサイズを発動する負荷率のしきい値
-    extend_ratio: usize,        // 拡張倍率
-    buckets: Vec<Option<Pair>>, // バケット配列
-    TOMBSTONE: Option<Pair>,    // 削除済みマーク
+    size: usize,                // キーと値のペアの数
+    capacity: usize,            // ハッシュ表の容量
+    load_thres: f64,            // 表を拡張する負荷率のしきい値
+    extend_ratio: usize,        // 容量の拡張倍率
+    buckets: Vec<Option<Pair>>, // バケットの配列
+    TOMBSTONE: Option<Pair>,    // 削除済みマーカー
 }
 
 impl HashMapOpenAddressing {
@@ -46,88 +46,84 @@ impl HashMapOpenAddressing {
         self.size as f64 / self.capacity as f64
     }
 
-    /* key に対応するバケットインデックスを探す */
+    /* key に対応するバケットのインデックスを探す */
     fn find_bucket(&mut self, key: i32) -> usize {
         let mut index = self.hash_func(key);
-        let mut first_tombstone = -1;
-        // 線形プロービングを行い、空バケットに達したら終了
-        while self.buckets[index].is_some() {
-            // `key` に遭遇したら、対応するバケットのインデックスを返す
-            if self.buckets[index].as_ref().unwrap().key == key {
-                // 以前に削除マークに遭遇していた場合は、キーと値のペアをそのインデックスへ移動する
-                if first_tombstone != -1 {
-                    self.buckets[first_tombstone as usize] = self.buckets[index].take();
+        let mut first_tombstone = None;
+        for _ in 0..self.capacity {
+            let Some(bucket) = &self.buckets[index] else {
+                break;
+            };
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if Some(bucket) == self.TOMBSTONE.as_ref() {
+                first_tombstone.get_or_insert(index);
+            } else if bucket.key == key {
+                // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
+                if let Some(first) = first_tombstone {
+                    self.buckets[first] = self.buckets[index].take();
                     self.buckets[index] = self.TOMBSTONE.clone();
-                    return first_tombstone as usize; // 移動後のバケットインデックスを返す
+                    return first; // 移動先のバケットのインデックスを返す
                 }
                 return index; // バケットのインデックスを返す
             }
-            // 最初に見つかった削除マークを記録
-            if first_tombstone == -1 && self.buckets[index] == self.TOMBSTONE {
-                first_tombstone = index as i32;
-            }
-            // バケットのインデックスを計算し、末尾を越えたら先頭に戻る
+            // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % self.capacity;
         }
-        // key が存在しない場合は追加位置のインデックスを返す
-        if first_tombstone == -1 {
-            index
-        } else {
-            first_tombstone as usize
-        }
+        // key がなければ挿入位置のインデックスを返す
+        first_tombstone.unwrap_or(index)
     }
 
-    /* 検索操作 */
+    /* 検索 */
     fn get(&mut self, key: i32) -> Option<&str> {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = self.find_bucket(key);
-        // キーと値の組が見つかったら、対応する val を返す
+        // ペアが見つかったら対応する val を返す
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             return self.buckets[index].as_ref().map(|pair| &pair.val as &str);
         }
-        // キーと値の組が存在しなければ null を返す
+        // ペアがなければ null を返す
         None
     }
 
-    /* 追加操作 */
+    /* 追加 */
     fn put(&mut self, key: i32, val: String) {
-        // 負荷率がしきい値を超えたら、リサイズを実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if self.load_factor() > self.load_thres {
             self.extend();
         }
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = self.find_bucket(key);
-        // キーと値の組が見つかったら、val を上書きして返す
+        // ペアが見つかったら val を上書きして処理を終える
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             self.buckets[index].as_mut().unwrap().val = val;
             return;
         }
-        // キーと値の組が存在しない場合は、その組を追加する
+        // ペアがなければ新しく追加する
         self.buckets[index] = Some(Pair { key, val });
         self.size += 1;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     fn remove(&mut self, key: i32) {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = self.find_bucket(key);
-        // キーと値の組が見つかったら、削除マーカーで上書きする
+        // ペアが見つかったら削除済みマーカーで置き換える
         if self.buckets[index].is_some() && self.buckets[index] != self.TOMBSTONE {
             self.buckets[index] = self.TOMBSTONE.clone();
             self.size -= 1;
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     fn extend(&mut self) {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         let buckets_tmp = self.buckets.clone();
-        // リサイズ後の新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         self.capacity *= self.extend_ratio;
         self.buckets = vec![None; self.capacity];
         self.size = 0;
 
-        // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+        // 元のハッシュ表から新しい表にペアを移す
         for pair in buckets_tmp {
             if pair.is_none() || pair == self.TOMBSTONE {
                 continue;
@@ -137,7 +133,7 @@ impl HashMapOpenAddressing {
             self.put(pair.key, pair.val);
         }
     }
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     fn print(&self) {
         for pair in &self.buckets {
             if pair.is_none() {
@@ -152,30 +148,30 @@ impl HashMapOpenAddressing {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fn main() {
-    /* ハッシュテーブルを初期化 */
+    /* ハッシュ表を初期化する */
     let mut hashmap = HashMapOpenAddressing::new();
 
-    /* 追加操作 */
-    // ハッシュテーブルにキーと値のペア (key, value) を追加
-    hashmap.put(12836, "シャオハー".to_string());
-    hashmap.put(15937, "シャオロー".to_string());
-    hashmap.put(16750, "シャオスワン".to_string());
-    hashmap.put(13276, "シャオファー".to_string());
-    hashmap.put(10583, "シャオヤー".to_string());
+    /* 追加 */
+    // ハッシュ表にペア (key, value) を追加する
+    hashmap.put(12836, "小哈".to_string());
+    hashmap.put(15937, "小啰".to_string());
+    hashmap.put(16750, "小算".to_string());
+    hashmap.put(13276, "小法".to_string());
+    hashmap.put(10583, "小鸭".to_string());
 
-    println!("\n追加後、ハッシュテーブルは\nKey -> Value");
+    println!("\n追加後のハッシュ表\nKey -> Value");
     hashmap.print();
 
-    /* 検索操作 */
-    // ハッシュテーブルにキー key を入力し、値 val を得る
+    /* 検索 */
+    // ハッシュ表でキー key に対応する値 val を取得する
     let name = hashmap.get(13276).unwrap();
-    println!("\n学籍番号 13276 を入力すると、名前 {} が見つかります", name);
+    println!("\n学籍番号 13276 に対応する名前は {}", name);
 
-    /* 削除操作 */
-    // ハッシュテーブルからキーと値の組 (key, val) を削除
+    /* 削除 */
+    // ハッシュ表からペア (key, val) を削除する
     hashmap.remove(16750);
-    println!("\n16750 を削除すると、ハッシュテーブルは\nKey -> Value");
+    println!("\n16750 を削除した後のハッシュ表\nKey -> Value");
     hashmap.print();
 }

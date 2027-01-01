@@ -37,24 +37,24 @@ fn xor_hash(key: &str) -> i32 {
         hash ^= c as i64;
     }
 
-    (hash & MODULUS) as i32
+    (hash % MODULUS) as i32
 }
 
 /* 旋轉雜湊 */
 fn rot_hash(key: &str) -> i32 {
-    let mut hash = 0_i64;
-    const MODULUS: i64 = 1000000007;
+    let mut hash = 0_u32;
+    const MODULUS: u32 = 1000000007;
 
     for c in key.chars() {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c as i64) % MODULUS;
+        hash = (hash.rotate_left(4) ^ c as u32) % MODULUS;
     }
 
     hash as i32
 }
 
-/* Driver Code */
+/* 主程式 */
 fn main() {
-    let key = "Hello 演算法";
+    let key = "Hello Algo";
 
     let hash = add_hash(key);
     println!("加法雜湊值為 {hash}");

@@ -24,14 +24,14 @@ int mulHash(String key) {
   return hash;
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
   for (int i = 0; i < key.length; i++) {
     hash ^= key.codeUnitAt(i);
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* Хеширование с циклическим сдвигом */
@@ -39,24 +39,25 @@ int rotHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
   for (int i = 0; i < key.length; i++) {
-    hash = ((hash << 4) ^ (hash >> 28) ^ key.codeUnitAt(i)) % MODULUS;
+    hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF;
+    hash = (hash ^ key.codeUnitAt(i)) % MODULUS;
   }
   return hash;
 }
 
-/* Dirver Code */
+/* Демонстрационный код */
 void main() {
   String key = "Hello Algo";
 
   int hash = addHash(key);
-  print("Хеш-сумма сложением = $hash");
+  print("Аддитивный хеш: $hash");
 
   hash = mulHash(key);
-  print("Хеш-сумма умножением = $hash");
+  print("Мультипликативный хеш: $hash");
 
   hash = xorHash(key);
-  print("Хеш-сумма XOR = $hash");
+  print("Хеш на основе XOR: $hash");
 
   hash = rotHash(key);
-  print("Хеш-сумма с циклическим сдвигом = $hash");
+  print("Хеш с циклическим сдвигом: $hash");
 }

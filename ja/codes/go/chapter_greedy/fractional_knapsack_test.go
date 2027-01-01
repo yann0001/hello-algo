@@ -16,5 +16,5 @@ func TestFractionalKnapsack(t *testing.T) {
 
 	// 貪欲法
 	res := fractionalKnapsack(wgt, val, capacity)
-	fmt.Println("ナップサック容量を超えない最大価値は", res)
+	fmt.Println("容量内で得られる品物の合計価値の最大値は", res)
 }

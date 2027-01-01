@@ -14,10 +14,10 @@ extern "C" {
 /* Linked list node structure */
 typedef struct ListNode {
     int val;               // Node value
-    struct ListNode *next; // Reference to next node
+    struct ListNode *next; // Pointer to the next node
 } ListNode;
 
-/* Constructor, initialize a new node */
+/* Create and initialize a new node */
 ListNode *newListNode(int val) {
     ListNode *node;
     node = (ListNode *)malloc(sizeof(ListNode));
@@ -26,24 +26,20 @@ ListNode *newListNode(int val) {
     return node;
 }
 
-/* Deserialize array to linked list */
+/* Deserialize an array into a linked list */
 ListNode *arrToLinkedList(const int *arr, size_t size) {
-    if (size <= 0) {
-        return NULL;
-    }
-
-    ListNode *dummy = newListNode(0);
-    ListNode *node = dummy;
-    for (int i = 0; i < size; i++) {
+    ListNode dummy = {0, NULL};
+    ListNode *node = &dummy;
+    for (size_t i = 0; i < size; i++) {
         node->next = newListNode(arr[i]);
         node = node->next;
     }
-    return dummy->next;
+    return dummy.next;
 }
 
-/* Free memory allocated to linked list */
+/* Free the memory allocated to the linked list */
 void freeMemoryLinkedList(ListNode *cur) {
-    // Free memory
+    // Free the memory
     ListNode *pre;
     while (cur != NULL) {
         pre = cur;

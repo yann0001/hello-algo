@@ -19,20 +19,20 @@ struct ListNode {
     }
 };
 
-/* Deserialize a list into a linked list */
+/* Deserialize a vector into a linked list */
 ListNode *vecToLinkedList(vector<int> list) {
-    ListNode *dum = new ListNode(0);
-    ListNode *head = dum;
+    ListNode dum(0);
+    ListNode *head = &dum;
     for (int val : list) {
         head->next = new ListNode(val);
         head = head->next;
     }
-    return dum->next;
+    return dum.next;
 }
 
-/* Free memory allocated to linked list */
+/* Free the memory allocated to the linked list */
 void freeMemoryLinkedList(ListNode *cur) {
-    // Free memory
+    // Free the memory
     ListNode *pre;
     while (cur != nullptr) {
         pre = cur;

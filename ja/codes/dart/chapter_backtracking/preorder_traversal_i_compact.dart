@@ -7,26 +7,26 @@
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 前順走査：例題 1 */
+/* 行きがけ順走査：例題 1 */
 void preOrder(TreeNode? root, List<TreeNode> res) {
   if (root == null) {
     return;
   }
   if (root.val == 7) {
-    // 解を記録
+    // 解を記録する
     res.add(root);
   }
   preOrder(root.left, res);
   preOrder(root.right, res);
 }
 
-/* Driver Code */
+/* 実行例 */
 void main() {
   TreeNode? root = listToTree([1, 7, 3, 4, 5, 6, 7]);
   print("\n二分木を初期化");
   printTree(root);
 
-  // 先行順走査
+  // 行きがけ順走査
   List<TreeNode> res = [];
   preOrder(root, res);
 

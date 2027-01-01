@@ -14,54 +14,54 @@ def function
   0
 end
 
-### 定数階 ###
+### 定数オーダー ###
 def constant(n)
-  # 定数、変数、オブジェクトは O(1) の空間を占める
+  # 定数・変数・オブジェクトが使う領域は O(1)
   a = 0
   nums = [0] * 10000
   node = ListNode.new
 
-  # ループ内の変数は O(1) の空間を占める
+  # ループ内の変数が使う領域は O(1)
   (0...n).each { c = 0 }
-  # ループ内の関数は O(1) の空間を占める
+  # ループ内の関数が使う領域は O(1)
   (0...n).each { function }
 end
 
-### 線形階 ###
+### 線形オーダー ###
 def linear(n)
-  # 長さ n のリストは O(n) の空間を使用
+  # 長さ n のリストが使う領域は O(n)
   nums = Array.new(n, 0)
 
-  # 長さ n のハッシュテーブルは O(n) の空間を使用
+  # 長さ n のハッシュテーブルが使う領域は O(n)
   hmap = {}
   for i in 0...n
     hmap[i] = i.to_s
   end
 end
 
-# ## 線形階（再帰実装）###
+### 線形オーダー（再帰による実装）###
 def linear_recur(n)
   puts "再帰 n = #{n}"
   return if n == 1
   linear_recur(n - 1)
 end
 
-### 平方階 ###
+### 二次オーダー ###
 def quadratic(n)
-  # 二次元リストは O(n^2) の空間を使用
+  # 二次元リストが使う領域は O(n^2)
   Array.new(n) { Array.new(n, 0) }
 end
 
-# ## 平方階（再帰実装）###
+### 二次オーダー（再帰による実装）###
 def quadratic_recur(n)
   return 0 unless n > 0
 
-  # 配列 nums の長さは n, n-1, ..., 2, 1
+  # 配列 nums の長さは順に n, n-1, ..., 2, 1
   nums = Array.new(n, 0)
   quadratic_recur(n - 1)
 end
 
-# ## 指数階（満二分木を構築）###
+### 指数オーダー（すべての葉が同じ深さの完全二分木を構築）###
 def build_tree(n)
   return if n == 0
 
@@ -71,18 +71,18 @@ def build_tree(n)
   end
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
   n = 5
 
-  # 定数階
+  # 定数オーダー
   constant(n)
 
-  # 線形階
+  # 線形オーダー
   linear(n)
   linear_recur(n)
 
-  # 二乗階
+  # 二次オーダー
   quadratic(n)
   quadratic_recur(n)
 

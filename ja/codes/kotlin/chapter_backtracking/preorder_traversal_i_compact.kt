@@ -11,26 +11,26 @@ import utils.printTree
 
 var res: MutableList<TreeNode>? = null
 
-/* 前順走査：例題 1 */
+/* 行きがけ順走査：例題 1 */
 fun preOrder(root: TreeNode?) {
     if (root == null) {
         return
     }
     if (root._val == 7) {
-        // 解を記録
+        // 解を記録する
         res!!.add(root)
     }
     preOrder(root.left)
     preOrder(root.right)
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
     val root = TreeNode.listToTree(mutableListOf(1, 7, 3, 4, 5, 6, 7))
     println("\n二分木を初期化")
     printTree(root)
 
-    // 先行順走査
+    // 行きがけ順走査
     res = mutableListOf()
     preOrder(root)
 

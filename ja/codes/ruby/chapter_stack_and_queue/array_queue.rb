@@ -4,57 +4,57 @@ Created Time: 2024-04-05
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 循環配列で実装したキュー ###
+### 循環配列を使ったキュー ###
 class ArrayQueue
-  ### キューの長さを取得 ###
+  ### キューの要素数を取得する ###
   attr_reader :size
 
-  ### コンストラクタ ###
+  ### 初期化メソッド ###
   def initialize(size)
-    @nums = Array.new(size, 0) # キュー要素を格納する配列
-    @front = 0 # 先頭ポインタ。先頭要素を指す
-    @size = 0 # キューの長さ
+    @nums = Array.new(size, 0) # キューの要素を格納する配列
+    @front = 0 # キューの先頭要素を指すインデックス
+    @size = 0 # キューの要素数
   end
 
-  ### キューの容量を取得 ###
+  ### キューの容量を取得する ###
   def capacity
     @nums.length
   end
 
-  ### キューが空か判定 ###
+  ### キューが空かどうかを判定する ###
   def is_empty?
     size.zero?
   end
 
-  ### エンキュー ###
+  ### エンキューする ###
   def push(num)
-    raise IndexError, 'キューがいっぱいです' if size == capacity
+    raise IndexError, 'キューが満杯です' if size == capacity
 
-    # 末尾ポインタを計算し、末尾インデックス + 1 を指す
-    # 剰余演算により、rear が配列末尾を越えた後に先頭へ戻るようにする
+    # キューの末尾要素の次の位置を示すインデックスを求める
+    # 剰余を使い、rear が配列の末尾を越えたら先頭に戻るようにする
     rear = (@front + size) % capacity
-    # num をキュー末尾に追加
+    # num をキューの末尾に追加する
     @nums[rear] = num
     @size += 1
   end
 
-  ### デキュー ###
+  ### デキューする ###
   def pop
     num = peek
-    # 先頭ポインタを1つ後ろへ進め、末尾を越えたら配列先頭に戻す
+    # 先頭のインデックスを 1 つ進め、配列の末尾を越えたら先頭に戻す
     @front = (@front + 1) % capacity
     @size -= 1
     num
   end
 
-  ### 先頭要素にアクセス ###
+  ### キューの先頭要素を参照する ###
   def peek
-    raise IndexError, 'キューは空です' if is_empty?
+    raise IndexError, 'キューが空です' if is_empty?
 
     @nums[@front]
   end
 
-  ### 表示用のリストを返す ###
+  ### 表示用の配列を返す ###
   def to_array
     res = Array.new(size, 0)
     j = @front
@@ -68,12 +68,12 @@ class ArrayQueue
   end
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
-  # キューを初期化
+  # キューを初期化する
   queue = ArrayQueue.new(10)
 
-  # 要素をエンキュー
+  # 要素をキューに追加する
   queue.push(1)
   queue.push(3)
   queue.push(2)
@@ -81,27 +81,27 @@ if __FILE__ == $0
   queue.push(4)
   puts "キュー queue = #{queue.to_array}"
 
-  # キュー先頭の要素にアクセス
+  # キューの先頭要素を参照する
   peek = queue.peek
   puts "先頭要素 peek = #{peek}"
 
-  # 要素をデキュー
+  # キューから要素を取り出す
   pop = queue.pop
-  puts "取り出した要素 pop = #{pop}"
-  puts "取り出し後 queue = #{queue.to_array}"
+  puts "デキューした要素 pop = #{pop}"
+  puts "デキュー後の queue = #{queue.to_array}"
 
-  # キューの長さを取得
+  # キューの要素数を取得する
   size = queue.size
-  puts "キューの長さ size = #{size}"
+  puts "キューの要素数 size = #{size}"
 
-  # キューが空かどうかを判定
+  # キューが空かどうかを判定する
   is_empty = queue.is_empty?
-  puts "キューが空かどうか = #{is_empty}"
+  puts "キューは空か = #{is_empty}"
 
-  # 循環配列をテストする
+  # 循環配列の動作を確認する
   for i in 0...10
     queue.push(i)
     queue.pop
-    puts "第 #{i} 回の追加 + 取り出し後 queue = #{queue.to_array}"
+    puts "第 #{i} 回のエンキューとデキューを終えた後の queue = #{queue.to_array}"
   end
 end

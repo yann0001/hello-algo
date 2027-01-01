@@ -8,14 +8,14 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* Вставить узел P после узла n0 в связном списке */
+/* Вставить узел P после узла n0 */
 func insertNode(n0 *ListNode, P *ListNode) {
 	n1 := n0.Next
 	P.Next = n1
 	n0.Next = P
 }
 
-/* Удалить первый узел после узла n0 в связном списке */
+/* Удалить первый узел, следующий за n0 */
 func removeItem(n0 *ListNode) {
 	if n0.Next == nil {
 		return
@@ -26,7 +26,7 @@ func removeItem(n0 *ListNode) {
 	n0.Next = n1
 }
 
-/* Доступ к узлу связного списка по индексу index */
+/* Получить узел списка по индексу index */
 func access(head *ListNode, index int) *ListNode {
 	for i := 0; i < index; i++ {
 		if head == nil {
@@ -37,7 +37,7 @@ func access(head *ListNode, index int) *ListNode {
 	return head
 }
 
-/* Найти в связном списке первый узел со значением target */
+/* Найти первый узел списка со значением target */
 func findNode(head *ListNode, target int) int {
 	index := 0
 	for head != nil {

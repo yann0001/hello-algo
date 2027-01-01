@@ -6,75 +6,75 @@
 
 #include "../utils/common.h"
 
-/* 循環配列ベースのキュー */
+/* 循環配列を使ったキュー */
 typedef struct {
-    int *nums;       // キュー要素を格納する配列
-    int front;       // 先頭ポインタ。先頭要素を指す
-    int queSize;     // 現在のキュー内の要素数
+    int *nums;       // キューの要素を格納する配列
+    int front;       // キューの先頭要素を指すインデックス
+    int queSize;     // 現在のキューの要素数
     int queCapacity; // キューの容量
 } ArrayQueue;
 
-/* コンストラクタ */
+/* 生成関数 */
 ArrayQueue *newArrayQueue(int capacity) {
     ArrayQueue *queue = (ArrayQueue *)malloc(sizeof(ArrayQueue));
-    // 配列を初期化
+    // 配列を初期化する
     queue->queCapacity = capacity;
     queue->nums = (int *)malloc(sizeof(int) * queue->queCapacity);
     queue->front = queue->queSize = 0;
     return queue;
 }
 
-/* デストラクタ */
+/* 解放関数 */
 void delArrayQueue(ArrayQueue *queue) {
     free(queue->nums);
     free(queue);
 }
 
-/* キューの容量を取得 */
+/* キューの容量を取得する */
 int capacity(ArrayQueue *queue) {
     return queue->queCapacity;
 }
 
-/* キューの長さを取得 */
+/* キューの要素数を取得する */
 int size(ArrayQueue *queue) {
     return queue->queSize;
 }
 
-/* キューが空かどうかを判定 */
+/* キューが空かどうかを判定する */
 bool empty(ArrayQueue *queue) {
     return queue->queSize == 0;
 }
 
-/* キュー先頭の要素にアクセス */
+/* キューの先頭要素を参照する */
 int peek(ArrayQueue *queue) {
     assert(size(queue) != 0);
     return queue->nums[queue->front];
 }
 
-/* エンキュー */
+/* エンキューする */
 void push(ArrayQueue *queue, int num) {
     if (size(queue) == capacity(queue)) {
-        printf("キューは満杯です\r\n");
+        printf("キューが満杯です\r\n");
         return;
     }
-    // 末尾ポインタを計算し、末尾インデックス + 1 を指す
-    // 剰余演算により、rear が配列末尾を越えた後に先頭へ戻るようにする
+    // キューの末尾要素の次の位置を示すインデックスを求める
+    // 剰余を使い、rear が配列の末尾を越えたら先頭に戻るようにする
     int rear = (queue->front + queue->queSize) % queue->queCapacity;
-    // num をキュー末尾に追加
+    // num をキューの末尾に追加する
     queue->nums[rear] = num;
     queue->queSize++;
 }
 
-/* デキュー */
+/* デキューする */
 int pop(ArrayQueue *queue) {
     int num = peek(queue);
-    // 先頭ポインタを1つ後ろへ進め、末尾を越えたら配列先頭に戻す
+    // 先頭のインデックスを 1 つ進め、配列の末尾を越えたら先頭に戻す
     queue->front = (queue->front + 1) % queue->queCapacity;
     queue->queSize--;
     return num;
 }
 
-/* 出力用の配列を返す */
+/* 表示用の配列を返す */
 int *toArray(ArrayQueue *queue, int *queSize) {
     *queSize = queue->queSize;
     int *res = (int *)calloc(queue->queSize, sizeof(int));
@@ -86,45 +86,52 @@ int *toArray(ArrayQueue *queue, int *queSize) {
     return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     int capacity = 10;
     int queSize;
+    int *arr;
     ArrayQueue *queue = newArrayQueue(capacity);
 
-    /* 要素をエンキュー */
+    /* 要素をキューに追加する */
     push(queue, 1);
     push(queue, 3);
     push(queue, 2);
     push(queue, 5);
     push(queue, 4);
     printf("キュー queue = ");
-    printArray(toArray(queue, &queSize), queSize);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* キュー先頭の要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peekNum = peek(queue);
     printf("先頭要素 peek = %d\r\n", peekNum);
 
-    /* 要素をデキュー */
+    /* キューから要素を取り出す */
     peekNum = pop(queue);
-    printf("デキューした要素 pop = %d ，デキュー後 queue = ", peekNum);
-    printArray(toArray(queue, &queSize), queSize);
+    printf("デキューした要素 pop = %d 、デキュー後の queue = ", peekNum);
+    arr = toArray(queue, &queSize);
+    printArray(arr, queSize);
+    free(arr);
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int queueSize = size(queue);
-    printf("キューの長さ size = %d\r\n", queueSize);
+    printf("キューの要素数 size = %d\r\n", queueSize);
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool isEmpty = empty(queue);
-    printf("キューが空かどうか = %s\r\n", isEmpty ? "true" : "false");
+    printf("キューは空か = %s\r\n", isEmpty ? "true" : "false");
 
-    /* 循環配列をテストする */
+    /* 循環配列の動作を確認する */
     for (int i = 0; i < 10; i++) {
         push(queue, i);
         pop(queue);
-        printf("第 %d 回のエンキュー + デキュー後 queue = ", i);
-        printArray(toArray(queue, &queSize), queSize);
+        printf("第 %d 回のエンキューとデキューを終えた後の queue = ", i);
+        arr = toArray(queue, &queSize);
+        printArray(arr, queSize);
+        free(arr);
     }
 
     // メモリを解放する

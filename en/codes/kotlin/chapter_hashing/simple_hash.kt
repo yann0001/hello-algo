@@ -6,7 +6,7 @@
 
 package chapter_hashing
 
-/* Additive hash */
+/* Additive hashing */
 fun addHash(key: String): Int {
     var hash = 0L
     val MODULUS = 1000000007
@@ -16,7 +16,7 @@ fun addHash(key: String): Int {
     return hash.toInt()
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 fun mulHash(key: String): Int {
     var hash = 0L
     val MODULUS = 1000000007
@@ -26,39 +26,39 @@ fun mulHash(key: String): Int {
     return hash.toInt()
 }
 
-/* XOR hash */
+/* XOR hashing */
 fun xorHash(key: String): Int {
     var hash = 0
     val MODULUS = 1000000007
     for (c in key.toCharArray()) {
         hash = hash xor c.code
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
-/* Rotational hash */
+/* Rotation hashing */
 fun rotHash(key: String): Int {
-    var hash = 0L
-    val MODULUS = 1000000007
+    var hash = 0u
+    val MODULUS = 1000000007u
     for (c in key.toCharArray()) {
-        hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+        hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
     }
     return hash.toInt()
 }
 
-/* Driver Code */
+/* Driver code */
 fun main() {
     val key = "Hello Algo"
 
     var hash = addHash(key)
-    println("Additive hash value is $hash")
+    println("Additive hash value: $hash")
 
     hash = mulHash(key)
-    println("Multiplicative hash value is $hash")
+    println("Multiplicative hash value: $hash")
 
     hash = xorHash(key)
-    println("XOR hash value is $hash")
+    println("XOR hash value: $hash")
 
     hash = rotHash(key)
-    println("Rotational hash value is $hash")
+    println("Rotation hash value: $hash")
 }

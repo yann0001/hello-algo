@@ -26,39 +26,39 @@ fun mulHash(key: String): Int {
     return hash.toInt()
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 fun xorHash(key: String): Int {
     var hash = 0
     val MODULUS = 1000000007
     for (c in key.toCharArray()) {
         hash = hash xor c.code
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
 /* Хеширование с циклическим сдвигом */
 fun rotHash(key: String): Int {
-    var hash = 0L
-    val MODULUS = 1000000007
+    var hash = 0u
+    val MODULUS = 1000000007u
     for (c in key.toCharArray()) {
-        hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+        hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
     }
     return hash.toInt()
 }
 
-/* Driver Code */
+/* Демонстрационный код */
 fun main() {
     val key = "Hello Algo"
 
     var hash = addHash(key)
-    println("Хеш-сумма сложением = $hash")
+    println("Аддитивный хеш: $hash")
 
     hash = mulHash(key)
-    println("Хеш-сумма умножением = $hash")
+    println("Мультипликативный хеш: $hash")
 
     hash = xorHash(key)
-    println("Хеш-сумма XOR = $hash")
+    println("Хеш на основе XOR: $hash")
 
     hash = rotHash(key)
-    println("Хеш-сумма с циклическим сдвигом = $hash")
+    println("Хеш с циклическим сдвигом: $hash")
 }

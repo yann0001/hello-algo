@@ -9,9 +9,9 @@
 // Assume at most 1000 permutations
 #define MAX_SIZE 1000
 
-/* Move a disk */
+/* Move one disk */
 void move(int *src, int *srcSize, int *tar, int *tarSize) {
-    // Take out a disk from the top of src
+    // Take a disk from the top of src
     int pan = src[*srcSize - 1];
     src[*srcSize - 1] = 0;
     (*srcSize)--;
@@ -20,30 +20,34 @@ void move(int *src, int *srcSize, int *tar, int *tarSize) {
     (*tarSize)++;
 }
 
-/* Solve the Tower of Hanoi problem f(i) */
+/* Solve Tower of Hanoi subproblem f(i) */
 void dfs(int i, int *src, int *srcSize, int *buf, int *bufSize, int *tar, int *tarSize) {
-    // If there is only one disk left in src, move it directly to tar
+    // If there are no disks to move, return immediately
+    if (i <= 0) {
+        return;
+    }
+    // If only one disk needs to be moved, move it directly from src to tar
     if (i == 1) {
         move(src, srcSize, tar, tarSize);
         return;
     }
     // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
     dfs(i - 1, src, srcSize, tar, tarSize, buf, bufSize);
-    // Subproblem f(1): move the remaining disk from src to tar
+    // Subproblem f(1): move the top disk from src to tar
     move(src, srcSize, tar, tarSize);
     // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
     dfs(i - 1, buf, bufSize, src, srcSize, tar, tarSize);
 }
 
-/* Solve the Tower of Hanoi problem */
+/* Solve the Tower of Hanoi */
 void solveHanota(int *A, int *ASize, int *B, int *BSize, int *C, int *CSize) {
     // Move the top n disks from A to C using B
     dfs(*ASize, A, ASize, B, BSize, C, CSize);
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    // The tail of the list is the top of the rod
+    // The end of the list is the top of the peg
     int a[] = {5, 4, 3, 2, 1};
     int b[MAX_SIZE] = {0};
     int c[MAX_SIZE] = {0};
@@ -62,7 +66,7 @@ int main() {
 
     solveHanota(a, &ASize, b, &BSize, c, &CSize);
 
-    printf("\nAfter disk movement:");
+    printf("\nAfter moving the disks:");
     printf("A = ");
     printArray(a, ASize);
     printf("B = ");

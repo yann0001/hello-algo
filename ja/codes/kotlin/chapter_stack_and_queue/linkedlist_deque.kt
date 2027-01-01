@@ -6,115 +6,117 @@
 
 package chapter_stack_and_queue
 
-/* 双方向連結リストノード */
+/* 双方向連結リストのノード */
 class ListNode(var _val: Int) {
-    // ノード値
-    var next: ListNode? = null // 後続ノードへの参照
-    var prev: ListNode? = null // 前駆ノードへの参照
+    // ノードの値
+    var next: ListNode? = null // 次のノードへの参照
+    var prev: ListNode? = null // 前のノードへの参照
 }
 
-/* 双方向連結リストベースの両端キュー */
+/* 双方向連結リストを使った両端キュー */
 class LinkedListDeque {
     private var front: ListNode? = null // 先頭ノード front
     private var rear: ListNode? = null // 末尾ノード rear
-    private var queSize: Int = 0 // 両端キューの長さ
+    private var queSize: Int = 0 // 両端キューの要素数
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     fun size(): Int {
         return queSize
     }
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* エンキュー操作 */
+    /* 両端キューに要素を追加する */
     fun push(num: Int, isFront: Boolean) {
         val node = ListNode(num)
-        // 連結リストが空なら、front と rear の両方を node に向ける
+        // リストが空なら、front と rear の両方が node を指すようにする
         if (isEmpty()) {
             rear = node
             front = rear
-            // 先頭へのエンキュー操作
+            // 先頭に追加する
         } else if (isFront) {
-            // node を連結リストの先頭に追加
+            // node をリストの先頭に追加する
             front?.prev = node
             node.next = front
             front = node // 先頭ノードを更新する
-            // 末尾へのエンキュー操作
+            // 末尾に追加する
         } else {
-            // node を連結リストの末尾に追加
+            // node をリストの末尾に追加する
             rear?.next = node
             node.prev = rear
             rear = node // 末尾ノードを更新する
         }
-        queSize++ // キューの長さを更新
+        queSize++ // 両端キューの要素数を更新する
     }
 
-    /* キュー先頭にエンキュー */
+    /* 先頭に追加する */
     fun pushFirst(num: Int) {
         push(num, true)
     }
 
-    /* キュー末尾にエンキュー */
+    /* 末尾に追加する */
     fun pushLast(num: Int) {
         push(num, false)
     }
 
-    /* デキュー操作 */
+    /* 両端キューから要素を取り出す */
     fun pop(isFront: Boolean): Int {
         if (isEmpty()) 
             throw IndexOutOfBoundsException()
         val _val: Int
-        // キュー先頭からの取り出し
-        if (isFront) {
-            _val = front!!._val // 先頭ノードの値を一時保存
-            // 先頭ノードを削除
+        // 両端キューの要素数が 1 のとき、先頭と末尾は同じノードを指す
+        if (queSize == 1) {
+            _val = front!!._val
+            front = null
+            rear = null
+        }
+        // 先頭から取り出す
+        else if (isFront) {
+            _val = front!!._val // 先頭ノードの値を一時的に保存する
+            // 先頭ノードを削除する
             val fNext = front!!.next
-            if (fNext != null) {
-                fNext.prev = null
-                front!!.next = null
-            }
+            fNext!!.prev = null
+            front!!.next = null
             front = fNext // 先頭ノードを更新する
-            // キュー末尾からの取り出し
+            // 末尾から取り出す
         } else {
-            _val = rear!!._val // 末尾ノードの値を一時保存
-            // 末尾ノードを削除
+            _val = rear!!._val // 末尾ノードの値を一時的に保存する
+            // 末尾ノードを削除する
             val rPrev = rear!!.prev
-            if (rPrev != null) {
-                rPrev.next = null
-                rear!!.prev = null
-            }
+            rPrev!!.next = null
+            rear!!.prev = null
             rear = rPrev // 末尾ノードを更新する
         }
-        queSize-- // キューの長さを更新
+        queSize-- // 両端キューの要素数を更新する
         return _val
     }
 
-    /* キュー先頭からデキュー */
+    /* 先頭から取り出す */
     fun popFirst(): Int {
         return pop(true)
     }
 
-    /* キュー末尾からデキュー */
+    /* 末尾から取り出す */
     fun popLast(): Int {
         return pop(false)
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* 両端キューの先頭要素を参照する */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* キュー末尾の要素にアクセス */
+    /* 両端キューの末尾要素を参照する */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return rear!!._val
     }
 
-    /* 出力用の配列を返す */
+    /* 表示用の配列を返す */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -126,38 +128,38 @@ class LinkedListDeque {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
-    /* 両端キューを初期化 */
+    /* 両端キューを初期化する */
     val deque = LinkedListDeque()
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("双方向キュー deque = ${deque.toArray().contentToString()}")
+    println("両端キュー deque = ${deque.toArray().contentToString()}")
 
-    /* 要素にアクセス */
+    /* 要素を参照する */
     val peekFirst = deque.peekFirst()
     println("先頭要素 peekFirst = $peekFirst")
     val peekLast = deque.peekLast()
     println("末尾要素 peekLast = $peekLast")
 
-    /* 要素をエンキュー */
+    /* 要素を両端キューに追加する */
     deque.pushLast(4)
-    println("要素 4 を末尾に追加した後 deque = ${deque.toArray().contentToString()}")
+    println("末尾に 4 を追加した後の deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("要素 1 を先頭に追加した後 deque = ${deque.toArray().contentToString()}")
+    println("先頭に 1 を追加した後の deque = ${deque.toArray().contentToString()}")
 
-    /* 要素をデキュー */
+    /* 両端キューから要素を取り出す */
     val popLast = deque.popLast()
-    println("末尾から取り出した要素 = ${popLast}、末尾から取り出した後 deque = ${deque.toArray().contentToString()}")
+    println("末尾から取り出した要素 = ${popLast}、末尾から取り出した後の deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("先頭から取り出した要素 = ${popFirst}、先頭から取り出した後 deque = ${deque.toArray().contentToString()}")
+    println("先頭から取り出した要素 = ${popFirst}、先頭から取り出した後の deque = ${deque.toArray().contentToString()}")
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     val size = deque.size()
-    println("双方向キューの長さ size = $size")
+    println("両端キューの要素数 size = $size")
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     val isEmpty = deque.isEmpty()
-    println("双方向キューが空かどうか = $isEmpty")
+    println("両端キューは空か = $isEmpty")
 }

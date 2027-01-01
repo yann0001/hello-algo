@@ -8,25 +8,25 @@
 int recur(int n) {
   // 終了条件
   if (n == 1) return 1;
-  // 再帰：再帰呼び出し
+  // 行き：再帰呼び出し
   int res = recur(n - 1);
-  // 帰りがけ：結果を返す
+  // 帰り：結果を返す
   return n + res;
 }
 
-/* 反復で再帰を模擬する */
+/* 反復で再帰を模擬 */
 int forLoopRecur(int n) {
-  // 明示的なスタックを使ってシステムコールスタックを模擬する
+  // 明示的なスタックでシステムの呼び出しスタックを模擬
   List<int> stack = [];
   int res = 0;
-  // 再帰：再帰呼び出し
+  // 行き：再帰呼び出し
   for (int i = n; i > 0; i--) {
-    // 「スタックへのプッシュ」で「再帰」を模擬する
+    // プッシュで「行き」を模擬
     stack.add(i);
   }
-  // 帰りがけ：結果を返す
+  // 帰り：結果を返す
   while (!stack.isEmpty) {
-    // 「スタックから取り出す操作」で「帰り」をシミュレート
+    // ポップで「帰り」を模擬
     res += stack.removeLast();
   }
   // res = 1+2+3+...+n
@@ -45,25 +45,25 @@ int tailRecur(int n, int res) {
 int fib(int n) {
   // 終了条件 f(1) = 0, f(2) = 1
   if (n == 1 || n == 2) return n - 1;
-  // f(n) = f(n-1) + f(n-2) を再帰的に呼び出す
+  // 再帰呼び出し f(n) = f(n-1) + f(n-2)
   int res = fib(n - 1) + fib(n - 2);
   // 結果 f(n) を返す
   return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 void main() {
   int n = 5;
   int res;
 
   res = recur(n);
-  print("\n再帰関数の合計結果 res = $res");
+  print("\n再帰関数による総和 res = $res");
 
   res = tailRecur(n, 0);
-  print("\n末尾再帰関数の合計結果 res = $res");
+  print("\n末尾再帰関数による総和 res = $res");
 
   res = forLoopRecur(n);
-  print("\n反復で再帰をシミュレートした合計結果 res = $res");
+  print("\n反復で再帰を模擬して求めた総和 res = $res");
 
   res = fib(n);
   print("\nフィボナッチ数列の第 $n 項は $res");

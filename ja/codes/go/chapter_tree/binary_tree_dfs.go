@@ -10,34 +10,34 @@ import (
 
 var nums []any
 
-/* 先行順走査 */
+/* 行きがけ順走査 */
 func preOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 訪問順序：根ノード -> 左部分木 -> 右部分木
+	// 訪問順：根 -> 左部分木 -> 右部分木
 	nums = append(nums, node.Val)
 	preOrder(node.Left)
 	preOrder(node.Right)
 }
 
-/* 中順走査 */
+/* 通りがけ順走査 */
 func inOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 訪問優先順: 左部分木 -> 根ノード -> 右部分木
+	// 訪問順：左部分木 -> 根 -> 右部分木
 	inOrder(node.Left)
 	nums = append(nums, node.Val)
 	inOrder(node.Right)
 }
 
-/* 後順走査 */
+/* 帰りがけ順走査 */
 func postOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 訪問優先順: 左部分木 -> 右部分木 -> 根ノード
+	// 訪問順：左部分木 -> 右部分木 -> 根
 	postOrder(node.Left)
 	postOrder(node.Right)
 	nums = append(nums, node.Val)

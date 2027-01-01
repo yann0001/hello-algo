@@ -1,11 +1,11 @@
 # Exercises
 
-## Concept Review
+## Check your understanding
 
-### Time and Space Complexity of Iteration and Recursion
+### Time and space costs of iteration and recursion
 
-The two functions below both calculate $1 + 2 + \dots + n$ (assume $n \ge 1$). Set `n` to 4,
-answer the questions by following the program's actual execution order, and then compare the efficiency of the two approaches.
+Both functions below compute $1 + 2 + \dots + n$ for $n \ge 1$. Set `n` to 4,
+answer the questions by tracing the program in execution order, and then compare the efficiency of the two implementations.
 
 ```src
 [file]{complexity_exercises}-[class]{}-[func]{sum_iter}
@@ -13,75 +13,75 @@ answer the questions by following the program's actual execution order, and then
 
 <!-- numbered-subquestions -->
 
-1. When the iterative function runs with `n = 4`, what is the value of the accumulator `res` after each loop iteration?
-2. When the recursive function runs with `n = 4`, which values does the argument `n` take in order? As the calls return from the deepest level, how is the result obtained?
-3. What are the time and space complexities of the two approaches? Explain your reasoning using the execution processes from Questions 1 and 2.
+1. When the iterative function runs with `n = 4`, what value does the accumulator `res` hold after each iteration?
+2. When the recursive function runs with `n = 4`, what values does the parameter `n` take, in order? How is the result computed as the calls return, starting at the deepest level?
+3. What are the time and space complexities of each implementation? Explain using the execution traces from questions 1 and 2.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. The loop variable `i` takes the values `1, 2, 3, 4`. After each iteration, `res` becomes
+    1. The loop variable `i` takes the successive values `1, 2, 3, 4`. At the end of each iteration, the running total `res` is
         `1, 3, 6, 10`, respectively, so the iterative function returns 10.
 
-    2. The argument `n` takes the values `4 → 3 → 2 → 1`.
-        The deepest call returns 1. The remaining calls then obtain `2 + 1 = 3`, `3 + 3 = 6`, and `4 + 6 = 10`, in that order.
-        At the deepest point, all four function calls are still unfinished.
+    2. The parameter `n` takes the following values in order: `4 → 3 → 2 → 1`.
+        The deepest call returns 1. As the remaining calls return, they compute `2 + 1 = 3`, `3 + 3 = 6`, and `4 + 6 = 10` in order.
+        At the deepest level, all four function calls are still active.
 
-    3. Both functions perform a number of loop iterations or calls proportional to $n$, so both have a time complexity of $O(n)$.
-        Their space complexities differ. The iterative version uses only a constant number of variables, so its space complexity is $O(1)$.
-        In the recursive version, earlier calls must wait for a result before returning, so the call stack holds up to $n$ calls at the same time.
-        Its space complexity is $O(n)$.
+    3. The number of iterations or calls is proportional to $n$ in both implementations, so both have time complexity $O(n)$.
+        Their space complexities differ. The iterative version uses a constant number of variables, so its space complexity is $O(1)$.
+        In the recursive version, earlier calls wait for a result as recursion proceeds toward the base case. The call stack holds up to $n$ calls at once,
+        so the space complexity is $O(n)$.
 
-        When analyzing space complexity, remember to include the space used by recursive calls as well as the variables written in the code.
+        When analyzing space complexity, count the space used by recursive calls as well as the variables in the code.
 
-### Time Complexity of Three Code Fragments
+### Time complexity of three code snippets
 
-Each of the following code fragments takes a positive integer $n$ as input. Order them from lowest to highest time complexity, and give the complexity of each one.
+Each of the following three snippets takes a positive integer $n$ as input. Rank them by time complexity, from lowest to highest, and give the complexity of each.
 
 ```src
 [file]{complexity_exercises}-[class]{}-[func]{linear_loop}
 ```
 
-??? success "Answer"
+??? success "Sample answer"
 
-    From lowest to highest, the order is Fragment 3 with $O(\log n)$, Fragment 1 with $O(n)$, and Fragment 2 with $O(n^2)$.
-    Fragment 3 halves $n$ in each iteration, so it runs about $\log_2 n$ times.
-    The loop in Fragment 1 runs exactly $n$ times. The inner loop in Fragment 2 runs
-    $n,n-1,\dots,1$ times, for a total of $n(n+1)/2$, so its time complexity is quadratic.
+    From lowest to highest, they are snippet 3 ($O(\log n)$), snippet 1 ($O(n)$), and snippet 2 ($O(n^2)$).
+    Snippet 3 halves $n$ on each iteration, so the loop runs about $\log_2 n$ times.
+    The loop in snippet 1 runs exactly $n$ times. In snippet 2, the inner loop runs
+    $n,n-1,\dots,1$ times on successive passes, for a total of $n(n+1)/2$ iterations. Its time complexity is therefore quadratic.
 
-### Which Reversal Uses Less Space?
+### Which reversal uses less space?
 
-There are two ways to reverse all the elements in the array `nums`:
+Consider two ways to reverse all the elements of the array `nums`:
 
 <!-- numbered-subquestions -->
 
-1. Create a new array `res` of the same length, copy the elements into it in reverse order, and return it.
-2. Move two indices `i` and `j` inward from the beginning and end, swapping `nums[i]` and `nums[j]` at each step.
+1. Create an array `res` of the same length, copy the elements into it in reverse order, and return it.
+2. Move two indices, `i` and `j`, inward from the beginning and end, respectively, swapping `nums[i]` and `nums[j]` at each step.
 
-    What is the space complexity of each approach? Which one is an "in-place" operation?
+    What is the space complexity of each approach? Which one reverses the array in place?
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. This approach needs an auxiliary array with the same length as the input, so its space complexity is $O(n)$.
+    1. The first approach requires an auxiliary array as long as the input, so its space complexity is $O(n)$.
 
-    2. This approach uses only two index variables,
-        so its space complexity is $O(1)$. It is an in-place operation.
+    2. The second approach uses only two index variables,
+        so its space complexity is $O(1)$ and it operates in place.
 
-        Note that an in-place reversal changes the input array,
-        so it should be preferred only when modifying the input is allowed. If the original array must be kept, the copying cost of the first approach is unavoidable.
+        Reversing an array in place modifies the input.
+        Prefer this approach only when the input may be modified. If you need to preserve the original array, the cost of copying in the first approach is unavoidable.
 
-## Programming Exercises
+## Programming exercises
 
-### Fibonacci Number
+### Fibonacci number
 
-The Fibonacci sequence is defined by $F(0)=0$, $F(1)=1$, and, for $n\ge2$,
+The Fibonacci sequence satisfies $F(0)=0$ and $F(1)=1$, and for $n\ge2$,
 $F(n)=F(n-1)+F(n-2)$.
 
-Given a non-negative integer `n`, use a loop to calculate and return $F(n)$. Do not use recursion.
+Given a nonnegative integer `n`, use a loop to compute and return $F(n)$ without recursion.
 
 ??? tip "Hints"
 
-    1. Handle the cases where n is 0 or 1 separately
-    2. Only the previous two terms are needed to calculate the next term; there is no need to store the entire sequence
-    3. When updating the two variables, take care not to overwrite an old value before it is used
+    1. Handle n = 0 and n = 1 separately first.
+    2. You need only the previous two terms to compute the next one. There is no need to store the whole sequence.
+    3. When updating the two variables, keep each old value until you have finished using it.
 
 [LeetCode](https://leetcode.com/problems/fibonacci-number/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }

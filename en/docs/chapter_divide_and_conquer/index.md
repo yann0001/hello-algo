@@ -1,9 +1,9 @@
-# Divide and Conquer
+# Divide and conquer
 
 ![Divide and conquer](../assets/covers/chapter_divide_and_conquer.jpg)
 
 !!! abstract
 
-    Difficult problems are decomposed layer by layer, with each decomposition making them simpler.
-
-    Divide and conquer reveals an important truth: start with what is simple, and nothing remains complex.
+    A hard problem is broken down layer by layer, growing simpler with every step.
+    
+    Divide and conquer teaches us: start with what is simple, and nothing stays complex.

@@ -12,7 +12,7 @@ int myMin(int a, int b) {
 }
 
 /* 编辑距离：暴力搜索 */
-int editDistanceDFS(char *s, char *t, int i, int j) {    
+int editDistanceDFS(char *s, char *t, int i, int j) {
     // 若 s 和 t 都为空，则返回 0
     if (i == 0 && j == 0)
         return 0;
@@ -89,6 +89,7 @@ int editDistanceDP(char *s, char *t, int n, int m) {
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
+    free(dp);
     return res;
 }
 

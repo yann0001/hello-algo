@@ -12,11 +12,11 @@ from modules import TreeNode, print_tree, list_to_tree
 
 
 def pre_order(root: TreeNode):
-    """前順走査：例題 1"""
+    """行きがけ順走査：例題 1"""
     if root is None:
         return
     if root.val == 7:
-        # 解を記録
+        # 解を記録する
         res.append(root)
     pre_order(root.left)
     pre_order(root.right)
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     print("\n二分木を初期化")
     print_tree(root)
 
-    # 先行順走査
+    # 行きがけ順走査
     res = list[TreeNode]()
     pre_order(root)
 

@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com), krahets (krahets@163.com)
  */
 
-/* キーと値の組 Number -> String */
+/* キーと値のペア Number -> String */
 class Pair {
     key: number;
     val: string;
@@ -15,23 +15,23 @@ class Pair {
     }
 }
 
-/* オープンアドレス法ハッシュテーブル */
+/* オープンアドレス法によるハッシュ表 */
 class HashMapOpenAddressing {
-    private size: number; // キーと値のペア数
-    private capacity: number; // ハッシュテーブル容量
-    private loadThres: number; // リサイズを発動する負荷率のしきい値
-    private extendRatio: number; // 拡張倍率
-    private buckets: Array<Pair | null>; // バケット配列
-    private TOMBSTONE: Pair; // 削除済みマーク
+    private size: number; // キーと値のペアの数
+    private capacity: number; // ハッシュ表の容量
+    private loadThres: number; // 表を拡張する負荷率のしきい値
+    private extendRatio: number; // 容量の拡張倍率
+    private buckets: Array<Pair | null>; // バケットの配列
+    private TOMBSTONE: Pair; // 削除済みマーカー
 
     /* コンストラクタ */
     constructor() {
-        this.size = 0; // キーと値のペア数
-        this.capacity = 4; // ハッシュテーブル容量
-        this.loadThres = 2.0 / 3.0; // リサイズを発動する負荷率のしきい値
-        this.extendRatio = 2; // 拡張倍率
-        this.buckets = Array(this.capacity).fill(null); // バケット配列
-        this.TOMBSTONE = new Pair(-1, '-1'); // 削除済みマーク
+        this.size = 0; // キーと値のペアの数
+        this.capacity = 4; // ハッシュ表の容量
+        this.loadThres = 2.0 / 3.0; // 表を拡張する負荷率のしきい値
+        this.extendRatio = 2; // 容量の拡張倍率
+        this.buckets = Array(this.capacity).fill(null); // バケットの配列
+        this.TOMBSTONE = new Pair(-1, '-1'); // 削除済みマーカー
     }
 
     /* ハッシュ関数 */
@@ -44,60 +44,56 @@ class HashMapOpenAddressing {
         return this.size / this.capacity;
     }
 
-    /* key に対応するバケットインデックスを探す */
+    /* key に対応するバケットのインデックスを探す */
     private findBucket(key: number): number {
         let index = this.hashFunc(key);
         let firstTombstone = -1;
-        // 線形プロービングを行い、空バケットに達したら終了
-        while (this.buckets[index] !== null) {
-            // key が見つかったら、対応するバケットのインデックスを返す
-            if (this.buckets[index]!.key === key) {
-                // 以前に削除マークが見つかっていれば、そのインデックスへキーと値のペアを移動
+        for (let i = 0; i < this.capacity; i++) {
+            const bucket = this.buckets[index];
+            if (bucket === null) break;
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if (bucket === this.TOMBSTONE) {
+                if (firstTombstone === -1) firstTombstone = index;
+            } else if (bucket.key === key) {
+                // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if (firstTombstone !== -1) {
-                    this.buckets[firstTombstone] = this.buckets[index];
+                    this.buckets[firstTombstone] = bucket;
                     this.buckets[index] = this.TOMBSTONE;
-                    return firstTombstone; // 移動後のバケットインデックスを返す
+                    return firstTombstone; // 移動先のバケットのインデックスを返す
                 }
                 return index; // バケットのインデックスを返す
             }
-            // 最初に見つかった削除マークを記録
-            if (
-                firstTombstone === -1 &&
-                this.buckets[index] === this.TOMBSTONE
-            ) {
-                firstTombstone = index;
-            }
-            // バケットのインデックスを計算し、末尾を越えたら先頭に戻る
+            // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % this.capacity;
         }
-        // key が存在しない場合は追加位置のインデックスを返す
+        // key がなければ挿入位置のインデックスを返す
         return firstTombstone === -1 ? index : firstTombstone;
     }
 
-    /* 検索操作 */
+    /* 検索 */
     get(key: number): string | null {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         const index = this.findBucket(key);
-        // キーと値の組が見つかったら、対応する val を返す
+        // ペアが見つかったら対応する val を返す
         if (
             this.buckets[index] !== null &&
             this.buckets[index] !== this.TOMBSTONE
         ) {
             return this.buckets[index]!.val;
         }
-        // キーと値の組が存在しなければ null を返す
+        // ペアがなければ null を返す
         return null;
     }
 
-    /* 追加操作 */
+    /* 追加 */
     put(key: number, val: string): void {
-        // 負荷率がしきい値を超えたら、リサイズを実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if (this.loadFactor() > this.loadThres) {
             this.extend();
         }
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         const index = this.findBucket(key);
-        // キーと値の組が見つかったら、val を上書きして返す
+        // ペアが見つかったら val を上書きして処理を終える
         if (
             this.buckets[index] !== null &&
             this.buckets[index] !== this.TOMBSTONE
@@ -105,16 +101,16 @@ class HashMapOpenAddressing {
             this.buckets[index]!.val = val;
             return;
         }
-        // キーと値の組が存在しない場合は、その組を追加する
+        // ペアがなければ新しく追加する
         this.buckets[index] = new Pair(key, val);
         this.size++;
     }
 
-    /* 削除操作 */
+    /* 削除 */
     remove(key: number): void {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         const index = this.findBucket(key);
-        // キーと値の組が見つかったら、削除マーカーで上書きする
+        // ペアが見つかったら削除済みマーカーで置き換える
         if (
             this.buckets[index] !== null &&
             this.buckets[index] !== this.TOMBSTONE
@@ -124,15 +120,15 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     private extend(): void {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         const bucketsTmp = this.buckets;
-        // リサイズ後の新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         this.capacity *= this.extendRatio;
         this.buckets = Array(this.capacity).fill(null);
         this.size = 0;
-        // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+        // 元のハッシュ表から新しい表にペアを移す
         for (const pair of bucketsTmp) {
             if (pair !== null && pair !== this.TOMBSTONE) {
                 this.put(pair.key, pair.val);
@@ -140,7 +136,7 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     print(): void {
         for (const pair of this.buckets) {
             if (pair === null) {
@@ -154,29 +150,29 @@ class HashMapOpenAddressing {
     }
 }
 
-/* Driver Code */
-// ハッシュテーブルを初期化
+/* 実行例 */
+// ハッシュ表を初期化する
 const hashmap = new HashMapOpenAddressing();
 
-// 追加操作
-// ハッシュテーブルにキーと値の組 (key, val) を追加する
-hashmap.put(12836, 'シャオハー');
-hashmap.put(15937, 'シャオルオ');
-hashmap.put(16750, 'シャオスワン');
-hashmap.put(13276, 'シャオファー');
-hashmap.put(10583, 'シャオヤー');
-console.log('\n追加完了後，ハッシュテーブルは\nKey -> Value');
+// 追加
+// ハッシュ表にペア (key, val) を追加する
+hashmap.put(12836, '小哈');
+hashmap.put(15937, '小啰');
+hashmap.put(16750, '小算');
+hashmap.put(13276, '小法');
+hashmap.put(10583, '小鸭');
+console.log('\n追加後のハッシュ表\nKey -> Value');
 hashmap.print();
 
-// 検索操作
-// ハッシュテーブルにキー key を入力し、値 val を得る
+// 検索
+// ハッシュ表でキー key に対応する値 val を取得する
 const name = hashmap.get(13276);
-console.log('\n学籍番号 13276 を入力し，見つかった氏名 ' + name);
+console.log('\n学籍番号 13276 に対応する名前は ' + name);
 
-// 削除操作
-// ハッシュテーブルからキーと値の組 (key, val) を削除する
+// 削除
+// ハッシュ表からペア (key, val) を削除する
 hashmap.remove(16750);
-console.log('\n16750 を削除した後，ハッシュテーブルは\nKey -> Value');
+console.log('\n16750 を削除した後のハッシュ表\nKey -> Value');
 hashmap.print();
 
 export {};

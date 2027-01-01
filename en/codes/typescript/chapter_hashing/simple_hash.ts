@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* Additive hash */
+/* Additive hashing */
 function addHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -14,7 +14,7 @@ function addHash(key: string): number {
     return hash;
 }
 
-/* Multiplicative hash */
+/* Multiplicative hashing */
 function mulHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -24,7 +24,7 @@ function mulHash(key: string): number {
     return hash;
 }
 
-/* XOR hash */
+/* XOR hashing */
 function xorHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -34,27 +34,28 @@ function xorHash(key: string): number {
     return hash % MODULUS;
 }
 
-/* Rotational hash */
+/* Rotation hashing */
 function rotHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
     for (const c of key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+        hash = (hash << 4) | (hash >>> 28);
+        hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
     }
     return hash;
 }
 
-/* Driver Code */
+/* Driver code */
 const key = 'Hello Algo';
 
 let hash = addHash(key);
-console.log('Additive hash value is ' + hash);
+console.log('Additive hash value: ' + hash);
 
 hash = mulHash(key);
-console.log('Multiplicative hash value is ' + hash);
+console.log('Multiplicative hash value: ' + hash);
 
 hash = xorHash(key);
-console.log('XOR hash value is ' + hash);
+console.log('XOR hash value: ' + hash);
 
 hash = rotHash(key);
-console.log('Rotational hash value is ' + hash);
+console.log('Rotation hash value: ' + hash);

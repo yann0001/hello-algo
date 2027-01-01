@@ -8,7 +8,7 @@ package chapter_hashing;
 
 import java.util.*;
 
-/* キーと値の組 */
+/* キーと値のペア */
 class Pair {
     public int key;
     public String val;
@@ -19,12 +19,12 @@ class Pair {
     }
 }
 
-/* 配列ベースのハッシュテーブル */
+/* 配列で実装したハッシュ表 */
 class ArrayHashMap {
     private List<Pair> buckets;
 
     public ArrayHashMap() {
-        // 100 個のバケットを含む配列を初期化
+        // 100 個のバケットを持つ配列を初期化する
         buckets = new ArrayList<>();
         for (int i = 0; i < 100; i++) {
             buckets.add(null);
@@ -37,7 +37,7 @@ class ArrayHashMap {
         return index;
     }
 
-    /* 検索操作 */
+    /* 検索 */
     public String get(int key) {
         int index = hashFunc(key);
         Pair pair = buckets.get(index);
@@ -46,21 +46,21 @@ class ArrayHashMap {
         return pair.val;
     }
 
-    /* 追加操作 */
+    /* 追加 */
     public void put(int key, String val) {
         Pair pair = new Pair(key, val);
         int index = hashFunc(key);
         buckets.set(index, pair);
     }
 
-    /* 削除操作 */
+    /* 削除 */
     public void remove(int key) {
         int index = hashFunc(key);
-        // null に設定し、削除を表す
+        // null を代入して削除する
         buckets.set(index, null);
     }
 
-    /* すべてのキーと値のペアを取得 */
+    /* キーと値のペアをすべて取得する */
     public List<Pair> pairSet() {
         List<Pair> pairSet = new ArrayList<>();
         for (Pair pair : buckets) {
@@ -70,7 +70,7 @@ class ArrayHashMap {
         return pairSet;
     }
 
-    /* すべてのキーを取得 */
+    /* すべてのキーを取得する */
     public List<Integer> keySet() {
         List<Integer> keySet = new ArrayList<>();
         for (Pair pair : buckets) {
@@ -80,7 +80,7 @@ class ArrayHashMap {
         return keySet;
     }
 
-    /* すべての値を取得 */
+    /* すべての値を取得する */
     public List<String> valueSet() {
         List<String> valueSet = new ArrayList<>();
         for (Pair pair : buckets) {
@@ -90,7 +90,7 @@ class ArrayHashMap {
         return valueSet;
     }
 
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     public void print() {
         for (Pair kv : pairSet()) {
             System.out.println(kv.key + " -> " + kv.val);
@@ -100,40 +100,40 @@ class ArrayHashMap {
 
 public class array_hash_map {
     public static void main(String[] args) {
-        /* ハッシュテーブルを初期化 */
+        /* ハッシュ表を初期化する */
         ArrayHashMap map = new ArrayHashMap();
 
-        /* 追加操作 */
-        // ハッシュテーブルにキーと値のペア (key, value) を追加
-        map.put(12836, "シャオハー");
-        map.put(15937, "シャオルオ");
-        map.put(16750, "シャオスワン");
-        map.put(13276, "シャオファー");
-        map.put(10583, "シャオヤー");
-        System.out.println("\n追加後のハッシュ表は\nKey -> Value");
+        /* 追加 */
+        // ハッシュ表にペア (key, value) を追加する
+        map.put(12836, "小哈");
+        map.put(15937, "小啰");
+        map.put(16750, "小算");
+        map.put(13276, "小法");
+        map.put(10583, "小鸭");
+        System.out.println("\n追加後のハッシュ表\nKey -> Value");
         map.print();
 
-        /* 検索操作 */
-        // キー key をハッシュテーブルに渡し、値 value を取得
+        /* 検索 */
+        // ハッシュ表でキー key に対応する値 value を取得する
         String name = map.get(15937);
-        System.out.println("\n学籍番号 15937 を入力すると、氏名 " + name);
+        System.out.println("\n学籍番号 15937 に対応する名前は " + name);
 
-        /* 削除操作 */
-        // ハッシュテーブルからキーと値のペア (key, value) を削除
+        /* 削除 */
+        // ハッシュ表からペア (key, value) を削除する
         map.remove(10583);
-        System.out.println("\n10583 を削除すると、ハッシュ表は\nKey -> Value");
+        System.out.println("\n10583 を削除した後のハッシュ表\nKey -> Value");
         map.print();
 
-        /* ハッシュテーブルを走査 */
-        System.out.println("\nキーと値の組 Key->Value を走査");
+        /* ハッシュ表を走査する */
+        System.out.println("\nキーと値のペアを順に表示 Key->Value");
         for (Pair kv : map.pairSet()) {
             System.out.println(kv.key + " -> " + kv.val);
         }
-        System.out.println("\nキー Key のみを走査");
+        System.out.println("\nキーだけを順に表示 Key");
         for (int key : map.keySet()) {
             System.out.println(key);
         }
-        System.out.println("\n値 Value のみを走査");
+        System.out.println("\n値だけを順に表示 Value");
         for (String val : map.valueSet()) {
             System.out.println(val);
         }

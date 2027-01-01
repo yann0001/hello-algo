@@ -8,56 +8,56 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* 循環配列ベースのキュー */
+/* 循環配列を使ったキュー */
 class ArrayQueue {
-    private int[] nums; // キュー要素を格納する配列
-    private int front; // 先頭ポインタ。先頭要素を指す
-    private int queSize; // キューの長さ
+    private int[] nums; // キューの要素を格納する配列
+    private int front; // キューの先頭要素を指すインデックス
+    private int queSize; // キューの要素数
 
     public ArrayQueue(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* キューの容量を取得 */
+    /* キューの容量を取得する */
     public int capacity() {
         return nums.length;
     }
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     public int size() {
         return queSize;
     }
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* エンキュー */
+    /* エンキューする */
     public void push(int num) {
         if (queSize == capacity()) {
-            System.out.println("キューは満杯です");
+            System.out.println("キューが満杯です");
             return;
         }
-        // 末尾ポインタを計算し、末尾インデックス + 1 を指す
-        // 剰余演算により、rear が配列末尾を越えた後に先頭へ戻るようにする
+        // キューの末尾要素の次の位置を示すインデックスを求める
+        // 剰余を使い、rear が配列の末尾を越えたら先頭に戻るようにする
         int rear = (front + queSize) % capacity();
-        // num をキュー末尾に追加
+        // num をキューの末尾に追加する
         nums[rear] = num;
         queSize++;
     }
 
-    /* デキュー */
+    /* デキューする */
     public int pop() {
         int num = peek();
-        // 先頭ポインタを1つ後ろへ進め、末尾を越えたら配列先頭に戻す
+        // 先頭のインデックスを 1 つ進め、配列の末尾を越えたら先頭に戻す
         front = (front + 1) % capacity();
         queSize--;
         return num;
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* キューの先頭要素を参照する */
     public int peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
@@ -66,7 +66,7 @@ class ArrayQueue {
 
     /* 配列を返す */
     public int[] toArray() {
-        // 有効長の範囲内のリスト要素のみを変換
+        // キューの要素数に当たる範囲だけを変換する
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[j % capacity()];
@@ -77,11 +77,11 @@ class ArrayQueue {
 
 public class array_queue {
     public static void main(String[] args) {
-        /* キューを初期化 */
+        /* キューを初期化する */
         int capacity = 10;
         ArrayQueue queue = new ArrayQueue(capacity);
 
-        /* 要素をエンキュー */
+        /* 要素をキューに追加する */
         queue.push(1);
         queue.push(3);
         queue.push(2);
@@ -89,27 +89,27 @@ public class array_queue {
         queue.push(4);
         System.out.println("キュー queue = " + Arrays.toString(queue.toArray()));
 
-        /* キュー先頭の要素にアクセス */
+        /* キューの先頭要素を参照する */
         int peek = queue.peek();
         System.out.println("先頭要素 peek = " + peek);
 
-        /* 要素をデキュー */
+        /* キューから要素を取り出す */
         int pop = queue.pop();
         System.out.println("デキューした要素 pop = " + pop + "、デキュー後の queue = " + Arrays.toString(queue.toArray()));
 
-        /* キューの長さを取得 */
+        /* キューの要素数を取得する */
         int size = queue.size();
-        System.out.println("キューの長さ size = " + size);
+        System.out.println("キューの要素数 size = " + size);
 
-        /* キューが空かどうかを判定 */
+        /* キューが空かどうかを判定する */
         boolean isEmpty = queue.isEmpty();
-        System.out.println("キューが空かどうか = " + isEmpty);
+        System.out.println("キューは空か = " + isEmpty);
 
-        /* 循環配列をテストする */
+        /* 循環配列の動作を確認する */
         for (int i = 0; i < 10; i++) {
             queue.push(i);
             queue.pop();
-            System.out.println("第 " + i + " ラウンドのエンキュー + デキュー後の queue = " + Arrays.toString(queue.toArray()));
+            System.out.println("第 " + i + " 回のエンキューとデキューを終えた後の queue = " + Arrays.toString(queue.toArray()));
         }
     }
 }

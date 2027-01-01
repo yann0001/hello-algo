@@ -1,68 +1,82 @@
-# プログラミング環境のインストール
+# 開発環境のセットアップ
 
 ## IDE のインストール
 
-オープンソースで軽量な VS Code をローカルの統合開発環境（IDE）として使用することを推奨します。[VS Code 公式サイト](https://code.visualstudio.com/) にアクセスし、使用している OS に応じたバージョンの VS Code をダウンロードしてインストールしてください。
+手元のコンピュータで使う統合開発環境（IDE）には、オープンソースで軽量な VS Code をおすすめします。[VS Code の公式サイト](https://code.visualstudio.com/)で、お使いの OS に合った版をダウンロードし、インストールしてください。
 
-![公式サイトから VS Code をダウンロード](installation.assets/vscode_installation.png)
+![VS Code 公式サイトのダウンロード画面](installation.assets/vscode_installation.png)
 
-VS Code には強力な拡張機能のエコシステムがあり、ほとんどのプログラミング言語の実行とデバッグをサポートしています。Python を例にすると、「Python Extension Pack」拡張機能をインストールした後、Python コードをデバッグできるようになります。インストール手順を以下に示します。
+VS Code には豊富な拡張機能があり、ほとんどのプログラミング言語でコードを実行したりデバッグしたりできます。たとえば Python のコードは、拡張機能パック「Python Extension Pack」をインストールするとデバッグできます。インストール手順を下図に示します。
 
-![VS Code 拡張機能のインストール](installation.assets/vscode_extension_installation.png)
+![VS Code に拡張機能パックをインストールする手順](installation.assets/vscode_extension_installation.png)
 
-## 言語環境のインストール
+## 言語別の環境設定
 
-### Python 環境
+### Python の環境
 
 1. [Miniconda3](https://docs.conda.io/en/latest/miniconda.html) をダウンロードしてインストールします。Python 3.10 以降が必要です。
-2. VS Code の拡張機能マーケットプレイスで `python` を検索し、Python Extension Pack をインストールします。
-3. （任意）コマンドラインで `pip install black` を入力し、コード整形ツールをインストールします。
+2. VS Code の拡張機能マーケットプレースで `python` を検索し、Python Extension Pack をインストールします。
+3. （任意）コマンドラインで `pip install black` を実行し、コードの書式を整えるフォーマッターをインストールします。
 
-### C/C++ 環境
+### C/C++ の環境
 
-1. Windows システムでは [MinGW](https://sourceforge.net/projects/mingw-w64/files/) をインストールする必要があります（[設定チュートリアル](https://blog.csdn.net/qq_33698226/article/details/129031241)）。macOS には Clang が標準搭載されているため、追加インストールは不要です。
-2. VS Code の拡張機能マーケットプレイスで `c++` を検索し、C/C++ Extension Pack をインストールします。
-3. （任意）Settings ページを開き、コード整形オプション `Clang_format_fallback Style` を検索して、`{ BasedOnStyle: Microsoft, BreakBeforeBraces: Attach }` に設定します。
+1. C++20 に対応したコンパイラをインストールします。
 
-### Java 環境
+    - Windows では [VS Code の公式ガイド](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingw-w64-toolchain)に従って MinGW-w64 をインストールします。
+    - macOS ではターミナルで `xcode-select --install` を実行します。
+    - Ubuntu では `sudo apt install build-essential` を実行します。
 
-1. [OpenJDK](https://jdk.java.net/18/) をダウンロードしてインストールします（バージョンは JDK 9 より新しい必要があります）。
-2. VS Code の拡張機能マーケットプレイスで `java` を検索し、Extension Pack for Java をインストールします。
+2. VS Code の拡張機能マーケットプレースで `C/C++` を検索し、Microsoft の C/C++ 拡張機能をインストールします。
 
-### C# 環境
+### Java の環境
+
+1. [Eclipse Temurin](https://adoptium.net/temurin/releases/) から JDK 17 をダウンロードしてインストールします。
+2. VS Code の拡張機能マーケットプレースで `java` を検索し、Extension Pack for Java をインストールします。
+
+### C# の環境
 
 1. [.NET 8.0](https://dotnet.microsoft.com/en-us/download) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレイスで `C# Dev Kit` を検索し、C# Dev Kit をインストールします（[設定チュートリアル](https://code.visualstudio.com/docs/csharp/get-started)）。
-3. Visual Studio を使用することもできます（[インストール手順](https://learn.microsoft.com/zh-cn/visualstudio/install/install-visual-studio?view=vs-2022)）。
+2. VS Code の拡張機能マーケットプレースで `C# Dev Kit` を検索し、C# Dev Kit をインストールします（[設定手順](https://code.visualstudio.com/docs/csharp/get-started)）。
+3. Visual Studio も利用できます（[インストール手順](https://learn.microsoft.com/ja-jp/visualstudio/install/install-visual-studio?view=vs-2022)）。
 
-### Go 環境
+### Go の環境
 
-1. [go](https://go.dev/dl/) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレイスで `go` を検索し、Go をインストールします。
-3. ショートカットキー `Ctrl + Shift + P` を押してコマンドパレットを開き、go と入力して `Go: Install/Update Tools` を選択し、すべてにチェックを入れてインストールします。
+1. [Go](https://go.dev/dl/) をダウンロードしてインストールします。
+2. VS Code の拡張機能マーケットプレースで `go` を検索し、Go 拡張機能をインストールします。
+3. `Ctrl + Shift + P` でコマンドパレットを開き、go と入力して `Go: Install/Update Tools` を選びます。すべての項目にチェックを入れてインストールします。
 
-### Swift 環境
+### Swift の環境
 
 1. [Swift](https://www.swift.org/download/) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレイスで `swift` を検索し、[Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=sswg.swift-lang) をインストールします。
+2. VS Code の拡張機能マーケットプレースで `swift` を検索し、[Swift for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) をインストールします。
 
-### JavaScript 環境
+### JavaScript の環境
 
 1. [Node.js](https://nodejs.org/en/) をダウンロードしてインストールします。
-2. （任意）VS Code の拡張機能マーケットプレイスで `Prettier` を検索し、コード整形ツールをインストールします。
+2. （任意）VS Code の拡張機能マーケットプレースで `Prettier` を検索し、コードフォーマッターをインストールします。
 
-### TypeScript 環境
+### TypeScript の環境
 
-1. JavaScript 環境と同じ手順でインストールします。
+1. まず、JavaScript の環境と同じ手順でセットアップします。
 2. [TypeScript Execute (tsx)](https://github.com/privatenumber/tsx?tab=readme-ov-file#global-installation) をインストールします。
-3. VS Code の拡張機能マーケットプレイスで `typescript` を検索し、[Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors) をインストールします。
+3. VS Code の拡張機能マーケットプレースで `typescript` を検索し、[Pretty TypeScript Errors](https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors) をインストールします。
 
-### Dart 環境
+### Dart の環境
 
 1. [Dart](https://dart.dev/get-dart) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレイスで `dart` を検索し、[Dart](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) をインストールします。
+2. VS Code の拡張機能マーケットプレースで `dart` を検索し、[Dart](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) 拡張機能をインストールします。
 
-### Rust 環境
+### Rust の環境
 
 1. [Rust](https://www.rust-lang.org/tools/install) をダウンロードしてインストールします。
-2. VS Code の拡張機能マーケットプレイスで `rust` を検索し、[rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) をインストールします。
+2. VS Code の拡張機能マーケットプレースで `rust` を検索し、[rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) をインストールします。
+
+### Kotlin の環境
+
+1. Java の環境と同じ手順で JDK をインストールしてから、[Kotlin のコマンドラインコンパイラ](https://kotlinlang.org/docs/command-line.html)をインストールします。
+2. リポジトリのルートから `ja/codes/kotlin/chapter_sorting` に移動します。`kotlinc bubble_sort.kt -include-runtime -d sort.jar` でバブルソートのサンプルをコンパイルし、`java -jar sort.jar` で実行します。
+
+### Ruby の環境
+
+1. [Ruby](https://www.ruby-lang.org/en/documentation/installation/) をダウンロードしてインストールします。
+2. リポジトリのルートから `ja/codes/ruby/chapter_sorting` に移動し、`ruby bubble_sort.rb` でバブルソートのサンプルを実行します。

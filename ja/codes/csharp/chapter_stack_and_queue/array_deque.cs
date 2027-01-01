@@ -6,11 +6,11 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* 循環配列ベースの両端キュー */
+/* 循環配列を使った両端キュー */
 public class ArrayDeque {
     int[] nums;  // 両端キューの要素を格納する配列
-    int front;   // 先頭ポインタ。先頭要素を指す
-    int queSize; // 両端キューの長さ
+    int front;   // 両端キューの先頭要素を指すインデックス
+    int queSize; // 両端キューの要素数
 
     /* コンストラクタ */
     public ArrayDeque(int capacity) {
@@ -18,73 +18,73 @@ public class ArrayDeque {
         front = queSize = 0;
     }
 
-    /* 両端キューの容量を取得 */
+    /* 両端キューの容量を取得する */
     int Capacity() {
         return nums.Length;
     }
 
-    /* 両端キューの長さを取得 */
+    /* 両端キューの要素数を取得する */
     public int Size() {
         return queSize;
     }
 
-    /* 両端キューが空かどうかを判定 */
+    /* 両端キューが空かどうかを判定する */
     public bool IsEmpty() {
         return queSize == 0;
     }
 
-    /* 循環配列のインデックスを計算 */
+    /* 循環配列のインデックスを求める */
     int Index(int i) {
-        // 剰余演算により配列の先頭と末尾をつなげる
+        // 剰余を使って配列の先頭と末尾をつなぐ
         // i が配列の末尾を越えたら先頭に戻る
-        // i が配列の先頭を越えて前に出たら末尾に戻る
+        // i が配列の先頭より前に出たら末尾に回る
         return (i + Capacity()) % Capacity();
     }
 
-    /* キュー先頭にエンキュー */
+    /* 先頭に追加する */
     public void PushFirst(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("両端キューは満杯です");
+            Console.WriteLine("両端キューが満杯です");
             return;
         }
-        // 先頭ポインタを左に 1 つ移動する
-        // 剰余演算により、front が配列先頭を越えた後に末尾へ戻るようにする
+        // 先頭のインデックスを左に 1 つ移す
+        // 剰余を使い、front が配列の先頭より前に出たら末尾に回るようにする
         front = Index(front - 1);
-        // num をキュー先頭に追加
+        // num を両端キューの先頭に追加する
         nums[front] = num;
         queSize++;
     }
 
-    /* キュー末尾にエンキュー */
+    /* 末尾に追加する */
     public void PushLast(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("両端キューは満杯です");
+            Console.WriteLine("両端キューが満杯です");
             return;
         }
-        // キュー末尾ポインタを計算し、末尾インデックス + 1 を指す
+        // 両端キューの末尾要素の次の位置を示すインデックスを求める
         int rear = Index(front + queSize);
-        // num をキュー末尾に追加
+        // num を両端キューの末尾に追加する
         nums[rear] = num;
         queSize++;
     }
 
-    /* キュー先頭からデキュー */
+    /* 先頭から取り出す */
     public int PopFirst() {
         int num = PeekFirst();
-        // 先頭ポインタを 1 つ後ろへ進める
+        // 先頭のインデックスを 1 つ進める
         front = Index(front + 1);
         queSize--;
         return num;
     }
 
-    /* キュー末尾からデキュー */
+    /* 末尾から取り出す */
     public int PopLast() {
         int num = PeekLast();
         queSize--;
         return num;
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* 両端キューの先頭要素を参照する */
     public int PeekFirst() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
@@ -92,19 +92,19 @@ public class ArrayDeque {
         return nums[front];
     }
 
-    /* キュー末尾の要素にアクセス */
+    /* 両端キューの末尾要素を参照する */
     public int PeekLast() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
         }
-        // 末尾要素のインデックスを計算
+        // 末尾要素のインデックスを求める
         int last = Index(front + queSize - 1);
         return nums[last];
     }
 
-    /* 出力用の配列を返す */
+    /* 表示用の配列を返す */
     public int[] ToArray() {
-        // 有効長の範囲内のリスト要素のみを変換
+        // 両端キューの要素数に当たる範囲だけを変換する
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[Index(j)];
@@ -116,37 +116,37 @@ public class ArrayDeque {
 public class array_deque {
     [Test]
     public void Test() {
-        /* 両端キューを初期化 */
+        /* 両端キューを初期化する */
         ArrayDeque deque = new(10);
         deque.PushLast(3);
         deque.PushLast(2);
         deque.PushLast(5);
-        Console.WriteLine("双方向キュー deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("両端キュー deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 要素にアクセス */
+        /* 要素を参照する */
         int peekFirst = deque.PeekFirst();
         Console.WriteLine("先頭要素 peekFirst = " + peekFirst);
         int peekLast = deque.PeekLast();
         Console.WriteLine("末尾要素 peekLast = " + peekLast);
 
-        /* 要素をエンキュー */
+        /* 要素を両端キューに追加する */
         deque.PushLast(4);
-        Console.WriteLine("要素 4 を末尾にエンキューした後 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("末尾に 4 を追加した後の deque = " + string.Join(" ", deque.ToArray()));
         deque.PushFirst(1);
-        Console.WriteLine("要素 1 を先頭にエンキューした後 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("先頭に 1 を追加した後の deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 要素をデキュー */
+        /* 両端キューから要素を取り出す */
         int popLast = deque.PopLast();
-        Console.WriteLine("末尾からデキューした要素 = " + popLast + "、末尾からデキューした後 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("末尾から取り出した要素 = " + popLast + "、末尾から取り出した後の deque = " + string.Join(" ", deque.ToArray()));
         int popFirst = deque.PopFirst();
-        Console.WriteLine("先頭からデキューした要素 = " + popFirst + "、先頭からデキューした後 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("先頭から取り出した要素 = " + popFirst + "、先頭から取り出した後の deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 両端キューの長さを取得 */
+        /* 両端キューの要素数を取得する */
         int size = deque.Size();
-        Console.WriteLine("双方向キューの長さ size = " + size);
+        Console.WriteLine("両端キューの要素数 size = " + size);
 
-        /* 両端キューが空かどうかを判定 */
+        /* 両端キューが空かどうかを判定する */
         bool isEmpty = deque.IsEmpty();
-        Console.WriteLine("双方向キューが空かどうか = " + isEmpty);
+        Console.WriteLine("両端キューは空か = " + isEmpty);
     }
 }

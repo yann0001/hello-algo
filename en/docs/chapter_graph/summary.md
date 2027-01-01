@@ -1,31 +1,31 @@
 # Summary
 
-### Key Review
+### Key points
 
-- Graphs consist of vertices and edges and can be represented as a set of vertices and a set of edges.
-- Compared with the linear relationships modeled by linked lists and the divide-and-conquer relationships modeled by trees, the network relationships modeled by graphs offer much greater flexibility and are therefore more complex.
-- In directed graphs, edges have direction; in connected graphs, every vertex is reachable from any other vertex; and in weighted graphs, each edge carries a weight.
-- Adjacency matrices use matrices to represent graphs, where each row (column) represents a vertex, and matrix elements represent edges, using $1$ or $0$ to indicate whether two vertices have an edge or not. Adjacency matrices are highly efficient for addition, deletion, lookup, and modification operations, but consume significant space.
-- Adjacency lists use multiple linked lists to represent a graph: the $i$-th linked list corresponds to vertex $i$ and stores all vertices adjacent to it. Compared with adjacency matrices, adjacency lists use less space, but edge lookups are less efficient because the linked list must be traversed.
-- When linked lists in adjacency lists become too long, they can be converted to red-black trees or hash tables, thereby improving lookup efficiency.
-- From an algorithmic perspective, adjacency matrices embody "trading space for time", while adjacency lists embody "trading time for space".
-- Graphs can be used to model various real-world systems, such as social networks and subway lines.
-- Trees are a special case of graphs, and tree traversal is a special case of graph traversal.
-- Breadth-first search in graphs explores from near to far, expanding layer by layer, and is typically implemented with a queue.
-- Depth-first search in graphs follows a path as deep as possible and backtracks when it can go no farther, and is commonly implemented with recursion.
+- A graph consists of vertices and edges and can be represented by a set of vertices and a set of edges.
+- A network (graph) allows more flexible connections than a linear structure (linked list) or a branching, divide-and-conquer structure (tree), which makes it more complex.
+- Edges in a directed graph have a direction. In a connected graph, every vertex is reachable from every other vertex. Every edge in a weighted graph carries a weight.
+- An adjacency matrix represents a graph with one row and column per vertex. Entries represent edges, with $1$ or $0$ indicating whether two vertices are connected by an edge. Adding, removing, looking up, and updating edges are efficient, but the matrix takes considerable space.
+- An adjacency list represents a graph with multiple linked lists. List $i$ stores all neighbors of vertex $i$. An adjacency list uses less space than an adjacency matrix, but finding an edge requires scanning a list, so lookups take longer.
+- If a linked list in an adjacency list becomes too long, replacing it with a red-black tree or hash table can speed up lookups.
+- An adjacency matrix trades space for time, while an adjacency list trades time for space.
+- Graphs can model real-world systems such as social networks and subway networks.
+- A tree is a special case of a graph, and tree traversal is a special case of graph traversal.
+- Breadth-first traversal searches a graph from near to far, expanding one layer at a time. It usually uses a queue.
+- Depth-first traversal searches a graph by following a path as far as possible, then backtracking. It is often implemented recursively.
 
 ### Q & A
 
 **Q**: Is a path defined as a sequence of vertices or a sequence of edges?
 
-The definitions in different language versions of Wikipedia are inconsistent: the English version states "a path is a sequence of edges", while the Chinese version states "a path is a sequence of vertices". The following is the original English text: In graph theory, a path in a graph is a finite or infinite sequence of edges which joins a sequence of vertices.
+Different language editions of Wikipedia give different definitions. The English edition describes a path as a sequence of edges, while the Chinese edition describes it as a sequence of vertices. The English text reads: In graph theory, a path in a graph is a finite or infinite sequence of edges which joins a sequence of vertices.
 
-In this text, a path is viewed as a sequence of edges, not a sequence of vertices. This is because there may be multiple edges connecting two vertices, in which case each edge corresponds to a path.
+Here we treat a path as a sequence of edges rather than a sequence of vertices. Two vertices can be joined by multiple edges, in which case each edge gives a distinct path.
 
-**Q**: In a disconnected graph, will there be unreachable vertices?
+**Q**: Can some vertices be unreachable when traversing a disconnected graph?
 
-In a disconnected graph, if you start from one vertex, at least one other vertex will be unreachable. To traverse a disconnected graph, you need multiple starting points so that all connected components are covered.
+In a disconnected graph, at least one vertex is unreachable from a given starting vertex. To visit every connected component, start traversals from multiple vertices.
 
-**Q**: In an adjacency list, is there any required ordering for the vertices adjacent to a given vertex?
+**Q**: In an adjacency list, must the neighbors of a vertex appear in a particular order?
 
-They can appear in any order. In practice, however, they may need to be sorted according to specific rules, such as the order in which vertices were added or the order of vertex values, which helps when quickly finding a vertex with some extreme value.
+Any order is valid. In practice, you might sort the neighbors by a rule, such as the order in which the vertices were added or the values of the vertices. This can make it easier to find a vertex with a particular extreme value.

@@ -1,21 +1,21 @@
 # Exercises
 
-## Concept Review
+## Check your understanding
 
-### Searching After a Hash Collision
+### Looking up an element after a hash collision
 
-A hash table has 5 buckets and uses the hash function $h(x)=x \bmod 5$. When a collision occurs, elements are placed one after another in a list within that bucket.
-Insert `[1, 6, 11, 7]` in order:
+A hash table has 5 buckets and uses the hash function $h(x)=x \bmod 5$. When elements collide, append them to the list in that bucket in insertion order.
+Insert the elements of `[1, 6, 11, 7]` in order.
 
 <!-- numbered-subquestions -->
 
-1. Write the contents of buckets 0–4.
-2. When searching for 6, which bucket is checked first, and which elements are examined in order?
-3. Based on the bucket contents from Question 1, do later insertions overwrite earlier ones? Explain using this collision-resolution method.
+1. Write down the contents of buckets 0 through 4.
+2. When looking up 6, which bucket do you visit first, and which elements do you check, in what order?
+3. Look at the buckets you wrote down in part 1. Did any later insertion overwrite an earlier element? Explain how this collision resolution method accounts for your answer.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. Because $1\bmod5=6\bmod5=11\bmod5=1$, while $7\bmod5=2$, the buckets are:
+    1. Since $1\bmod5=6\bmod5=11\bmod5=1$ and $7\bmod5=2$, the buckets contain the following elements:
 
         ```text
         0: []
@@ -25,77 +25,77 @@ Insert `[1, 6, 11, 7]` in order:
         4: []
         ```
 
-    2. A search for 6 first goes to bucket 1, then compares 1 and 6 in order. The target is found on the second comparison.
+    2. To find 6, go to bucket 1 and compare the target with 1, then 6. The second comparison finds a match.
 
-    3. Equal hash values mean only that the elements go into the same bucket, not that the elements are equal. Separate chaining keeps all colliding elements in the bucket
-        and compares them one at a time during a search, so 1, 6, and 11 do not overwrite one another.
+    3. Equal hash values tell us only that the elements land in the same bucket. The elements themselves can differ. Chaining keeps all the colliding elements in the bucket
+        and compares them one at a time during lookup, so 1, 6, and 11 do not overwrite one another.
 
-### Where Do Elements Go After a Hash Table Expands?
+### Where do elements go when a hash table grows?
 
-A hash table using separate chaining originally has 5 buckets and the hash function $h(x)=x\bmod5$.
+A hash table that uses chaining starts with 5 buckets and the hash function $h(x)=x\bmod5$.
 The keys `[1, 6, 11]` are all in bucket 1.
 
-The table is now expanded to 7 buckets, and the hash function becomes $h(x)=x\bmod7$:
+Now expand the table to 7 buckets and change the hash function accordingly to $h(x)=x\bmod7$.
 
 <!-- numbered-subquestions -->
 
-1. Calculate the new bucket number for 1, 6, and 11.
-2. Which buckets contain elements after the expansion?
-3. During the expansion, can the list from the old bucket 1 simply be copied into the new bucket 1? Explain using the results from Questions 1 and 2.
+1. Calculate the new bucket numbers for 1, 6, and 11.
+2. Which buckets contain elements after the table grows?
+3. Can you copy the original list in bucket 1 directly into the new bucket 1? Use your results from parts 1 and 2 to explain.
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. The new bucket numbers are:
+    1. The new bucket numbers are as follows:
 
-        - $1\bmod7=1$;
-        - $6\bmod7=6$;
+        - $1\bmod7=1$,
+        - $6\bmod7=6$,
         - $11\bmod7=4$.
 
-    2. Bucket 1 stores 1, bucket 4 stores 11, and bucket 6 stores 6. The three keys are no longer crowded into the same bucket.
+    2. Bucket 1 holds 1, bucket 4 holds 11, and bucket 6 holds 6. The three keys no longer share a bucket.
 
-    3. The list cannot be copied as is. A bucket number is calculated by taking the key modulo the number of buckets. When the bucket count changes from 5 to 7, a key's bucket number may change,
-        so the position of every key must be recalculated. If the old bucket 1 were copied unchanged, later searches using the new formula would go to bucket 6 for 6 and bucket 4 for 11
-        and would fail to find them.
+    3. No. The bucket number is the remainder when the key is divided by the number of buckets. Increasing the number of buckets from 5 to 7 can change the bucket number for a given key,
+        so you must recalculate each key’s position. If you copied the old bucket 1 as is, later lookups for 6 and 11 would use the new formula
+        and go to buckets 6 and 4, respectively, where neither key would be found.
 
-### Can 11 Still Be Found After Deleting 6?
+### Can you still find 11 after deleting 6?
 
-A hash table has 5 positions with indices `0–4` and uses the hash function $h(x)=x\bmod5$.
-When a collision occurs, it searches to the right from the index produced by the hash function for the first empty position.
+A hash table has 5 slots indexed `0–4` and uses the hash function $h(x)=x\bmod5$.
+When a collision occurs, start at the index given by the hash function and move right until you find an empty slot.
 
-Insert `[1, 6, 11]` in order:
+Insert the elements of `[1, 6, 11]` in order.
 
 <!-- numbered-subquestions -->
 
-1. At which index is each number ultimately stored?
-2. When searching for 11, which indices are examined in order?
-3. Suppose deleting 6 changes its position directly to an "unused empty position," and a search stops whenever it reaches an empty position.
-    What happens when searching for 11 afterward? Is this search result correct? If there is a problem, how can it be avoided?
+1. At which index does each of the three numbers end up?
+2. Which indices do you check, in order, when looking up 11?
+3. Suppose that deleting 6 marks its slot as empty and never used, and that a lookup stops at an empty slot.
+    What happens when you look up 11 again? Is the result correct? If there is a problem, how can you avoid it?
 
-??? success "Answer"
+??? success "Sample answer"
 
-    1. The number 1 is stored at index 1. The number 6 also maps to index 1, so after the collision it is stored at index 2.
-        The number 11 also starts at index 1, skips the occupied indices 1 and 2, and is ultimately stored at index 3.
+    1. Place 1 at index 1. The number 6 also maps to index 1, so the collision sends it to index 2.
+        The number 11 also starts at index 1. It skips occupied indices 1 and 2 in turn and ends up at index 3.
 
-    2. A search for 11 examines indices `1, 2, 3` in order and finds it at index 3.
+    2. To look up 11, check the indices in the order `1, 2, 3`. You find it at index 3.
 
-    3. If index 2 is changed to mean "never used," a search for 11 checks index 1 and then stops at index 2,
-        incorrectly concluding that 11 is absent. Deletion should leave a "deleted" marker.
-        A search that reaches this marker continues to the next index (wrapping from index 4 to index 0), while a later insertion may still reuse the position.
+    3. If you mark index 2 as empty and never used, a lookup for 11 checks index 1 and stops at index 2,
+        incorrectly concluding that 11 is absent. Leave a “deleted” marker when removing an element:
+        a lookup that encounters the marker continues to the next index (wrapping from index 4 to index 0), and a later insertion can reuse the slot.
 
-## Programming Exercises
+## Programming exercises
 
-### Compare the Character Counts of Two Strings
+### Comparing the letters in two strings
 
-Given two strings `s` and `t` containing only lowercase English letters,
-you may rearrange the characters in `s` in any order, but you may not add, remove, or replace characters.
+You are given two strings, `s` and `t`, that contain only lowercase English letters.
+You may rearrange the characters in `s` in any order, but you cannot add, remove, or replace characters.
 
-Determine whether the rearranged string can form `t`. Return `true` if it can and `false` otherwise.
-Use a hash table to record how many times each letter occurs. Do not sort the characters in the strings.
+Can you obtain `t` this way? Return `true` if you can and `false` otherwise.
+Use a hash table to count the occurrences of each letter without sorting the characters in either string.
 
 ??? tip "Hints"
 
-    1. If the two strings have different lengths, they cannot contain each character the same number of times
-    2. Use a hash table to record the count of each letter; increment the corresponding count while scanning s
-    3. Decrement the corresponding count while scanning t; the strings contain each character the same number of times only if every count is 0 at the end
+    1. If the strings have different lengths, their letter counts cannot all match.
+    2. Use a hash table to count each letter. As you scan s, add 1 to the count for each letter you encounter.
+    3. As you scan t, subtract 1 from the corresponding count. The strings contain the same letters with the same frequencies only if all counts end at 0.
 
 [LeetCode](https://leetcode.com/problems/valid-anagram/){ .rounded-button .exercise-button target="_blank" rel="noopener noreferrer" }

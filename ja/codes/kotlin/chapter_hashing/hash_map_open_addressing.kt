@@ -6,14 +6,14 @@
 
 package chapter_hashing
 
-/* オープンアドレス法ハッシュテーブル */
+/* オープンアドレス法によるハッシュ表 */
 class HashMapOpenAddressing {
-    private var size: Int               // キーと値のペア数
-    private var capacity: Int           // ハッシュテーブル容量
-    private val loadThres: Double       // リサイズを発動する負荷率のしきい値
-    private val extendRatio: Int        // 拡張倍率
-    private var buckets: Array<Pair?>   // バケット配列
-    private val TOMBSTONE: Pair         // 削除済みマーク
+    private var size: Int               // キーと値のペアの数
+    private var capacity: Int           // ハッシュ表の容量
+    private val loadThres: Double       // 表を拡張する負荷率のしきい値
+    private val extendRatio: Int        // 容量の拡張倍率
+    private var buckets: Array<Pair?>   // バケットの配列
+    private val TOMBSTONE: Pair         // 削除済みマーカー
 
     /* コンストラクタ */
     init {
@@ -32,86 +32,84 @@ class HashMapOpenAddressing {
 
     /* 負荷率 */
     fun loadFactor(): Double {
-        return (size / capacity).toDouble()
+        return size.toDouble() / capacity
     }
 
-    /* key に対応するバケットインデックスを探す */
+    /* key に対応するバケットのインデックスを探す */
     fun findBucket(key: Int): Int {
         var index = hashFunc(key)
         var firstTombstone = -1
-        // 線形プロービングを行い、空バケットに達したら終了
-        while (buckets[index] != null) {
-            // key が見つかったら、対応するバケットのインデックスを返す
-            if (buckets[index]?.key == key) {
-                // 以前に削除マークが見つかっていれば、そのインデックスへキーと値のペアを移動
+        for (i in 0..<capacity) {
+            val bucket = buckets[index] ?: break
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if (bucket === TOMBSTONE) {
+                if (firstTombstone == -1) firstTombstone = index
+            } else if (bucket.key == key) {
+                // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if (firstTombstone != -1) {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
-                    return firstTombstone // 移動後のバケットインデックスを返す
+                    return firstTombstone // 移動先のバケットのインデックスを返す
                 }
                 return index // バケットのインデックスを返す
             }
-            // 最初に見つかった削除マークを記録
-            if (firstTombstone == -1 && buckets[index] == TOMBSTONE) {
-                firstTombstone = index
-            }
-            // バケットのインデックスを計算し、末尾を越えたら先頭に戻る
+            // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % capacity
         }
-        // key が存在しない場合は追加位置のインデックスを返す
+        // key がなければ挿入位置のインデックスを返す
         return if (firstTombstone == -1) index else firstTombstone
     }
 
-    /* 検索操作 */
+    /* 検索 */
     fun get(key: Int): String? {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         val index = findBucket(key)
-        // キーと値の組が見つかったら、対応する val を返す
+        // ペアが見つかったら対応する val を返す
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             return buckets[index]?._val
         }
-        // キーと値の組が存在しなければ null を返す
+        // ペアがなければ null を返す
         return null
     }
 
-    /* 追加操作 */
+    /* 追加 */
     fun put(key: Int, _val: String) {
-        // 負荷率がしきい値を超えたら、リサイズを実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if (loadFactor() > loadThres) {
             extend()
         }
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         val index = findBucket(key)
-        // キーと値の組が見つかったら、val を上書きして返す
+        // ペアが見つかったら val を上書きして処理を終える
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index]!!._val = _val
             return
         }
-        // キーと値の組が存在しない場合は、その組を追加する
+        // ペアがなければ新しく追加する
         buckets[index] = Pair(key, _val)
         size++
     }
 
-    /* 削除操作 */
+    /* 削除 */
     fun remove(key: Int) {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         val index = findBucket(key)
-        // キーと値の組が見つかったら、削除マーカーで上書きする
+        // ペアが見つかったら削除済みマーカーで置き換える
         if (buckets[index] != null && buckets[index] != TOMBSTONE) {
             buckets[index] = TOMBSTONE
             size--
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     fun extend() {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         val bucketsTmp = buckets
-        // リサイズ後の新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         capacity *= extendRatio
         buckets = arrayOfNulls(capacity)
         size = 0
-        // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+        // 元のハッシュ表から新しい表にペアを移す
         for (pair in bucketsTmp) {
             if (pair != null && pair != TOMBSTONE) {
                 put(pair.key, pair._val)
@@ -119,7 +117,7 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     fun print() {
         for (pair in buckets) {
             if (pair == null) {
@@ -133,29 +131,29 @@ class HashMapOpenAddressing {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
-    // ハッシュテーブルを初期化
+    // ハッシュ表を初期化する
     val hashmap = HashMapOpenAddressing()
 
-    // 追加操作
-    // ハッシュテーブルにキーと値の組 (key, val) を追加する
-    hashmap.put(12836, "シャオハー")
-    hashmap.put(15937, "シャオルオ")
-    hashmap.put(16750, "シャオスワン")
-    hashmap.put(13276, "シャオファー")
-    hashmap.put(10583, "シャオヤー")
-    println("\n追加完了後、ハッシュテーブルは\nKey -> Value")
+    // 追加
+    // ハッシュ表にペア (key, val) を追加する
+    hashmap.put(12836, "小哈")
+    hashmap.put(15937, "小啰")
+    hashmap.put(16750, "小算")
+    hashmap.put(13276, "小法")
+    hashmap.put(10583, "小鸭")
+    println("\n追加後のハッシュ表\nKey -> Value")
     hashmap.print()
 
-    // 検索操作
-    // ハッシュテーブルにキー key を入力し、値 val を得る
+    // 検索
+    // ハッシュ表でキー key に対応する値 val を取得する
     val name = hashmap.get(13276)
-    println("\n学籍番号 13276 を入力すると、名前 $name が見つかりました")
+    println("\n学籍番号 13276 に対応する名前は $name")
 
-    // 削除操作
-    // ハッシュテーブルからキーと値の組 (key, val) を削除する
+    // 削除
+    // ハッシュ表からペア (key, val) を削除する
     hashmap.remove(16750)
-    println("\n16750 を削除した後、ハッシュテーブルは\nKey -> Value")
+    println("\n16750 を削除した後のハッシュ表\nKey -> Value")
     hashmap.print()
 }

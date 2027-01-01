@@ -11,13 +11,13 @@
 extern "C" {
 #endif
 
-/* 連結リストノード構造体 */
+/* 連結リストのノードを表す構造体 */
 typedef struct ListNode {
-    int val;               // ノード値
-    struct ListNode *next; // 次のノードへの参照
+    int val;               // ノードの値
+    struct ListNode *next; // 次のノードへのポインタ
 } ListNode;
 
-/* コンストラクタ。新しいノードを初期化する */
+/* 新しいノードを初期化するコンストラクタ */
 ListNode *newListNode(int val) {
     ListNode *node;
     node = (ListNode *)malloc(sizeof(ListNode));
@@ -26,19 +26,15 @@ ListNode *newListNode(int val) {
     return node;
 }
 
-/* 配列をデシリアライズして連結リストに変換する */
+/* 配列をデシリアライズして連結リストを復元する */
 ListNode *arrToLinkedList(const int *arr, size_t size) {
-    if (size <= 0) {
-        return NULL;
-    }
-
-    ListNode *dummy = newListNode(0);
-    ListNode *node = dummy;
-    for (int i = 0; i < size; i++) {
+    ListNode dummy = {0, NULL};
+    ListNode *node = &dummy;
+    for (size_t i = 0; i < size; i++) {
         node->next = newListNode(arr[i]);
         node = node->next;
     }
-    return dummy->next;
+    return dummy.next;
 }
 
 /* 連結リストに割り当てたメモリを解放する */

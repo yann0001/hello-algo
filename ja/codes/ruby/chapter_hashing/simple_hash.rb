@@ -39,24 +39,27 @@ def rot_hash(key)
   hash = 0
   modulus = 1_000_000_007
 
-  key.each_char { |c| hash = (hash << 4) ^ (hash >> 28) ^ c.ord }
+  key.each_char do |c|
+    hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+    hash = (hash ^ c.ord) % modulus
+  end
 
-  hash % modulus
+  hash
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
-  key = "Hello アルゴリズム"
+  key = "Hello Algo"
 
   hash = add_hash(key)
-  puts "加算ハッシュ値は #{hash}"
+  puts "加算ハッシュの値は #{hash}"
 
   hash = mul_hash(key)
-  puts "乗算ハッシュ値は #{hash}"
+  puts "乗算ハッシュの値は #{hash}"
 
   hash = xor_hash(key)
-  puts "XORハッシュ値は #{hash}"
+  puts "XOR ハッシュの値は #{hash}"
 
   hash = rot_hash(key)
-  puts "ローテーションハッシュ値は #{hash}"
+  puts "回転ハッシュの値は #{hash}"
 end

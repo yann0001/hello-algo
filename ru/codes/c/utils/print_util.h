@@ -58,16 +58,8 @@ void printLinkedList(ListNode *node) {
 
 typedef struct Trunk {
     struct Trunk *prev;
-    char *str;
+    const char *str;
 } Trunk;
-
-Trunk *newTrunk(Trunk *prev, char *str) {
-    Trunk *trunk = (Trunk *)malloc(sizeof(Trunk));
-    trunk->prev = prev;
-    trunk->str = (char *)malloc(sizeof(char) * 10);
-    strcpy(trunk->str, str);
-    return trunk;
-}
 
 void showTrunks(Trunk *trunk) {
     if (trunk == NULL) {
@@ -79,34 +71,34 @@ void showTrunks(Trunk *trunk) {
 
 /**
  * Вывести двоичное дерево
- * Этот вывод дерева заимствован из TECHIE DELIGHT
+ * Код для вывода дерева заимствован у TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
 void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     if (node == NULL) {
         return;
     }
-    char *prev_str = "    ";
-    Trunk *trunk = newTrunk(prev, prev_str);
-    printTreeHelper(node->right, trunk, true);
+    const char *prev_str = "    ";
+    Trunk trunk = {prev, prev_str};
+    printTreeHelper(node->right, &trunk, true);
     if (prev == NULL) {
-        trunk->str = "———";
+        trunk.str = "———";
     } else if (isRight) {
-        trunk->str = "/———";
+        trunk.str = "/———";
         prev_str = "   |";
     } else {
-        trunk->str = "\\———";
+        trunk.str = "\\———";
         prev->str = prev_str;
     }
-    showTrunks(trunk);
+    showTrunks(&trunk);
     printf("%d\n", node->val);
 
     if (prev != NULL) {
         prev->str = prev_str;
     }
-    trunk->str = "   |";
+    trunk.str = "   |";
 
-    printTreeHelper(node->left, trunk, false);
+    printTreeHelper(node->left, &trunk, false);
 }
 
 /* Вывести двоичное дерево */
@@ -117,11 +109,12 @@ void printTree(TreeNode *root) {
 /* Вывести кучу */
 void printHeap(int arr[], int size) {
     TreeNode *root;
-    printf("Массивное представление кучи:");
+    printf("Куча в виде массива: ");
     printArray(arr, size);
-    printf("Древовидное представление кучи:\n");
+    printf("Куча в виде дерева:\n");
     root = arrayToTree(arr, size);
     printTree(root);
+    freeMemoryTree(root);
 }
 
 #ifdef __cplusplus

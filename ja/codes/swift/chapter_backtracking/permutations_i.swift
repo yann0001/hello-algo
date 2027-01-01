@@ -4,23 +4,23 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* バックトラッキング：順列 I */
+/* バックトラッキングによる全順列 I */
 func backtrack(state: inout [Int], choices: [Int], selected: inout [Bool], res: inout [[Int]]) {
-    // 状態の長さが要素数に等しければ、解を記録
+    // 状態の長さが要素数に達したら解を記録する
     if state.count == choices.count {
         res.append(state)
         return
     }
-    // すべての選択肢を走査
+    // すべての選択肢を調べる
     for (i, choice) in choices.enumerated() {
-        // 枝刈り：要素の重複選択を許可しない
+        // 枝刈り：同じ要素は二度選ばない
         if !selected[i] {
-            // 試行: 選択を行い、状態を更新
+            // 試行：選択して状態を更新する
             selected[i] = true
             state.append(choice)
-            // 次の選択へ進む
+            // 次の選択に進む
             backtrack(state: &state, choices: choices, selected: &selected, res: &res)
-            // バックトラック：選択を取り消し、前の状態に戻す
+            // 後戻り：選択を取り消し、元の状態に戻す
             selected[i] = false
             state.removeLast()
         }
@@ -38,7 +38,7 @@ func permutationsI(nums: [Int]) -> [[Int]] {
 
 @main
 enum PermutationsI {
-    /* Driver Code */
+    /* 実行例 */
     static func main() {
         let nums = [1, 2, 3]
 

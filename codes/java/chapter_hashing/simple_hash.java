@@ -34,21 +34,22 @@ public class simple_hash {
         for (char c : key.toCharArray()) {
             hash ^= (int) c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 旋转哈希 */
     static int rotHash(String key) {
-        long hash = 0;
+        int hash = 0;
         final int MODULUS = 1000000007;
         for (char c : key.toCharArray()) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int) c) % MODULUS;
+            hash = Integer.rotateLeft(hash, 4);
+            hash = Integer.remainderUnsigned(hash ^ c, MODULUS);
         }
-        return (int) hash;
+        return hash;
     }
 
     public static void main(String[] args) {
-        String key = "Hello 算法";
+        String key = "Hello Algo";
 
         int hash = addHash(key);
         System.out.println("加法哈希值为 " + hash);

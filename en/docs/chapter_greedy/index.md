@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Sunflowers turn toward the sun, always seeking the fullest growth possible.
+    A sunflower turns toward the sun, always seeking abundant sunlight.
 
-    Through successive simple choices, greedy strategies gradually lead to the optimal solution.
+    At every moment, the greedy approach pursues the best choice at hand, leading toward an ideal answer.

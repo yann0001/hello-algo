@@ -68,21 +68,24 @@ double loadFactor(HashMapOpenAddressing *hashMap) {
 int findBucket(HashMapOpenAddressing *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     int firstTombstone = -1;
-    // 线性探测，当遇到空桶时跳出
-    while (hashMap->buckets[index] != NULL) {
-        // 若遇到 key ，返回对应的桶索引
-        if (hashMap->buckets[index]->key == key) {
+    for (int i = 0; i < hashMap->capacity; i++) {
+        Pair *bucket = hashMap->buckets[index];
+        if (bucket == NULL) {
+            break;
+        }
+        // 记录遇到的首个删除标记
+        if (bucket == hashMap->TOMBSTONE) {
+            if (firstTombstone == -1) {
+                firstTombstone = index;
+            }
+        } else if (bucket->key == key) {
             // 若之前遇到了删除标记，则将键值对移动至该索引处
             if (firstTombstone != -1) {
-                hashMap->buckets[firstTombstone] = hashMap->buckets[index];
+                hashMap->buckets[firstTombstone] = bucket;
                 hashMap->buckets[index] = hashMap->TOMBSTONE;
                 return firstTombstone; // 返回移动后的桶索引
             }
             return index; // 返回桶索引
-        }
-        // 记录遇到的首个删除标记
-        if (firstTombstone == -1 && hashMap->buckets[index] == hashMap->TOMBSTONE) {
-            firstTombstone = index;
         }
         // 计算桶索引，越过尾部则返回头部
         index = (index + 1) % hashMap->capacity;
@@ -105,6 +108,11 @@ char *get(HashMapOpenAddressing *hashMap, int key) {
 
 /* 添加操作 */
 void put(HashMapOpenAddressing *hashMap, int key, char *val) {
+    // 先复制 val，以免扩容或更新时原值失效
+    char *valCopy = malloc(strlen(val) + 1);
+    if (valCopy == NULL)
+        exit(EXIT_FAILURE);
+    strcpy(valCopy, val);
     // 当负载因子超过阈值时，执行扩容
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
@@ -114,17 +122,13 @@ void put(HashMapOpenAddressing *hashMap, int key, char *val) {
     // 若找到键值对，则覆盖 val 并返回
     if (hashMap->buckets[index] != NULL && hashMap->buckets[index] != hashMap->TOMBSTONE) {
         free(hashMap->buckets[index]->val);
-        hashMap->buckets[index]->val = (char *)malloc(sizeof(strlen(val) + 1));
-        strcpy(hashMap->buckets[index]->val, val);
-        hashMap->buckets[index]->val[strlen(val)] = '\0';
+        hashMap->buckets[index]->val = valCopy;
         return;
     }
     // 若键值对不存在，则添加该键值对
     Pair *pair = (Pair *)malloc(sizeof(Pair));
     pair->key = key;
-    pair->val = (char *)malloc(sizeof(strlen(val) + 1));
-    strcpy(pair->val, val);
-    pair->val[strlen(val)] = '\0';
+    pair->val = valCopy;
 
     hashMap->buckets[index] = pair;
     hashMap->size++;

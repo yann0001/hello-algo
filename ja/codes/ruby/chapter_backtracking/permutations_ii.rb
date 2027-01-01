@@ -6,26 +6,26 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require 'set'
 
-### バックトラッキング法：全順列 II ###
+### バックトラッキングによる全順列 II ###
 def backtrack(state, choices, selected, res)
-  # 状態の長さが要素数に等しければ、解を記録
+  # 状態の長さが要素数に達したら解を記録する
   if state.length == choices.length
     res << state.dup
     return
   end
 
-  # すべての選択肢を走査
+  # すべての選択肢を調べる
   duplicated = Set.new
   choices.each_with_index do |choice, i|
-    # 枝刈り：要素の重複選択を許可せず、同値要素の重複選択も許可しない
+    # 枝刈り：同じ要素は二度選ばず、この段階で同じ値の要素も繰り返し試さない
     if !selected[i] && !duplicated.include?(choice)
-      # 試行: 選択を行い、状態を更新
+      # 試行：選択して状態を更新する
       duplicated.add(choice)
       selected[i] = true
       state << choice
-      # 次の選択へ進む
+      # 次の選択に進む
       backtrack(state, choices, selected, res)
-      # バックトラック：選択を取り消し、前の状態に戻す
+      # 後戻り：選択を取り消し、元の状態に戻す
       selected[i] = false
       state.pop
     end
@@ -39,7 +39,7 @@ def permutations_ii(nums)
   res
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
   nums = [1, 2, 2]
 

@@ -6,14 +6,14 @@
 
 import utils
 
-/* オープンアドレス法ハッシュテーブル */
+/* オープンアドレス法によるハッシュ表 */
 class HashMapOpenAddressing {
-    var size: Int // キーと値のペア数
-    var capacity: Int // ハッシュテーブル容量
-    var loadThres: Double // リサイズを発動する負荷率のしきい値
-    var extendRatio: Int // 拡張倍率
-    var buckets: [Pair?] // バケット配列
-    var TOMBSTONE: Pair // 削除済みマーク
+    var size: Int // キーと値のペアの数
+    var capacity: Int // ハッシュ表の容量
+    var loadThres: Double // 表を拡張する負荷率のしきい値
+    var extendRatio: Int // 容量の拡張倍率
+    var buckets: [Pair?] // バケットの配列
+    var TOMBSTONE: Pair // 削除済みマーカー
 
     /* コンストラクタ */
     init() {
@@ -35,96 +35,96 @@ class HashMapOpenAddressing {
         Double(size) / Double(capacity)
     }
 
-    /* key に対応するバケットインデックスを探す */
+    /* key に対応するバケットのインデックスを探す */
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // 線形プロービングを行い、空バケットに達したら終了
-        while buckets[index] != nil {
-            // key が見つかったら、対応するバケットのインデックスを返す
-            if buckets[index]!.key == key {
-                // 以前に削除マークが見つかっていれば、そのインデックスへキーと値のペアを移動
+        for _ in 0 ..< capacity {
+            guard let bucket = buckets[index] else { break }
+            // 最初に見つかった削除済みマーカーの位置を記録する
+            if bucket === TOMBSTONE {
+                if firstTombstone == -1 {
+                    firstTombstone = index
+                }
+            } else if bucket.key == key {
+                // それまでに削除済みマーカーが見つかっていれば、その位置にペアを移す
                 if firstTombstone != -1 {
-                    buckets[firstTombstone] = buckets[index]
+                    buckets[firstTombstone] = bucket
                     buckets[index] = TOMBSTONE
-                    return firstTombstone // 移動後のバケットインデックスを返す
+                    return firstTombstone // 移動先のバケットのインデックスを返す
                 }
                 return index // バケットのインデックスを返す
             }
-            // 最初に見つかった削除マークを記録
-            if firstTombstone == -1 && buckets[index] == TOMBSTONE {
-                firstTombstone = index
-            }
-            // バケットのインデックスを計算し、末尾を越えたら先頭に戻る
+            // 次のバケットのインデックスを計算し、末尾を越えたら先頭に戻る
             index = (index + 1) % capacity
         }
-        // key が存在しない場合は追加位置のインデックスを返す
+        // key がなければ挿入位置のインデックスを返す
         return firstTombstone == -1 ? index : firstTombstone
     }
 
-    /* 検索操作 */
+    /* 検索 */
     func get(key: Int) -> String? {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
-        // キーと値の組が見つかったら、対応する val を返す
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // ペアが見つかったら対応する val を返す
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             return buckets[index]!.val
         }
-        // キーと値の組が存在しなければ null を返す
+        // ペアがなければ null を返す
         return nil
     }
 
-    /* 追加操作 */
+    /* 追加 */
     func put(key: Int, val: String) {
-        // 負荷率がしきい値を超えたら、リサイズを実行
+        // 負荷率がしきい値を超えたら表を拡張する
         if loadFactor() > loadThres {
             extend()
         }
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
-        // キーと値の組が見つかったら、val を上書きして返す
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // ペアが見つかったら val を上書きして処理を終える
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index]!.val = val
             return
         }
-        // キーと値の組が存在しない場合は、その組を追加する
+        // ペアがなければ新しく追加する
         buckets[index] = Pair(key: key, val: val)
         size += 1
     }
 
-    /* 削除操作 */
+    /* 削除 */
     func remove(key: Int) {
-        // key に対応するバケットインデックスを探す
+        // key に対応するバケットのインデックスを探す
         let index = findBucket(key: key)
-        // キーと値の組が見つかったら、削除マーカーで上書きする
-        if buckets[index] != nil, buckets[index] != TOMBSTONE {
+        // ペアが見つかったら削除済みマーカーで置き換える
+        if buckets[index] != nil, buckets[index] !== TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
     }
 
-    /* ハッシュテーブルを拡張 */
+    /* ハッシュ表を拡張する */
     func extend() {
-        // 元のハッシュテーブルを一時保存
+        // 元のハッシュ表を一時保存する
         let bucketsTmp = buckets
-        // リサイズ後の新しいハッシュテーブルを初期化
+        // 拡張後の新しいハッシュ表を初期化する
         capacity *= extendRatio
         buckets = Array(repeating: nil, count: capacity)
         size = 0
-        // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+        // 元のハッシュ表から新しい表にペアを移す
         for pair in bucketsTmp {
-            if let pair, pair != TOMBSTONE {
+            if let pair, pair !== TOMBSTONE {
                 put(key: pair.key, val: pair.val)
             }
         }
     }
 
-    /* ハッシュテーブルを出力 */
+    /* ハッシュ表を表示する */
     func print() {
         for pair in buckets {
             if pair == nil {
                 Swift.print("null")
-            } else if pair == TOMBSTONE {
+            } else if pair === TOMBSTONE {
                 Swift.print("TOMBSTONE")
             } else {
                 Swift.print("\(pair!.key) -> \(pair!.val)")
@@ -135,30 +135,30 @@ class HashMapOpenAddressing {
 
 @main
 enum _HashMapOpenAddressing {
-    /* Driver Code */
+    /* 実行例 */
     static func main() {
-        /* ハッシュテーブルを初期化 */
+        /* ハッシュ表を初期化する */
         let map = HashMapOpenAddressing()
 
-        /* 追加操作 */
-        // ハッシュテーブルにキーと値のペア (key, value) を追加
-        map.put(key: 12836, val: "シャオハー")
-        map.put(key: 15937, val: "シャオルオ")
-        map.put(key: 16750, val: "シャオスワン")
-        map.put(key: 13276, val: "シャオファー")
-        map.put(key: 10583, val: "シャオヤー")
-        print("\n追加完了後のハッシュテーブルは\nKey -> Value")
+        /* 追加 */
+        // ハッシュ表にペア (key, value) を追加する
+        map.put(key: 12836, val: "小哈")
+        map.put(key: 15937, val: "小啰")
+        map.put(key: 16750, val: "小算")
+        map.put(key: 13276, val: "小法")
+        map.put(key: 10583, val: "小鸭")
+        print("\n追加後のハッシュ表\nKey -> Value")
         map.print()
 
-        /* 検索操作 */
-        // キー key をハッシュテーブルに渡し、値 value を取得
+        /* 検索 */
+        // ハッシュ表でキー key に対応する値 value を取得する
         let name = map.get(key: 13276)
-        print("\n学籍番号 13276 を入力すると、名前 \(name!) が見つかりました")
+        print("\n学籍番号 13276 に対応する名前は \(name!)")
 
-        /* 削除操作 */
-        // ハッシュテーブルからキーと値のペア (key, value) を削除
+        /* 削除 */
+        // ハッシュ表からペア (key, value) を削除する
         map.remove(key: 16750)
-        print("\n16750 を削除後、ハッシュテーブルは\nKey -> Value")
+        print("\n16750 を削除した後のハッシュ表\nKey -> Value")
         map.print()
     }
 }

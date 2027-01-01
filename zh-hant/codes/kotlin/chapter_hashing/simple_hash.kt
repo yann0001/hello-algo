@@ -33,22 +33,22 @@ fun xorHash(key: String): Int {
     for (c in key.toCharArray()) {
         hash = hash xor c.code
     }
-    return hash and MODULUS
+    return hash % MODULUS
 }
 
 /* 旋轉雜湊 */
 fun rotHash(key: String): Int {
-    var hash = 0L
-    val MODULUS = 1000000007
+    var hash = 0u
+    val MODULUS = 1000000007u
     for (c in key.toCharArray()) {
-        hash = ((hash shl 4) xor (hash shr 28) xor c.code.toLong()) % MODULUS
+        hash = (hash.rotateLeft(4) xor c.code.toUInt()) % MODULUS
     }
     return hash.toInt()
 }
 
-/* Driver Code */
+/* 主程式 */
 fun main() {
-    val key = "Hello 演算法"
+    val key = "Hello Algo"
 
     var hash = addHash(key)
     println("加法雜湊值為 $hash")

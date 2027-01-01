@@ -6,29 +6,29 @@
 
 package chapter_backtracking.permutations_i
 
-/* バックトラッキング：順列 I */
+/* バックトラッキングによる全順列 I */
 fun backtrack(
     state: MutableList<Int>,
     choices: IntArray,
     selected: BooleanArray,
     res: MutableList<MutableList<Int>?>
 ) {
-    // 状態の長さが要素数に等しければ、解を記録
+    // 状態の長さが要素数に達したら解を記録する
     if (state.size == choices.size) {
         res.add(state.toMutableList())
         return
     }
-    // すべての選択肢を走査
+    // すべての選択肢を調べる
     for (i in choices.indices) {
         val choice = choices[i]
-        // 枝刈り：要素の重複選択を許可しない
+        // 枝刈り：同じ要素は二度選ばない
         if (!selected[i]) {
-            // 試行: 選択を行い、状態を更新
+            // 試行：選択して状態を更新する
             selected[i] = true
             state.add(choice)
-            // 次の選択へ進む
+            // 次の選択に進む
             backtrack(state, choices, selected, res)
-            // バックトラック：選択を取り消し、前の状態に戻す
+            // 後戻り：選択を取り消し、元の状態に戻す
             selected[i] = false
             state.removeAt(state.size - 1)
         }
@@ -42,7 +42,7 @@ fun permutationsI(nums: IntArray): MutableList<MutableList<Int>?> {
     return res
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
     val nums = intArrayOf(1, 2, 3)
 

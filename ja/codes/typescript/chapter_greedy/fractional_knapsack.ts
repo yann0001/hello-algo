@@ -15,36 +15,36 @@ class Item {
     }
 }
 
-/* 分数ナップサック：貪欲法 */
+/* 分割可能ナップサック（貪欲法） */
 function fractionalKnapsack(wgt: number[], val: number[], cap: number): number {
-    // 重さと価値の 2 属性を持つ品物リストを作成
+    // 重さと価値の 2 つの属性を持つ品物のリストを作る
     const items: Item[] = wgt.map((w, i) => new Item(w, val[i]));
-    // 単位価値 item.v / item.w の高い順にソートする
+    // 単位重量あたりの価値 item.v / item.w の降順にソートする
     items.sort((a, b) => b.v / b.w - a.v / a.w);
     // 貪欲選択を繰り返す
     let res = 0;
     for (const item of items) {
         if (item.w <= cap) {
-            // 残り容量が十分なら、現在の品物を丸ごとナップサックに入れる
+            // 残り容量が十分なら、現在の品物を丸ごと入れる
             res += item.v;
             cap -= item.w;
         } else {
-            // 残り容量が足りない場合は、現在の品物の一部だけをナップサックに入れる
+            // 残り容量が足りなければ、現在の品物の一部を入れる
             res += (item.v / item.w) * cap;
-            // 残り容量がないため、ループを抜ける
+            // 残り容量がないためループを抜ける
             break;
         }
     }
     return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 const wgt: number[] = [10, 20, 30, 40, 50];
 const val: number[] = [50, 120, 150, 210, 240];
 const cap: number = 50;
 
 // 貪欲法
 const res: number = fractionalKnapsack(wgt, val, cap);
-console.log(`ナップサック容量を超えない最大価値は ${res}`);
+console.log(`容量内で得られる品物の合計価値の最大値は ${res}`);
 
 export {};

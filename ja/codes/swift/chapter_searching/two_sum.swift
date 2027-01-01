@@ -4,9 +4,9 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 方法 1：総当たり列挙 */
+/* 方法 1：総当たり */
 func twoSumBruteForce(nums: [Int], target: Int) -> [Int] {
-    // 2重ループのため、時間計算量は O(n^2)
+    // 二重ループの時間計算量は O(n^2)
     for i in nums.indices.dropLast() {
         for j in nums.indices.dropFirst(i + 1) {
             if nums[i] + nums[j] == target {
@@ -17,11 +17,11 @@ func twoSumBruteForce(nums: [Int], target: Int) -> [Int] {
     return [0]
 }
 
-/* 方法 2：補助ハッシュテーブル */
+/* 方法 2：補助のハッシュテーブルを使う */
 func twoSumHashTable(nums: [Int], target: Int) -> [Int] {
-    // 補助ハッシュテーブルを使用し、空間計算量は O(n)
+    // 補助のハッシュテーブルの空間計算量は O(n)
     var dic: [Int: Int] = [:]
-    // 単一ループで、時間計算量は O(n)
+    // 一重ループの時間計算量は O(n)
     for i in nums.indices {
         if let j = dic[target - nums[i]] {
             return [j, i]
@@ -33,17 +33,17 @@ func twoSumHashTable(nums: [Int], target: Int) -> [Int] {
 
 @main
 enum LeetcodeTwoSum {
-    /* Driver Code */
+    /* 実行例 */
     static func main() {
-        // ======= Test Case =======
+        // ======= テストケース =======
         let nums = [2, 7, 11, 15]
         let target = 13
-        // ====== Driver Code ======
+        // ====== 実行例 ======
         // 方法 1
         var res = twoSumBruteForce(nums: nums, target: target)
-        print("方法1 res = \(res)")
+        print("方法 1 の res = \(res)")
         // 方法 2
         res = twoSumHashTable(nums: nums, target: target)
-        print("方法2 res = \(res)")
+        print("方法 2 の res = \(res)")
     }
 }

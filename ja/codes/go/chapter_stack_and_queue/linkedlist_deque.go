@@ -8,9 +8,9 @@ import (
 	"container/list"
 )
 
-/* 双方向連結リストベースの両端キュー */
+/* 双方向連結リストを使った両端キュー */
 type linkedListDeque struct {
-	// 組み込みパッケージ list を使う
+	// 標準ライブラリの list パッケージを使う
 	data *list.List
 }
 
@@ -21,17 +21,17 @@ func newLinkedListDeque() *linkedListDeque {
 	}
 }
 
-/* キュー先頭に要素を追加する */
+/* 先頭に要素を追加する */
 func (s *linkedListDeque) pushFirst(value any) {
 	s.data.PushFront(value)
 }
 
-/* キュー末尾に要素を追加する */
+/* 末尾に要素を追加する */
 func (s *linkedListDeque) pushLast(value any) {
 	s.data.PushBack(value)
 }
 
-/* 先頭要素を取り出す */
+/* 先頭から要素を取り出す */
 func (s *linkedListDeque) popFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -41,7 +41,7 @@ func (s *linkedListDeque) popFirst() any {
 	return e.Value
 }
 
-/* 末尾要素を取り出す */
+/* 末尾から要素を取り出す */
 func (s *linkedListDeque) popLast() any {
 	if s.isEmpty() {
 		return nil
@@ -51,7 +51,7 @@ func (s *linkedListDeque) popLast() any {
 	return e.Value
 }
 
-/* キュー先頭の要素にアクセス */
+/* 両端キューの先頭要素を参照する */
 func (s *linkedListDeque) peekFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -60,7 +60,7 @@ func (s *linkedListDeque) peekFirst() any {
 	return e.Value
 }
 
-/* キュー末尾の要素にアクセス */
+/* 両端キューの末尾要素を参照する */
 func (s *linkedListDeque) peekLast() any {
 	if s.isEmpty() {
 		return nil
@@ -69,17 +69,17 @@ func (s *linkedListDeque) peekLast() any {
 	return e.Value
 }
 
-/* キューの長さを取得 */
+/* 両端キューの要素数を取得する */
 func (s *linkedListDeque) size() int {
 	return s.data.Len()
 }
 
-/* キューが空かどうかを判定 */
+/* 両端キューが空かどうかを判定する */
 func (s *linkedListDeque) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* 表示用に List を取得 */
+/* 表示用にリストを取得する */
 func (s *linkedListDeque) toList() *list.List {
 	return s.data
 }

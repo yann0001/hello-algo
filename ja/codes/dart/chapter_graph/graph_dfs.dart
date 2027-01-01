@@ -7,38 +7,38 @@
 import '../utils/vertex.dart';
 import 'graph_adjacency_list.dart';
 
-/* 深さ優先走査の補助関数 */
+/* 深さ優先探索の補助関数 */
 void dfs(
   GraphAdjList graph,
   Set<Vertex> visited,
   List<Vertex> res,
   Vertex vet,
 ) {
-  res.add(vet); // 訪問した頂点を記録
+  res.add(vet); // 訪問した頂点を記録する
   visited.add(vet); // この頂点を訪問済みにする
-  // この頂点のすべての隣接頂点を走査
+  // この頂点の隣接頂点をすべて調べる
   for (Vertex adjVet in graph.adjList[vet]!) {
     if (visited.contains(adjVet)) {
-      continue; // 訪問済みの頂点をスキップ
+      continue; // 訪問済みの頂点を飛ばす
     }
-    // 隣接頂点を再帰的に訪問
+    // 隣接頂点を再帰的に訪問する
     dfs(graph, visited, res, adjVet);
   }
 }
 
 /* 深さ優先探索 */
 List<Vertex> graphDFS(GraphAdjList graph, Vertex startVet) {
-  // 頂点の走査順序
+  // 頂点の訪問順
   List<Vertex> res = [];
-  // 訪問済み頂点を記録するためのハッシュ集合
+  // 訪問済みの頂点を記録するハッシュ集合
   Set<Vertex> visited = {};
   dfs(graph, visited, res, startVet);
   return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 void main() {
-  /* 無向グラフを初期化 */
+  /* 無向グラフを初期化する */
   List<Vertex> v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6]);
   List<List<Vertex>> edges = [
     [v[0], v[1]],
@@ -49,11 +49,11 @@ void main() {
     [v[5], v[6]],
   ];
   GraphAdjList graph = GraphAdjList(edges);
-  print("\n初期化後、グラフは");
+  print("\n初期化後のグラフ：");
   graph.printAdjList();
 
   /* 深さ優先探索 */
   List<Vertex> res = graphDFS(graph, v[0]);
-  print("\n深さ優先探索（DFS）頂点列");
+  print("\n深さ優先探索（DFS）での頂点の訪問順：");
   print(Vertex.vetsToVals(res));
 }

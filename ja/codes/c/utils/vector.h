@@ -11,15 +11,15 @@
 extern "C" {
 #endif
 
-/* ベクタ型を定義 */
+/* ベクタ型を定義する */
 typedef struct vector {
-    int size;     // 現在のベクタのサイズ
-    int capacity; // 現在のベクタの容量
-    int depth;    // 現在のベクタの深さ
-    void **data;  // データを指すポインタ配列
+    int size;     // ベクタの現在の要素数
+    int capacity; // ベクタの現在の容量
+    int depth;    // ベクタの現在の入れ子の深さ
+    void **data;  // データを指すポインタの配列
 } vector;
 
-/* ベクタを構築 */
+/* ベクタを作成する */
 vector *newVector() {
     vector *v = malloc(sizeof(vector));
     v->size = 0;
@@ -29,7 +29,7 @@ vector *newVector() {
     return v;
 }
 
-/* ベクタを構築し、サイズと要素のデフォルト値を指定する */
+/* サイズと要素の初期値を指定してベクタを作成する */
 vector *_newVector(int size, void *elem, int elemSize) {
     vector *v = malloc(sizeof(vector));
     v->size = size;
@@ -44,37 +44,47 @@ vector *_newVector(int size, void *elem, int elemSize) {
     return v;
 }
 
-/* ベクタを破棄 */
-void delVector(vector *v) {
-    if (v) {
-        if (v->depth == 0) {
-            return;
-        } else if (v->depth == 1) {
-            for (int i = 0; i < v->size; i++) {
-                free(v->data[i]);
-            }
-            free(v);
+void delVector(vector *v);
+
+/* ベクタを空にする */
+void vectorClear(vector *v) {
+    for (int i = 0; i < v->size; i++) {
+        if (v->depth > 1) {
+            delVector(v->data[i]);
         } else {
-            for (int i = 0; i < v->size; i++) {
-                delVector(v->data[i]);
-            }
-            v->depth--;
+            free(v->data[i]);
         }
     }
+    v->size = 0;
+    v->depth = 1;
 }
 
-/* 要素をベクタの末尾に追加する（コピー方式） */
+/* ベクタを破棄する */
+void delVector(vector *v) {
+    if (v == NULL)
+        return;
+    vectorClear(v);
+    free(v->data);
+    free(v);
+}
+
+/* ベクタの容量を増やす */
+void vectorExpand(vector *v) {
+    v->capacity = v->capacity == 0 ? 4 : v->capacity * 2;
+    v->data = realloc(v->data, v->capacity * sizeof(void *));
+}
+
+/*  要素をコピーしてベクタの末尾に追加する */
 void vectorPushback(vector *v, void *elem, int elemSize) {
     if (v->size == v->capacity) {
-        v->capacity *= 2;
-        v->data = realloc(v->data, v->capacity * sizeof(void *));
+        vectorExpand(v);
     }
     void *tmp = malloc(sizeof(char) * elemSize);
     memcpy(tmp, elem, elemSize);
     v->data[v->size++] = tmp;
 }
 
-/* ベクタの末尾から要素を取り出す */
+/* ベクタの末尾の要素を取り除く */
 void vectorPopback(vector *v) {
     if (v->size != 0) {
         free(v->data[v->size - 1]);
@@ -82,32 +92,23 @@ void vectorPopback(vector *v) {
     }
 }
 
-/* ベクタをクリア */
-void vectorClear(vector *v) {
-    delVector(v);
-    v->size = 0;
-    v->capacity = 4;
-    v->depth = 1;
-    v->data = malloc(v->capacity * sizeof(void *));
-}
-
-/* ベクタのサイズを取得する */
+/* ベクタの要素数を取得する */
 int vectorSize(vector *v) {
     return v->size;
 }
 
-/* ベクタの末尾要素を取得する */
+/* ベクタの末尾の要素を取得する */
 void *vectorBack(vector *v) {
     int n = v->size;
     return n > 0 ? v->data[n - 1] : NULL;
 }
 
-/* ベクタの先頭要素を取得する */
+/* ベクタの先頭の要素を取得する */
 void *vectorFront(vector *v) {
     return v->size > 0 ? v->data[0] : NULL;
 }
 
-/* ベクタの添字 `pos` の要素を取得する */
+/* ベクタのインデックス pos にある要素を取得する */
 void *vectorAt(vector *v, int pos) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorAt: out of range\n");
@@ -116,7 +117,7 @@ void *vectorAt(vector *v, int pos) {
     return v->data[pos];
 }
 
-/* ベクタの添字 `pos` の要素を設定する */
+/* ベクタのインデックス pos にある要素を設定する */
 void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorSet: out of range\n");
@@ -128,19 +129,13 @@ void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     v->data[pos] = tmp;
 }
 
-/* ベクトルを拡張する */
-void vectorExpand(vector *v) {
-    v->capacity *= 2;
-    v->data = realloc(v->data, v->capacity * sizeof(void *));
-}
-
-/* ベクトルを縮小する */
+/* ベクタの容量を減らす */
 void vectorShrink(vector *v) {
     v->capacity /= 2;
     v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
-/* ベクタの添字 pos に要素を挿入 */
+/* ベクタのインデックス pos に要素を挿入する */
 void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     if (v->size == v->capacity) {
         vectorExpand(v);
@@ -154,7 +149,7 @@ void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     v->size++;
 }
 
-/* ベクトルの添字 pos の要素を削除する */
+/* ベクタのインデックス pos にある要素を削除する */
 void vectorErase(vector *v, int pos) {
     if (v->size != 0) {
         free(v->data[pos]);
@@ -165,24 +160,24 @@ void vectorErase(vector *v, int pos) {
     }
 }
 
-/* ベクトルの要素を交換する */
+/* ベクタ内の要素を入れ替える */
 void vectorSwap(vector *v, int i, int j) {
     void *tmp = v->data[i];
     v->data[i] = v->data[j];
     v->data[j] = tmp;
 }
 
-/* ベクトルが空かどうか */
+/* ベクタが空かどうかを判定する */
 bool vectorEmpty(vector *v) {
     return v->size == 0;
 }
 
-/* ベクトルが満杯かどうか */
+/* ベクタが満杯かどうかを判定する */
 bool vectorFull(vector *v) {
     return v->size == v->capacity;
 }
 
-/* ベクトルが等しいかどうか */
+/* ベクタ同士が等しいかどうかを判定する */
 bool vectorEqual(vector *v1, vector *v2) {
     if (v1->size != v2->size) {
         printf("size not equal\n");
@@ -199,13 +194,13 @@ bool vectorEqual(vector *v1, vector *v2) {
     return true;
 }
 
-/* ベクタ内部をソート */
+/* ベクタ内の要素をソートする */
 void vectorSort(vector *v, int (*cmp)(const void *, const void *)) {
     qsort(v->data, v->size, sizeof(void *), cmp);
 }
 
-/* 出力関数。出力対象の変数を表示する関数を渡す必要がある */
-/* 現在は深さ 1 の vector のみ出力をサポート */
+/* ベクタを表示する。引数には個々の値を表示する関数を渡す */
+/* 現在、表示できるのは深さ 1 のベクタのみ */
 void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
     if (v) {
         if (v->depth == 0) {
@@ -230,12 +225,11 @@ void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
             for (int i = 0; i < v->size; i++) {
                 printVector(v->data[i], printFunc);
             }
-            v->depth--;
         }
     }
 }
 
-/* 現在は深さ 2 の vector のみ出力をサポート */
+/* 現在、表示できるのは深さ 2 のベクタのみ */
 void printVectorMatrix(vector *vv, void (*printFunc)(vector *v, void *p)) {
     printf("[\n");
     for (int i = 0; i < vv->size; i++) {

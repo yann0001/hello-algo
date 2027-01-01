@@ -4,6 +4,8 @@
  * Author: krahets (krahets@163.com)
  */
 
+#include <bit>
+#include <cstdint>
 #include "../utils/common.hpp"
 
 /* Аддитивное хеширование */
@@ -26,41 +28,42 @@ int mulHash(string key) {
     return (int)hash;
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 int xorHash(string key) {
     int hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
         hash ^= (int)c;
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* Хеширование с циклическим сдвигом */
 int rotHash(string key) {
-    long long hash = 0;
+    std::uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (int)c) % MODULUS;
+        hash = std::rotl(hash, 4);
+        hash = (hash ^ c) % MODULUS;
     }
     return (int)hash;
 }
 
-/* Driver Code */
+/* Демонстрационный код */
 int main() {
     string key = "Hello Algo";
 
     int hash = addHash(key);
-    cout << "Хеш суммы = " << hash << endl;
+    cout << "Аддитивный хеш: " << hash << endl;
 
     hash = mulHash(key);
-    cout << "Хеш произведения = " << hash << endl;
+    cout << "Мультипликативный хеш: " << hash << endl;
 
     hash = xorHash(key);
-    cout << "XOR-хеш = " << hash << endl;
+    cout << "Хеш на основе XOR: " << hash << endl;
 
     hash = rotHash(key);
-    cout << "Хеш с циклическим сдвигом = " << hash << endl;
+    cout << "Хеш с циклическим сдвигом: " << hash << endl;
 
     return 0;
 }

@@ -7,26 +7,26 @@
 namespace hello_algo.chapter_backtracking;
 
 public class permutations_ii {
-    /* バックトラッキング：順列 II */
+    /* バックトラッキングによる全順列 II */
     void Backtrack(List<int> state, int[] choices, bool[] selected, List<List<int>> res) {
-        // 状態の長さが要素数に等しければ、解を記録
+        // 状態の長さが要素数に達したら解を記録する
         if (state.Count == choices.Length) {
             res.Add(new List<int>(state));
             return;
         }
-        // すべての選択肢を走査
+        // すべての選択肢を調べる
         HashSet<int> duplicated = [];
         for (int i = 0; i < choices.Length; i++) {
             int choice = choices[i];
-            // 枝刈り：要素の重複選択を許可せず、同値要素の重複選択も許可しない
+            // 枝刈り：同じ要素は二度選ばず、この段階で同じ値の要素も繰り返し試さない
             if (!selected[i] && !duplicated.Contains(choice)) {
-                // 試行: 選択を行い、状態を更新
-                duplicated.Add(choice); // 選択済みの要素値を記録
+                // 試行：選択して状態を更新する
+                duplicated.Add(choice); // 選んだ要素の値を記録する
                 selected[i] = true;
                 state.Add(choice);
-                // 次の選択へ進む
+                // 次の選択に進む
                 Backtrack(state, choices, selected, res);
-                // バックトラック：選択を取り消し、前の状態に戻す
+                // 後戻り：選択を取り消し、元の状態に戻す
                 selected[i] = false;
                 state.RemoveAt(state.Count - 1);
             }

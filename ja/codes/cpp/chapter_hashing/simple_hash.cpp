@@ -4,6 +4,8 @@
  * Author: krahets (krahets@163.com)
  */
 
+#include <bit>
+#include <cstdint>
 #include "../utils/common.hpp"
 
 /* 加算ハッシュ */
@@ -33,34 +35,35 @@ int xorHash(string key) {
     for (unsigned char c : key) {
         hash ^= (int)c;
     }
-    return hash & MODULUS;
+    return hash % MODULUS;
 }
 
 /* 回転ハッシュ */
 int rotHash(string key) {
-    long long hash = 0;
+    std::uint32_t hash = 0;
     const int MODULUS = 1000000007;
     for (unsigned char c : key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ (int)c) % MODULUS;
+        hash = std::rotl(hash, 4);
+        hash = (hash ^ c) % MODULUS;
     }
     return (int)hash;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    string key = "Hello アルゴリズム";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
-    cout << "加算ハッシュ値は " << hash << endl;
+    cout << "加算ハッシュの値は " << hash << endl;
 
     hash = mulHash(key);
-    cout << "乗算ハッシュ値は " << hash << endl;
+    cout << "乗算ハッシュの値は " << hash << endl;
 
     hash = xorHash(key);
-    cout << "XORハッシュ値は " << hash << endl;
+    cout << "XOR ハッシュの値は " << hash << endl;
 
     hash = rotHash(key);
-    cout << "回転ハッシュ値は " << hash << endl;
+    cout << "回転ハッシュの値は " << hash << endl;
 
     return 0;
 }

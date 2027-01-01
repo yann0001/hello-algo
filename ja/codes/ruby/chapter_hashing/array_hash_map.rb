@@ -14,11 +14,11 @@ class Pair
   end
 end
 
-### 配列で実装したハッシュテーブル ###
+### 配列で実装したハッシュ表 ###
 class ArrayHashMap
   ### コンストラクタ ###
   def initialize
-    # 100 個のバケットを含む配列を初期化
+    # 100 個のバケットを持つ配列を初期化する
     @buckets = Array.new(100)
   end
 
@@ -27,7 +27,7 @@ class ArrayHashMap
     index = key % 100
   end
 
-  ### 検索操作 ###
+  ### 検索 ###
   def get(key)
     index = hash_func(key)
     pair = @buckets[index]
@@ -36,85 +36,85 @@ class ArrayHashMap
     pair.val
   end
 
-  ### 追加操作 ###
+  ### 追加 ###
   def put(key, val)
     pair = Pair.new(key, val)
     index = hash_func(key)
     @buckets[index] = pair
   end
 
-  ### 削除操作 ###
+  ### 削除 ###
   def remove(key)
     index = hash_func(key)
-    # nil に設定し、削除を表す
+    # nil を代入して削除する
     @buckets[index] = nil
   end
 
-  ### すべてのキーと値のペアを取得 ###
+  ### キーと値のペアをすべて取得する ###
   def entry_set
     result = []
     @buckets.each { |pair| result << pair unless pair.nil? }
     result
   end
 
-  ### すべてのキーを取得 ###
+  ### すべてのキーを取得する ###
   def key_set
     result = []
     @buckets.each { |pair| result << pair.key unless pair.nil? }
     result
   end
 
-  ### すべての値を取得 ###
+  ### すべての値を取得する ###
   def value_set
     result = []
     @buckets.each { |pair| result << pair.val unless pair.nil? }
     result
   end
 
-  ### ハッシュテーブルを出力 ###
+  ### ハッシュ表を表示する ###
   def print
     @buckets.each { |pair| puts "#{pair.key} -> #{pair.val}" unless pair.nil? }
   end
 end
 
-### Driver Code ###
+### 実行例 ###
 if __FILE__ == $0
-  # ハッシュテーブルを初期化
+  # ハッシュ表を初期化する
   hmap = ArrayHashMap.new
 
-  # 追加操作
-  # ハッシュテーブルにキーと値の組 (key, value) を追加する
-  hmap.put(12836, "シャオハー")
-  hmap.put(15937, "シャオルオ")
-  hmap.put(16750, "シャオスワン")
-  hmap.put(13276, "シャオファー")
-  hmap.put(10583, "シャオヤー")
-  puts "\n追加完了後、ハッシュテーブルは\nKey -> Value"
+  # 追加
+  # ハッシュ表にペア (key, value) を追加する
+  hmap.put(12836, "小哈")
+  hmap.put(15937, "小啰")
+  hmap.put(16750, "小算")
+  hmap.put(13276, "小法")
+  hmap.put(10583, "小鸭")
+  puts "\n追加後のハッシュ表\nKey -> Value"
   hmap.print
 
-  # 検索操作
-  # ハッシュテーブルにキー `key` を入力し、値 `value` を取得する
+  # 検索
+  # ハッシュ表でキー key に対応する値 value を取得する
   name = hmap.get(15937)
-  puts "\n学籍番号 15937 を入力すると、名前 #{name} が見つかりました"
+  puts "\n学籍番号 15937 に対応する名前は #{name}"
 
-  # 削除操作
-  # ハッシュテーブルからキーと値の組 (key, value) を削除する
+  # 削除
+  # ハッシュ表からペア (key, value) を削除する
   hmap.remove(10583)
-  puts "\n10583 を削除した後、ハッシュテーブルは\nKey -> Value"
+  puts "\n10583 を削除した後のハッシュ表\nKey -> Value"
   hmap.print
 
-  # ハッシュテーブルを走査
-  puts "\nキーと値のペア Key->Value を走査"
+  # ハッシュ表を走査する
+  puts "\nキーと値のペアを順に表示 Key->Value"
   for pair in hmap.entry_set
     puts "#{pair.key} -> #{pair.val}"
   end
 
-  puts "\nキー Key のみを個別に走査"
+  puts "\nキーだけを順に表示 Key"
   for key in hmap.key_set
     puts key
   end
 
-  puts "\n値 Value のみを個別に走査"
+  puts "\n値だけを順に表示 Value"
   for val in hmap.value_set
     puts val
   end

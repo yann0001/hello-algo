@@ -6,80 +6,77 @@
 
 #include "../utils/common.hpp"
 
-/* Stack based on array implementation */
+/* Array-backed stack */
 class ArrayStack {
   private:
     vector<int> stack;
 
   public:
-    /* Get the length of the stack */
+    /* Get the stack size */
     int size() {
         return stack.size();
     }
 
-    /* Check if the stack is empty */
+    /* Check whether the stack is empty */
     bool isEmpty() {
         return stack.size() == 0;
     }
 
-    /* Push */
+    /* Push an element onto the stack */
     void push(int num) {
         stack.push_back(num);
     }
 
-    /* Pop */
+    /* Remove and return the top element */
     int pop() {
         int num = top();
         stack.pop_back();
         return num;
     }
 
-    /* Return list for printing */
+    /* Peek at the top element */
     int top() {
         if (isEmpty())
             throw out_of_range("Stack is empty");
         return stack.back();
     }
 
-    /* Return Vector */
+    /* Return a copy of the backing vector */
     vector<int> toVector() {
         return stack;
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Access top of the stack element */
-    ArrayStack *stack = new ArrayStack();
+    /* Initialize the stack */
+    ArrayStack stack;
 
-    /* Elements push onto stack */
-    stack->push(1);
-    stack->push(3);
-    stack->push(2);
-    stack->push(5);
-    stack->push(4);
-    cout << "Stack stack = ";
-    printVector(stack->toVector());
+    /* Push elements onto the stack */
+    stack.push(1);
+    stack.push(3);
+    stack.push(2);
+    stack.push(5);
+    stack.push(4);
+    cout << "stack = ";
+    printVector(stack.toVector());
 
-    /* Return list for printing */
-    int top = stack->top();
-    cout << "Stack top element top = " << top << endl;
+    /* Peek at the top element */
+    int top = stack.top();
+    cout << "Top element (top) = " << top << endl;
 
-    /* Element pop from stack */
-    top = stack->pop();
-    cout << "Pop element pop = " << top << ", after pop, stack = ";
-    printVector(stack->toVector());
+    /* Pop the top element */
+    top = stack.pop();
+    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
+    printVector(stack.toVector());
 
-    /* Get the length of the stack */
-    int size = stack->size();
-    cout << "Stack length size = " << size << endl;
+    /* Get the stack size */
+    int size = stack.size();
+    cout << "Stack size = " << size << endl;
 
-    /* Check if empty */
-    bool empty = stack->isEmpty();
+    /* Check whether the stack is empty */
+    bool empty = stack.isEmpty();
     cout << "Stack is empty = " << empty << endl;
-
-    // Free memory
-    delete stack;
 
     return 0;
 }

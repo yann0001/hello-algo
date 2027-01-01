@@ -9,11 +9,11 @@ from collections import deque
 """Driver Code"""
 if __name__ == "__main__":
     # キューを初期化する
-    # Python では通常、両端キュー deque をキューとして使う
-    # queue.Queue() は正統なキュークラスだが、あまり使いやすくない
+    # Python では一般に、両端キューのクラス deque をキューとして使う
+    # queue.Queue() はキュー専用のクラスだが、使いづらい
     que: deque[int] = deque()
 
-    # 要素をエンキュー
+    # 要素をキューに追加する
     que.append(1)
     que.append(3)
     que.append(2)
@@ -21,19 +21,19 @@ if __name__ == "__main__":
     que.append(4)
     print("キュー que =", que)
 
-    # キュー先頭の要素にアクセス
+    # キューの先頭要素を参照する
     front: int = que[0]
     print("先頭要素 front =", front)
 
-    # 要素をデキュー
+    # キューから要素を取り出す
     pop: int = que.popleft()
-    print("取り出した要素 pop =", pop)
-    print("取り出し後 que =", que)
+    print("デキューした要素 pop =", pop)
+    print("デキュー後の que =", que)
 
-    # キューの長さを取得
+    # キューの要素数を取得する
     size: int = len(que)
-    print("キューの長さ size =", size)
+    print("キューの要素数 size =", size)
 
-    # キューが空かどうかを判定
+    # キューが空かどうかを判定する
     is_empty: bool = len(que) == 0
-    print("キューが空かどうか =", is_empty)
+    print("キューは空か =", is_empty)

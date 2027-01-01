@@ -24,7 +24,7 @@ function mulHash(key: string): number {
     return hash;
 }
 
-/* XOR-хеширование */
+/* Хеширование с помощью XOR */
 function xorHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -39,22 +39,23 @@ function rotHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
     for (const c of key) {
-        hash = ((hash << 4) ^ (hash >> 28) ^ c.charCodeAt(0)) % MODULUS;
+        hash = (hash << 4) | (hash >>> 28);
+        hash = ((hash ^ c.charCodeAt(0)) >>> 0) % MODULUS;
     }
     return hash;
 }
 
-/* Driver Code */
+/* Демонстрационный код */
 const key = 'Hello Algo';
 
 let hash = addHash(key);
-console.log('Хеш-значение по сложению = ' + hash);
+console.log('Аддитивный хеш: ' + hash);
 
 hash = mulHash(key);
-console.log('Хеш-значение по умножению = ' + hash);
+console.log('Мультипликативный хеш: ' + hash);
 
 hash = xorHash(key);
-console.log('Хеш-значение по XOR = ' + hash);
+console.log('Хеш на основе XOR: ' + hash);
 
 hash = rotHash(key);
-console.log('Хеш-значение по циклическому сдвигу = ' + hash);
+console.log('Хеш с циклическим сдвигом: ' + hash);

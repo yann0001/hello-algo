@@ -37,13 +37,14 @@ def rot_hash(key: str) -> int:
     hash = 0
     modulus = 1000000007
     for c in key:
-        hash = (hash << 4) ^ (hash >> 28) ^ ord(c)
-    return hash % modulus
+        hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF
+        hash = (hash ^ ord(c)) % modulus
+    return hash
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello 算法"
+    key = "Hello Algo"
 
     hash = add_hash(key)
     print(f"加法哈希值为 {hash}")

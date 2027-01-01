@@ -1,9 +1,9 @@
-# Graph
+# Graphs
 
-![Graph](../assets/covers/chapter_graph.jpg)
+![Graphs](../assets/covers/chapter_graph.jpg)
 
 !!! abstract
 
-    In the journey of life, we are like nodes, connected by countless invisible edges.
-
-    Each encounter and parting leaves a unique mark on this vast network graph.
+    Near and far, floating islands gaze across at one another, linked by golden lines.
+    
+    Follow the lines between them, and the connections among all things become clear.

@@ -8,13 +8,13 @@ import utils
 
 var res: [TreeNode] = []
 
-/* 前順走査：例題 1 */
+/* 行きがけ順走査：例題 1 */
 func preOrder(root: TreeNode?) {
     guard let root = root else {
         return
     }
     if root.val == 7 {
-        // 解を記録
+        // 解を記録する
         res.append(root)
     }
     preOrder(root: root.left)
@@ -23,17 +23,17 @@ func preOrder(root: TreeNode?) {
 
 @main
 enum PreorderTraversalICompact {
-    /* Driver Code */
+    /* 実行例 */
     static func main() {
         let root = TreeNode.listToTree(arr: [1, 7, 3, 4, 5, 6, 7])
         print("\n二分木を初期化")
         PrintUtil.printTree(root: root)
 
-        // 先行順走査
+        // 行きがけ順走査
         res = []
         preOrder(root: root)
 
-        print("\n値が 7 のすべてのノードを出力")
+        print("\n値が 7 のノードをすべて出力")
         var vals: [Int] = []
         for node in res {
             vals.append(node.val)

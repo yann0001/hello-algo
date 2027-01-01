@@ -6,26 +6,26 @@
 
 import { ListNode } from '../modules/ListNode';
 
-/* 連結リストベースのスタック */
+/* 連結リストを使ったスタック */
 class LinkedListStack {
-    private stackPeek: ListNode | null; // 先頭ノードをスタックトップとする
-    private stkSize: number = 0; // スタックの長さ
+    private stackPeek: ListNode | null; // 先頭ノードをスタックのトップとする
+    private stkSize: number = 0; // スタックの要素数
 
     constructor() {
         this.stackPeek = null;
     }
 
-    /* スタックの長さを取得 */
+    /* スタックの要素数を取得する */
     get size(): number {
         return this.stkSize;
     }
 
-    /* スタックが空かどうかを判定 */
+    /* スタックが空かどうかを判定する */
     isEmpty(): boolean {
         return this.size === 0;
     }
 
-    /* プッシュ */
+    /* プッシュする */
     push(num: number): void {
         const node = new ListNode(num);
         node.next = this.stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
         this.stkSize++;
     }
 
-    /* ポップ */
+    /* ポップする */
     pop(): number {
         const num = this.peek();
         if (!this.stackPeek) throw new Error('スタックが空です');
@@ -42,13 +42,13 @@ class LinkedListStack {
         return num;
     }
 
-    /* スタックトップの要素にアクセス */
+    /* スタックのトップを参照する */
     peek(): number {
         if (!this.stackPeek) throw new Error('スタックが空です');
         return this.stackPeek.val;
     }
 
-    /* 連結リストを Array に変換して返す */
+    /* 連結リストを配列に変換して返す */
     toArray(): number[] {
         let node = this.stackPeek;
         const res = new Array<number>(this.size);
@@ -60,11 +60,11 @@ class LinkedListStack {
     }
 }
 
-/* Driver Code */
-/* スタックを初期化 */
+/* 実行例 */
+/* スタックを初期化する */
 const stack = new LinkedListStack();
 
-/* 要素をプッシュ */
+/* 要素をプッシュする */
 stack.push(1);
 stack.push(3);
 stack.push(2);
@@ -72,20 +72,20 @@ stack.push(5);
 stack.push(4);
 console.log('スタック stack = ' + stack.toArray());
 
-/* スタックトップの要素にアクセス */
+/* スタックのトップを参照する */
 const peek = stack.peek();
-console.log('スタックトップ要素 peek = ' + peek);
+console.log('スタックのトップの要素 peek = ' + peek);
 
-/* 要素をポップ */
+/* 要素をポップする */
 const pop = stack.pop();
-console.log('ポップした要素 pop = ' + pop + '，ポップ後の stack = ' + stack.toArray());
+console.log('ポップした要素 pop = ' + pop + '、ポップ後の stack = ' + stack.toArray());
 
-/* スタックの長さを取得 */
+/* スタックの要素数を取得する */
 const size = stack.size;
-console.log('スタックの長さ size = ' + size);
+console.log('スタックの要素数 size = ' + size);
 
-/* 空かどうかを判定 */
+/* 空かどうかを判定する */
 const isEmpty = stack.isEmpty();
-console.log('スタックが空かどうか = ' + isEmpty);
+console.log('スタックは空か = ' + isEmpty);
 
 export {};

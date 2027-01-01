@@ -13,13 +13,13 @@ extern "C" {
 
 /* 定義向量型別 */
 typedef struct vector {
-    int size;     // 當前向量的大小
-    int capacity; // 當前向量的容量
-    int depth;    // 當前向量的深度
-    void **data;  // 指向資料的指標陣列
+    int size;     // 向量目前的元素個數
+    int capacity; // 向量目前的容量
+    int depth;    // 向量目前的深度
+    void **data;  // 存放資料指標的陣列
 } vector;
 
-/* 構造向量 */
+/* 建立向量 */
 vector *newVector() {
     vector *v = malloc(sizeof(vector));
     v->size = 0;
@@ -29,7 +29,7 @@ vector *newVector() {
     return v;
 }
 
-/* 構造向量，指定大小、元素預設值 */
+/* 以指定的大小和元素預設值建立向量 */
 vector *_newVector(int size, void *elem, int elemSize) {
     vector *v = malloc(sizeof(vector));
     v->size = size;
@@ -44,37 +44,47 @@ vector *_newVector(int size, void *elem, int elemSize) {
     return v;
 }
 
-/* 析構向量 */
-void delVector(vector *v) {
-    if (v) {
-        if (v->depth == 0) {
-            return;
-        } else if (v->depth == 1) {
-            for (int i = 0; i < v->size; i++) {
-                free(v->data[i]);
-            }
-            free(v);
+void delVector(vector *v);
+
+/* 清空向量 */
+void vectorClear(vector *v) {
+    for (int i = 0; i < v->size; i++) {
+        if (v->depth > 1) {
+            delVector(v->data[i]);
         } else {
-            for (int i = 0; i < v->size; i++) {
-                delVector(v->data[i]);
-            }
-            v->depth--;
+            free(v->data[i]);
         }
     }
+    v->size = 0;
+    v->depth = 1;
 }
 
-/*  新增元素（複製方式）到向量尾部 */
+/* 解構向量 */
+void delVector(vector *v) {
+    if (v == NULL)
+        return;
+    vectorClear(v);
+    free(v->data);
+    free(v);
+}
+
+/* 增加向量的容量 */
+void vectorExpand(vector *v) {
+    v->capacity = v->capacity == 0 ? 4 : v->capacity * 2;
+    v->data = realloc(v->data, v->capacity * sizeof(void *));
+}
+
+/*  將元素的複本加入向量尾端 */
 void vectorPushback(vector *v, void *elem, int elemSize) {
     if (v->size == v->capacity) {
-        v->capacity *= 2;
-        v->data = realloc(v->data, v->capacity * sizeof(void *));
+        vectorExpand(v);
     }
     void *tmp = malloc(sizeof(char) * elemSize);
     memcpy(tmp, elem, elemSize);
     v->data[v->size++] = tmp;
 }
 
-/* 從向量尾部彈出元素 */
+/* 從向量尾端移除元素 */
 void vectorPopback(vector *v) {
     if (v->size != 0) {
         free(v->data[v->size - 1]);
@@ -82,32 +92,23 @@ void vectorPopback(vector *v) {
     }
 }
 
-/* 清空向量 */
-void vectorClear(vector *v) {
-    delVector(v);
-    v->size = 0;
-    v->capacity = 4;
-    v->depth = 1;
-    v->data = malloc(v->capacity * sizeof(void *));
-}
-
-/* 獲取向量的大小 */
+/* 取得向量的元素個數 */
 int vectorSize(vector *v) {
     return v->size;
 }
 
-/* 獲取向量的尾元素 */
+/* 取得向量的最後一個元素 */
 void *vectorBack(vector *v) {
     int n = v->size;
     return n > 0 ? v->data[n - 1] : NULL;
 }
 
-/* 獲取向量的頭元素 */
+/* 取得向量的第一個元素 */
 void *vectorFront(vector *v) {
     return v->size > 0 ? v->data[0] : NULL;
 }
 
-/* 獲取向量下標 pos 的元素 */
+/* 取得向量中索引為 pos 的元素 */
 void *vectorAt(vector *v, int pos) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorAt: out of range\n");
@@ -116,7 +117,7 @@ void *vectorAt(vector *v, int pos) {
     return v->data[pos];
 }
 
-/* 設定向量下標 pos 的元素 */
+/* 設定向量中索引為 pos 的元素 */
 void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorSet: out of range\n");
@@ -128,19 +129,13 @@ void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     v->data[pos] = tmp;
 }
 
-/* 向量擴容 */
-void vectorExpand(vector *v) {
-    v->capacity *= 2;
-    v->data = realloc(v->data, v->capacity * sizeof(void *));
-}
-
-/* 向量縮容 */
+/* 縮小向量的容量 */
 void vectorShrink(vector *v) {
     v->capacity /= 2;
     v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
-/* 在向量下標 pos 處插入元素 */
+/* 在向量的索引 pos 處插入元素 */
 void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     if (v->size == v->capacity) {
         vectorExpand(v);
@@ -154,7 +149,7 @@ void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     v->size++;
 }
 
-/* 刪除向量下標 pos 處的元素 */
+/* 刪除向量中索引為 pos 的元素 */
 void vectorErase(vector *v, int pos) {
     if (v->size != 0) {
         free(v->data[pos]);
@@ -165,24 +160,24 @@ void vectorErase(vector *v, int pos) {
     }
 }
 
-/* 向量交換元素 */
+/* 交換向量中的兩個元素 */
 void vectorSwap(vector *v, int i, int j) {
     void *tmp = v->data[i];
     v->data[i] = v->data[j];
     v->data[j] = tmp;
 }
 
-/* 向量是否為空 */
+/* 檢查向量是否為空 */
 bool vectorEmpty(vector *v) {
     return v->size == 0;
 }
 
-/* 向量是否已滿 */
+/* 檢查向量是否已滿 */
 bool vectorFull(vector *v) {
     return v->size == v->capacity;
 }
 
-/* 向量是否相等 */
+/* 檢查兩個向量是否相等 */
 bool vectorEqual(vector *v1, vector *v2) {
     if (v1->size != v2->size) {
         printf("size not equal\n");
@@ -199,13 +194,13 @@ bool vectorEqual(vector *v1, vector *v2) {
     return true;
 }
 
-/* 對向量內部進行排序 */
+/* 將向量中的元素排序 */
 void vectorSort(vector *v, int (*cmp)(const void *, const void *)) {
     qsort(v->data, v->size, sizeof(void *), cmp);
 }
 
-/* 列印函式， 需傳遞一個列印變數的函式進來 */
-/* 當前僅支持列印深度為 1 的 vector */
+/* 印出向量時，須傳入用來印出個別元素的函式 */
+/* 目前僅支援印出深度為 1 的向量 */
 void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
     if (v) {
         if (v->depth == 0) {
@@ -230,12 +225,11 @@ void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
             for (int i = 0; i < v->size; i++) {
                 printVector(v->data[i], printFunc);
             }
-            v->depth--;
         }
     }
 }
 
-/* 當前僅支持列印深度為 2 的 vector */
+/* 目前僅支援印出深度為 2 的向量 */
 void printVectorMatrix(vector *vv, void (*printFunc)(vector *v, void *p)) {
     printf("[\n");
     for (int i = 0; i < vv->size; i++) {

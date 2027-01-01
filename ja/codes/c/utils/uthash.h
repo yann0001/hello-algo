@@ -31,7 +31,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <stdlib.h>   /* exit */
 
 #if defined(HASH_DEFINE_OWN_STDINT) && HASH_DEFINE_OWN_STDINT
-/* This codepath is provided for backward compatibility, but I plan to remove it. */
+/* この処理は後方互換性のために用意していますが、削除する予定です。 */
 #warning "HASH_DEFINE_OWN_STDINT is deprecated; please use HASH_NO_STDINT instead"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -40,22 +40,22 @@ typedef unsigned char uint8_t;
 #include <stdint.h>   /* uint8_t, uint32_t */
 #endif
 
-/* These macros use decltype or the earlier __typeof GNU extension.
-   As decltype is only available in newer compilers (VS2010 or gcc 4.3+
-   when compiling c++ source) this code uses whatever method is needed
-   or, for VS2008 where neither is available, uses casting workarounds. */
+/* これらのマクロは decltype またはそれ以前の GNU 拡張 __typeof を使います。
+   decltype を使えるのは新しいコンパイラ（VS2010 または gcc 4.3 以降で
+   C++ ソースをコンパイルする場合）に限られるため、環境に応じて使い分けます。
+   どちらも使えない VS2008 では、キャストで代用します。 */
 #if !defined(DECLTYPE) && !defined(NO_DECLTYPE)
-#if defined(_MSC_VER)   /* MS compiler */
-#if _MSC_VER >= 1600 && defined(__cplusplus)  /* VS2010 or newer in C++ mode */
+#if defined(_MSC_VER)   /* Microsoft のコンパイラ */
+#if _MSC_VER >= 1600 && defined(__cplusplus)  /* VS2010 以降の C++ モード */
 #define DECLTYPE(x) (decltype(x))
-#else                   /* VS2008 or older (or VS2010 in C mode) */
+#else                   /* VS2008 以前（または VS2010 の C モード） */
 #define NO_DECLTYPE
 #endif
-#elif defined(__MCST__)  /* Elbrus C Compiler */
+#elif defined(__MCST__)  /* Elbrus C コンパイラ */
 #define DECLTYPE(x) (__typeof(x))
 #elif defined(__BORLANDC__) || defined(__ICCARM__) || defined(__LCC__) || defined(__WATCOMC__)
 #define NO_DECLTYPE
-#else                   /* GNU, Sun and other compilers */
+#else                   /* GNU、Sun などのコンパイラ */
 #define DECLTYPE(x) (__typeof(x))
 #endif
 #endif
@@ -75,10 +75,10 @@ do {                                                                            
 #endif
 
 #ifndef uthash_malloc
-#define uthash_malloc(sz) malloc(sz)      /* malloc fcn                      */
+#define uthash_malloc(sz) malloc(sz)      /* メモリ確保関数（malloc）                      */
 #endif
 #ifndef uthash_free
-#define uthash_free(ptr,sz) free(ptr)     /* free fcn                        */
+#define uthash_free(ptr,sz) free(ptr)     /* メモリ解放関数（free）                        */
 #endif
 #ifndef uthash_bzero
 #define uthash_bzero(a,n) memset(a,'\0',n)
@@ -96,10 +96,10 @@ do {                                                                            
 #endif
 
 #ifndef uthash_noexpand_fyi
-#define uthash_noexpand_fyi(tbl)          /* can be defined to log noexpand  */
+#define uthash_noexpand_fyi(tbl)          /* このマクロを定義すると拡張の抑止をログに記録できる  */
 #endif
 #ifndef uthash_expand_fyi
-#define uthash_expand_fyi(tbl)            /* can be defined to log expands   */
+#define uthash_expand_fyi(tbl)            /* このマクロを定義すると拡張をログに記録できる   */
 #endif
 
 #ifndef HASH_NONFATAL_OOM
@@ -107,20 +107,20 @@ do {                                                                            
 #endif
 
 #if HASH_NONFATAL_OOM
-/* malloc failures can be recovered from */
+/* malloc が失敗しても復旧できる */
 
 #ifndef uthash_nonfatal_oom
-#define uthash_nonfatal_oom(obj) do {} while (0)    /* non-fatal OOM error */
+#define uthash_nonfatal_oom(obj) do {} while (0)    /* 復旧可能なメモリ不足エラー */
 #endif
 
 #define HASH_RECORD_OOM(oomed) do { (oomed) = 1; } while (0)
 #define IF_HASH_NONFATAL_OOM(x) x
 
 #else
-/* malloc failures result in lost memory, hash tables are unusable */
+/* malloc が失敗するとメモリが失われ、ハッシュテーブルは使えなくなる */
 
 #ifndef uthash_fatal
-#define uthash_fatal(msg) exit(-1)        /* fatal OOM error */
+#define uthash_fatal(msg) exit(-1)        /* 致命的なメモリ不足エラー */
 #endif
 
 #define HASH_RECORD_OOM(oomed) uthash_fatal("out of memory")
@@ -128,14 +128,14 @@ do {                                                                            
 
 #endif
 
-/* initial number of buckets */
-#define HASH_INITIAL_NUM_BUCKETS 32U     /* initial number of buckets        */
-#define HASH_INITIAL_NUM_BUCKETS_LOG2 5U /* lg2 of initial number of buckets */
-#define HASH_BKT_CAPACITY_THRESH 10U     /* expand when bucket count reaches */
+/* バケット数の初期値 */
+#define HASH_INITIAL_NUM_BUCKETS 32U     /* バケット数の初期値        */
+#define HASH_INITIAL_NUM_BUCKETS_LOG2 5U /* 初期バケット数の底 2 の対数 */
+#define HASH_BKT_CAPACITY_THRESH 10U     /* バケット内の要素数がこの値に達すると拡張する */
 
-/* calculate the element whose hash handle address is hhp */
+/* ハッシュハンドルのアドレス hhp から、それを含む要素を求める */
 #define ELMT_FROM_HH(tbl,hhp) ((void*)(((char*)(hhp)) - ((tbl)->hho)))
-/* calculate the hash handle from element address elp */
+/* 要素のアドレス elp からハッシュハンドルを求める */
 #define HH_FROM_ELMT(tbl,elp) ((UT_hash_handle*)(void*)(((char*)(elp)) + ((tbl)->hho)))
 
 #define HASH_ROLLBACK_BKT(hh, head, itemptrhh)                                   \
@@ -435,17 +435,17 @@ do {                                                                            
   bkt = ((hashv) & ((num_bkts) - 1U));                                           \
 } while (0)
 
-/* delete "delptr" from the hash table.
- * "the usual" patch-up process for the app-order doubly-linked-list.
- * The use of _hd_hh_del below deserves special explanation.
- * These used to be expressed using (delptr) but that led to a bug
- * if someone used the same symbol for the head and deletee, like
+/* ハッシュテーブルから delptr が指す要素を削除します。
+ * アプリケーション側の順序を保つ双方向連結リストのリンクを、通常の手順でつなぎ直します。
+ * 以下で _hd_hh_del を使う理由を説明します。
+ * 以前はこれらの処理に (delptr) を使っていましたが、不具合がありました。
+ * 次のように、先頭と削除対象に同じ変数を指定した場合です。
  *  HASH_DELETE(hh,users,users);
- * We want that to work, but by changing the head (users) below
- * we were forfeiting our ability to further refer to the deletee (users)
- * in the patch-up process. Solution: use scratch space to
- * copy the deletee pointer, then the latter references are via that
- * scratch pointer rather than through the repointed (users) symbol.
+ * この指定も使えるようにしたいのですが、以下で先頭 (users) を更新すると、
+ * 削除対象を同じ変数 (users) で参照できなくなり、
+ * リンクをつなぎ直せません。そこで一時変数を用意し、
+ * 削除対象へのポインタをコピーします。以降はこの
+ * 一時ポインタを使い、参照先が変わった変数 (users) を経由しません。
  */
 #define HASH_DELETE(hh,head,delptr)                                              \
     HASH_DELETE_HH(hh, head, &(delptr)->hh)
@@ -479,7 +479,7 @@ do {                                                                            
   HASH_FSCK(hh, head, "HASH_DELETE_HH");                                         \
 } while (0)
 
-/* convenience forms of HASH_FIND/HASH_ADD/HASH_DEL */
+/* HASH_FIND、HASH_ADD、HASH_DEL の簡易版 */
 #define HASH_FIND_STR(head,findstr,out)                                          \
 do {                                                                             \
     unsigned _uthash_hfstr_keylen = (unsigned)uthash_strlen(findstr);            \
@@ -510,8 +510,8 @@ do {                                                                            
 #define HASH_DEL(head,delptr)                                                    \
     HASH_DELETE(hh,head,delptr)
 
-/* HASH_FSCK checks hash integrity on every add/delete when HASH_DEBUG is defined.
- * This is for uthash developer only; it compiles away if HASH_DEBUG isn't defined.
+/* HASH_DEBUG が定義されていると、HASH_FSCK は要素の追加・削除のたびにハッシュテーブルの整合性を検査します。
+ * これは uthash の開発者向けです。HASH_DEBUG が未定義なら、検査コードは生成されません。
  */
 #ifdef HASH_DEBUG
 #include <stdio.h>   /* fprintf, stderr */
@@ -568,9 +568,9 @@ do {                                                                            
 #define HASH_FSCK(hh,head,where)
 #endif
 
-/* When compiled with -DHASH_EMIT_KEYS, length-prefixed keys are emitted to
- * the descriptor to which this macro is defined for tuning the hash function.
- * The app can #include <unistd.h> to get the prototype for write(2). */
+/* -DHASH_EMIT_KEYS を指定してコンパイルすると、各キーを長さ付きで出力します。
+ * 出力先はこのマクロの値で指定するファイル記述子で、ハッシュ関数の調整に使います。
+ * アプリケーションは #include <unistd.h> で write(2) のプロトタイプを取得できます。 */
 #ifdef HASH_EMIT_KEYS
 #define HASH_EMIT_KEY(hh,head,keyptr,fieldlen)                                   \
 do {                                                                             \
@@ -582,7 +582,7 @@ do {                                                                            
 #define HASH_EMIT_KEY(hh,head,keyptr,fieldlen)
 #endif
 
-/* The Bernstein hash function, used in Perl prior to v5.6. Note (x<<5+x)=x*33. */
+/* Perl v5.6 より前に使われていた Bernstein のハッシュ関数。(x<<5+x)=x*33 であることを利用する。 */
 #define HASH_BER(key,keylen,hashv)                                               \
 do {                                                                             \
   unsigned _hb_keylen = (unsigned)keylen;                                        \
@@ -594,9 +594,9 @@ do {                                                                            
 } while (0)
 
 
-/* SAX/FNV/OAT/JEN hash functions are macro variants of those listed at
+/* ハッシュ関数 SAX、FNV、OAT、JEN は、以下に掲載された関数のマクロ版です。
  * http://eternallyconfuzzled.com/tuts/algorithms/jsw_tut_hashing.aspx
- * (archive link: https://archive.is/Ivcan )
+ * （アーカイブ：https://archive.is/Ivcan）
  */
 #define HASH_SAX(key,keylen,hashv)                                               \
 do {                                                                             \
@@ -607,7 +607,7 @@ do {                                                                            
     hashv ^= (hashv << 5) + (hashv >> 2) + _hs_key[_sx_i];                       \
   }                                                                              \
 } while (0)
-/* FNV-1a variation */
+/* FNV-1a 方式 */
 #define HASH_FNV(key,keylen,hashv)                                               \
 do {                                                                             \
   unsigned _fn_i;                                                                \
@@ -688,7 +688,7 @@ do {                                                                            
   HASH_JEN_MIX(_hj_i, _hj_j, hashv);                                             \
 } while (0)
 
-/* The Paul Hsieh hash function */
+/* Paul Hsieh のハッシュ関数 */
 #undef get16bits
 #if (defined(__GNUC__) && defined(__i386__)) || defined(__WATCOMC__)             \
   || defined(_MSC_VER) || defined (__BORLANDC__) || defined (__TURBOC__)
@@ -708,7 +708,7 @@ do {                                                                            
   _sfh_len >>= 2;                                                                \
   hashv = 0xcafebabeu;                                                           \
                                                                                  \
-  /* Main loop */                                                                \
+  /* メインループ */                                                                \
   for (;_sfh_len > 0U; _sfh_len--) {                                             \
     hashv    += get16bits (_sfh_key);                                            \
     _sfh_tmp  = ((uint32_t)(get16bits (_sfh_key+2)) << 11) ^ hashv;              \
@@ -717,7 +717,7 @@ do {                                                                            
     hashv    += hashv >> 11;                                                     \
   }                                                                              \
                                                                                  \
-  /* Handle end cases */                                                         \
+  /* 末尾に残ったデータを処理する */                                                         \
   switch (_sfh_rem) {                                                            \
     case 3: hashv += get16bits (_sfh_key);                                       \
             hashv ^= hashv << 16;                                                \
@@ -735,7 +735,7 @@ do {                                                                            
     default: ;                                                                   \
   }                                                                              \
                                                                                  \
-  /* Force "avalanching" of final 127 bits */                                    \
+  /* 最後の 127 ビットに雪崩効果を生じさせる */                                    \
   hashv ^= hashv << 3;                                                           \
   hashv += hashv >> 5;                                                           \
   hashv ^= hashv << 4;                                                           \
@@ -744,7 +744,7 @@ do {                                                                            
   hashv += hashv >> 6;                                                           \
 } while (0)
 
-/* iterate over items in a known bucket to find desired item */
+/* 対象のバケット内の要素を順に調べ、目的の要素を探す */
 #define HASH_FIND_IN_BKT(tbl,hh,head,keyptr,keylen_in,hashval,out)               \
 do {                                                                             \
   if ((head).hh_head != NULL) {                                                  \
@@ -766,7 +766,7 @@ do {                                                                            
   }                                                                              \
 } while (0)
 
-/* add an item to a bucket  */
+/* バケットに要素を追加する  */
 #define HASH_ADD_TO_BKT(head,hh,addhh,oomed)                                     \
 do {                                                                             \
   UT_hash_bucket *_ha_head = &(head);                                            \
@@ -788,7 +788,7 @@ do {                                                                            
   }                                                                              \
 } while (0)
 
-/* remove an item from a given bucket */
+/* 指定したバケットから要素を削除する */
 #define HASH_DEL_IN_BKT(head,delhh)                                              \
 do {                                                                             \
   UT_hash_bucket *_hd_head = &(head);                                            \
@@ -804,31 +804,31 @@ do {                                                                            
   }                                                                              \
 } while (0)
 
-/* Bucket expansion has the effect of doubling the number of buckets
- * and redistributing the items into the new buckets. Ideally the
- * items will distribute more or less evenly into the new buckets
- * (the extent to which this is true is a measure of the quality of
- * the hash function as it applies to the key domain).
+/* バケットを拡張すると、その数が 2 倍になり、
+ * 新しいバケットに要素が再分配されます。理想的には、
+ * 要素は新しいバケットにほぼ均等に分散します。
+ * どれだけ均等に分散するかを見れば、
+ * そのキーの集合に対してハッシュ関数がどの程度適しているかが分かります。
  *
- * With the items distributed into more buckets, the chain length
- * (item count) in each bucket is reduced. Thus by expanding buckets
- * the hash keeps a bound on the chain length. This bounded chain
- * length is the essence of how a hash provides constant time lookup.
+ * より多くのバケットに要素を分散させると、各バケットのチェーンの長さ
+ * （要素数）が短くなります。このように、バケットを拡張することで、
+ * ハッシュテーブルはチェーンの長さを一定の範囲に抑えます。チェーンが長くなりすぎないことが、
+ * 定数時間で検索できる理由です。
  *
- * The calculation of tbl->ideal_chain_maxlen below deserves some
- * explanation. First, keep in mind that we're calculating the ideal
- * maximum chain length based on the *new* (doubled) bucket count.
- * In fractions this is just n/b (n=number of items,b=new num buckets).
- * Since the ideal chain length is an integer, we want to calculate
- * ceil(n/b). We don't depend on floating point arithmetic in this
- * hash, so to calculate ceil(n/b) with integers we could write
+ * 以下の tbl->ideal_chain_maxlen の計算について
+ * 説明します。まず、理想的なチェーンの最大長を求める際には、
+ * 拡張後の（2 倍になった）バケット数を使います。
+ * 分数で表せば n/b です（n は要素数、b は拡張後のバケット数）。
+ * 理想的なチェーンの長さは整数なので、求めたいのは
+ * 端数を切り上げた ceil(n/b) です。このハッシュテーブルでは浮動小数点演算を使わないため、
+ * 整数演算で ceil(n/b) を求めるには次のように書けます。
  *
  *      ceil(n/b) = (n/b) + ((n%b)?1:0)
  *
- * and in fact a previous version of this hash did just that.
- * But now we have improved things a bit by recognizing that b is
- * always a power of two. We keep its base 2 log handy (call it lb),
- * so now we can write this with a bit shift and logical AND:
+ * 実際、以前のバージョンではこの式を使っていました。
+ * 現在は b の性質を利用して、計算を少し改善しています。b は
+ * 常に 2 の累乗です。b の底 2 の対数（lb とします）を保持しておくと、
+ * ビットシフトとビット単位の AND で次のように書けます。
  *
  *      ceil(n/b) = (n>>lb) + ( (n & (b-1)) ? 1:0)
  *
@@ -886,9 +886,9 @@ do {                                                                            
 } while (0)
 
 
-/* This is an adaptation of Simon Tatham's O(n log(n)) mergesort */
-/* Note that HASH_SORT assumes the hash handle name to be hh.
- * HASH_SRT was added to allow the hash handle name to be passed in. */
+/* Simon Tatham の O(n log(n)) マージソートを応用した実装 */
+/* HASH_SORT はハッシュハンドルの名前が hh であることを前提とします。
+ * ハッシュハンドルの名前を引数で指定できるように HASH_SRT が追加されました。 */
 #define HASH_SORT(head,cmpfcn) HASH_SRT(hh,head,cmpfcn)
 #define HASH_SRT(hh,head,cmpfcn)                                                 \
 do {                                                                             \
@@ -974,11 +974,11 @@ do {                                                                            
   }                                                                              \
 } while (0)
 
-/* This function selects items from one hash into another hash.
- * The end result is that the selected items have dual presence
- * in both hashes. There is no copy of the items made; rather
- * they are added into the new hash through a secondary hash
- * hash handle that must be present in the structure. */
+/* この関数は、一方のハッシュテーブルから要素を選び、別のハッシュテーブルに追加します。
+ * 選んだ要素は、処理後には
+ * 両方のテーブルに属します。要素自体はコピーせず、
+ * 2 つ目のハッシュハンドルを介して新しいテーブルに追加します。
+ * このハッシュハンドルは要素の構造体に用意しておく必要があります。 */
 #define HASH_SELECT(hh_dst, dst, hh_src, src, cond)                              \
 do {                                                                             \
   unsigned _src_bkt, _dst_bkt;                                                   \
@@ -1065,7 +1065,7 @@ for(((el)=(head)), ((tmp)=DECLTYPE(el)((head!=NULL)?(head)->hh.next:NULL));     
   (el) != NULL; ((el)=(tmp)), ((tmp)=DECLTYPE(el)((tmp!=NULL)?(tmp)->hh.next:NULL)))
 #endif
 
-/* obtain a count of items in the hash */
+/* ハッシュテーブルの要素数を取得する */
 #define HASH_COUNT(head) HASH_CNT(hh,head)
 #define HASH_CNT(hh,head) ((head != NULL)?((head)->hh.tbl->num_items):0U)
 
@@ -1073,23 +1073,23 @@ typedef struct UT_hash_bucket {
    struct UT_hash_handle *hh_head;
    unsigned count;
 
-   /* expand_mult is normally set to 0. In this situation, the max chain length
-    * threshold is enforced at its default value, HASH_BKT_CAPACITY_THRESH. (If
-    * the bucket's chain exceeds this length, bucket expansion is triggered).
-    * However, setting expand_mult to a non-zero value delays bucket expansion
-    * (that would be triggered by additions to this particular bucket)
-    * until its chain length reaches a *multiple* of HASH_BKT_CAPACITY_THRESH.
-    * (The multiplier is simply expand_mult+1). The whole idea of this
-    * multiplier is to reduce bucket expansions, since they are expensive, in
-    * situations where we know that a particular bucket tends to be overused.
-    * It is better to let its chain length grow to a longer yet-still-bounded
-    * value, than to do an O(n) bucket expansion too often.
+   /* expand_mult は通常 0 に設定します。この場合、チェーンの長さの
+    * しきい値には既定値 HASH_BKT_CAPACITY_THRESH が使われます。
+    * バケットのチェーンがこの長さを超えると、バケットの拡張が始まります。
+    * 一方、expand_mult に 0 以外の値を設定すると、バケットの拡張を遅らせることができます。
+    * このバケットへの要素の追加では、
+    * チェーンの長さが HASH_BKT_CAPACITY_THRESH に所定の倍率を掛けた値に達するまで拡張しません。
+    * 倍率は expand_mult+1 です。この
+    * 倍率を使う目的は、コストの高いバケットの拡張回数を減らすことです。
+    * 特定のバケットに要素が集中しやすいと分かっている場合には、
+    * 上限を保ちながら、より長いチェーンを許容するほうが、
+    * O(n) のコストがかかるバケット拡張を頻繁に行うより効率的です。
     */
    unsigned expand_mult;
 
 } UT_hash_bucket;
 
-/* random signature used only to find hash tables in external analysis */
+/* 外部からの解析でハッシュテーブルを見つけるためだけに使うランダムな識別値 */
 #define HASH_SIGNATURE 0xa0111fe1u
 #define HASH_BLOOM_SIGNATURE 0xb12220f2u
 
@@ -1097,29 +1097,29 @@ typedef struct UT_hash_table {
    UT_hash_bucket *buckets;
    unsigned num_buckets, log2_num_buckets;
    unsigned num_items;
-   struct UT_hash_handle *tail; /* tail hh in app order, for fast append    */
-   ptrdiff_t hho; /* hash handle offset (byte pos of hash handle in element */
+   struct UT_hash_handle *tail; /* アプリケーション側の順序で末尾にある hh（末尾に高速に追加するため）    */
+   ptrdiff_t hho; /* ハッシュハンドルのオフセット（要素内でのバイト位置） */
 
-   /* in an ideal situation (all buckets used equally), no bucket would have
-    * more than ceil(#items/#buckets) items. that's the ideal chain length. */
+   /* すべてのバケットが均等に使われる理想的な状態では、どのバケットの要素数も
+    * ceil(#items/#buckets) 以下です。この値が理想的なチェーンの長さです。 */
    unsigned ideal_chain_maxlen;
 
-   /* nonideal_items is the number of items in the hash whose chain position
-    * exceeds the ideal chain maxlen. these items pay the penalty for an uneven
-    * hash distribution; reaching them in a chain traversal takes >ideal steps */
+   /* nonideal_items は、ハッシュテーブルの要素のうち、チェーン内の位置が
+    * 理想的な最大長を超えるものの数です。ハッシュ値の分布に偏りがあると、
+    * チェーンをたどってこれらの要素に到達するまでのステップ数が理想値を超えます。 */
    unsigned nonideal_items;
 
-   /* ineffective expands occur when a bucket doubling was performed, but
-    * afterward, more than half the items in the hash had nonideal chain
-    * positions. If this happens on two consecutive expansions we inhibit any
-    * further expansion, as it's not helping; this happens when the hash
-    * function isn't a good fit for the key domain. When expansion is inhibited
-    * the hash will still work, albeit no longer in constant time. */
+   /* バケット数を 2 倍にしても効果がない場合があります。
+    * 拡張後もハッシュテーブルの半数を超える要素が、チェーン内で
+    * 理想的な最大長を超えた位置にある場合です。これが 2 回続いたら、
+    * それ以上拡張しても効果がないため、以降の拡張を抑止します。こうした偏りは、
+    * ハッシュ関数が対象のキーの集合に適していないときに生じます。拡張を抑止しても、
+    * ハッシュテーブルは引き続き使えますが、検索時間は定数ではなくなります。 */
    unsigned ineff_expands, noexpand;
 
-   uint32_t signature; /* used only to find hash tables in external analysis */
+   uint32_t signature; /* 外部からの解析でハッシュテーブルを見つけるためだけに使う */
 #ifdef HASH_BLOOM
-   uint32_t bloom_sig; /* used only to test bloom exists in external analysis */
+   uint32_t bloom_sig; /* 外部からの解析でブルームフィルタの有無を調べるためだけに使う */
    uint8_t *bloom_bv;
    uint8_t bloom_nbits;
 #endif
@@ -1128,13 +1128,13 @@ typedef struct UT_hash_table {
 
 typedef struct UT_hash_handle {
    struct UT_hash_table *tbl;
-   void *prev;                       /* prev element in app order      */
-   void *next;                       /* next element in app order      */
-   struct UT_hash_handle *hh_prev;   /* previous hh in bucket order    */
-   struct UT_hash_handle *hh_next;   /* next hh in bucket order        */
-   const void *key;                  /* ptr to enclosing struct's key  */
-   unsigned keylen;                  /* enclosing struct's key len     */
-   unsigned hashv;                   /* result of hash-fcn(key)        */
+   void *prev;                       /* アプリケーション側の順序で 1 つ前の要素      */
+   void *next;                       /* アプリケーション側の順序で次の要素      */
+   struct UT_hash_handle *hh_prev;   /* バケット内の順序で 1 つ前の hh    */
+   struct UT_hash_handle *hh_next;   /* バケット内の順序で次の hh        */
+   const void *key;                  /* このハンドルを含む構造体のキーへのポインタ  */
+   unsigned keylen;                  /* このハンドルを含む構造体のキーの長さ     */
+   unsigned hashv;                   /* ハッシュ関数をキーに適用した結果（hash-fcn(key)）        */
 } UT_hash_handle;
 
 #endif /* UTHASH_H */

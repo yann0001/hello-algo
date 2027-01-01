@@ -1,54 +1,54 @@
-# About This Book
+# About this book
 
-This project aims to create an open-source, free, beginner-friendly introductory tutorial on data structures and algorithms.
+This project aims to create a free, open-source introduction to data structures and algorithms for beginners.
 
-- The entire book uses animated illustrations, with clear and easy-to-understand content and a smooth learning curve, guiding beginners through the landscape of data structures and algorithms.
-- The source code can be run with one click, helping readers improve their programming skills through practice and understand how algorithms work and the underlying implementation of data structures.
-- We encourage readers to learn from each other, and everyone is welcome to ask questions and share insights in the comments section, making progress together through discussion and exchange.
+- Animated illustrations throughout the book explain ideas in manageable steps and guide beginners through the landscape of data structures and algorithms.
+- You can run the source code with one click, build your programming skills through practice, and see how algorithms work and how data structures are implemented.
+- We encourage readers to learn from one another. Ask questions and share your insights in the comments so everyone can learn from the discussion.
 
-## Target Audience
+## Who this book is for
 
-If you are an algorithm beginner who has never studied algorithms, or if you already have some problem-solving experience but only a hazy understanding of data structures and algorithms, then this book is tailor-made for you!
+If you've never studied algorithms, this book is for you. It's also for you if you've solved a few practice problems but your grasp of data structures and algorithms still comes and goes.
 
-If you have already accumulated a certain amount of problem-solving experience and are familiar with most question types, this book can help you review and organize your algorithm knowledge system, and the repository's source code can be used as a "problem-solving toolkit" or "algorithm dictionary."
+If you've already solved quite a few problems and know most of the common types, the book can help you review what you know and see how it fits together. Use the repository's source code as a problem-solving toolkit or an algorithm dictionary.
 
-If you are an algorithm "expert," we look forward to receiving your valuable suggestions, or [joining us as a contributor](https://www.hello-algo.com/chapter_appendix/contribution/).
+If you're an experienced algorithm designer, we'd love to hear your suggestions or have you [contribute to the book](../chapter_appendix/contribution.md).
 
 !!! success "Prerequisites"
 
-    You need basic programming knowledge in at least one language and the ability to read and write simple code.
+    You need a basic grounding in at least one programming language and should be able to read and write simple code.
 
-## Content Structure
+## What the book covers
 
-The main content of this book is shown in the figure below.
+The figure gives an overview of the book.
 
-- **Complexity analysis**: Evaluation dimensions and methods for data structures and algorithms. Methods for calculating time complexity and space complexity, common types, examples, etc.
-- **Data structures**: Classification methods for basic data types and data structures. Definitions, advantages and disadvantages, common operations, common types, typical applications, implementation methods, and more for data structures such as arrays, linked lists, stacks, queues, hash tables, trees, heaps, and graphs.
-- **Algorithms**: The definition, advantages and disadvantages, efficiency, application scenarios, problem-solving steps, and example problems of algorithms such as searching, sorting, divide and conquer, backtracking, dynamic programming, and greedy algorithms.
+- **Complexity analysis** covers the criteria and methods for evaluating data structures and algorithms. It explains how to estimate time and space complexity and gives common growth rates and examples.
+- **Data structures** covers basic data types and ways to classify data structures. For arrays, linked lists, stacks, queues, hash tables, trees, heaps, graphs, and more, we explore definitions, strengths and weaknesses, common operations and variants, typical applications, and implementations.
+- **Algorithms** covers searching, sorting, divide and conquer, backtracking, dynamic programming, and greedy algorithms. We discuss what each technique does, its strengths and weaknesses, its efficiency and applications, and how to apply it to example problems.
 
-![Main content of this book](about_the_book.assets/hello_algo_mindmap.png)
+![Overview of the book](about_the_book.assets/hello_algo_mindmap.svg)
 
-## Acknowledgements
+## Acknowledgments
 
-This book has been continuously improved through the joint efforts of many contributors in the open-source community. Thanks to every contributor who invested time and effort, they are (in the order automatically generated by GitHub): krahets, coderonion, Gonglja, nuomi1, Reanon, justin-tse, hpstory, danielsss, curtishd, night-cruise, S-N-O-R-L-A-X, rongyi, msk397, gvenusleo, khoaxuantu, rivertwilight, K3v123, gyt95, zhuoqinyue, yuelinxin, Zuoxun, mingXta, Phoenix0415, FangYuan33, GN-Yu, longsizhuo, pengchzn, QiLOL, Cathay-Chen, guowei-gong, xBLACKICEx, IsChristina, JoseHung, qualifier1024, hello-ikun, magentaqin, Guanngxu, thomasq0, sunshinesDL, L-Super, Transmigration-zhou, WSL0809, Slone123c, lhxsm, yuan0221, what-is-me, theNefelibatas, Shyam-Chen, sangxiaai, longranger2, codeberg-user, xiongsp, JeffersonHuang, prinpal, seven1240, Wonderdch, malone6, xiaomiusa87, gaofer, bluebean-cloud, a16su, SamJin98, hongyun-robot, nanlei, XiaChuerwu, yd-j, iron-irax, mgisr, steventimes, junminhong, heshuyue, danny900714, Nigh, Dr-XYZ, MolDuM, XC-Zero, reeswell, PXG-XPG, NI-SW, Horbin-Magician, Enlightenus, YangXuanyi, xjr7670, beatrix-chan, DullSword, qq909244296, iStig, boloboloda, hts0000, gledfish, fbigm, echo1937, jiaxianhua, wenjianmin, keshida, kilikilikid, lclc6, lwbaptx, linyejoe2, liuxjerry, szu17dmy, dshlstarr, Yucao-cy, coderlef, czruby, bongbongbakudan, beintentional, ZongYangL, ZhongYuuu, ZhongGuanbin, hezhizhen, linzeyan, ZJKung, JTCPOWI, KawaiiAsh, luluxia, xb534, ztkuaikuai, yw-1021, ElaBosak233, baagod, zhouLion, yishangzhang, yi427, yanedie, yabo083, weibk, wangwang105, th1nk3r-ing, tao363, 4yDX3906, syd168, sslmj2020, smilelsb, siqyka, selear, sdshaoda, Xi-Row, popozhu, nuquist19, noobcodemaker, XiaoK29, chadyi, lyl625760, lucaswangdev, llql1211, 0130w, shanghai-Jerry, EJackYang, Javesun99, eltociear, lipusheng, KNChiu, BlindTerran, ShiMaRing, lovelock, FreddieLi, FloranceYeh, fanchenggang, gltianwen, goerll, nedchu, curly210102, CuB3y0nd, KraHsu, CarrotDLaw, youshaoXG, bubble9um, Asashishi, Asa0oo0o0o, fanenr, eagleanurag, akshiterate, 52coder, foursevenlove, KorsChen, hopkings2008, yang-le, realwujing, Evilrabbit520, Umer-Jahangir, Turing-1024-Lee, Suremotoo, paoxiaomooo, Chieko-Seren, Senrian, Allen-Scai, 19santosh99, ymmmas, Risuntsy, Richard-Zhang1019, RafaelCaso, qingpeng9802, primexiao, Urbaner3, codetypess, nidhoggfgg, MwumLi, CreatorMetaSky, martinx, ZnYang2018, hugtyftg, logan-qiu, psychelzh, Kunchen-Luo, Keynman, and KeiichiKasai.
+This book continues to improve through the work of many open-source contributors. Thank you to everyone who has contributed time and effort. In the order generated by GitHub, they are krahets, Gonglja, nuomi1, coderonion, Reanon, justin-tse, hpstory, danielsss, curtishd, night-cruise, S-N-O-R-L-A-X, rongyi, msk397, gvenusleo, khoaxuantu, rivertwilight, K3v123, gyt95, zhuoqinyue, yuelinxin, Zuoxun, mingXta, FangYuan33, Phoenix0415, GN-Yu, longsizhuo, pengchzn, QiLOL, IsChristina, xBLACKICEx, guowei-gong, Cathay-Chen, magentaqin, hello-ikun, qualifier1024, JoseHung, thomasq0, sunshinesDL, Guanngxu, L-Super, leo-cai-timeplus, yuan0221, lhxsm, WSL0809, Slone123c, Transmigration-zhou, xiongsp, prinpal, beatrix-chan, JeffersonHuang, codeberg-user, Shyam-Chen, longranger2, theNefelibatas, sangxiaai, L4XB, seven1240, Wonderdch, malone6, xiaomiusa87, gaofer, bluebean-cloud, a16su, SamJin98, nanlei, hongyun-robot, iron-irax, luoyin11396, mazezen, mgisr, steventimes, veronicahuang2977, yanedie, junminhong, he-zhiyuan, danny900714, Nigh, Dr-XYZ, NotAFlightRisk, MolDuM, yd-j, XiaChuerwu, XC-Zero, 19santosh99, Sophie-Zhen, reeswell, PXG-XPG, NI-SW, Horbin-Magician, DullSword, xjr7670, YangXuanyi, Enlightenus, boloboloda, hts0000, gledfish, Tang-GitHub, fbigm, echo1937, gltianwen, iStig, qq909244296, jiaxianhua, wenjianmin, keshida, kevin9327, kilikilikid, lclc6, lwbaptx, linyejoe2, yang-le, hopkings2008, JTCPOWI, ZJKung, linzeyan, hezhizhen, ZhongGuanbin, ZhongYuuu, ZongYangL, beintentional, bongbongbakudan, czruby, coderlef, Yucao-cy, dagecko, dongjunjie594-ux, dshlstarr, szu17dmy, 4yDX3906, tao363, th1nk3r-ing, wangwang105, weibk, yabo083, yi427, yishangzhang, zhouLion, baagod, yezekai-lab, ElaBosak233, Mar-isa-web, yw-1021, yanxu5656, ztkuaikuai, xb534, luluxia, liuxjerry, llql1211, llx280051, lucaswangdev, lyl625760, chadyi, nguyen-ta-cuong, XiaoK29, noobcodemaker, nuquist19, popozhu, Xi-Row, sdshaoda, selear, siqyka, smilelsb, sslmj2020, syd168, fanchenggang, FloranceYeh, FreddieLi, lovelock, ShiMaRing, BlindTerran, zhidacaishu, KNChiu, lipusheng, eltociear, Javesun99, EJackYang, Dio77799, JayPokale, shanghai-Jerry, pei711, 0130w, KorsChen, foursevenlove, 52coder, akshiterate, kwy404, anupamme, eagleanurag, fanenr, Asa0oo0o0o, bubble9um, youshaoXG, CarrotDLaw, KraHsu, CuB3y0nd, curly210102, DAPI177, nedchu, goerll, pgoslatara, qingpeng9802, RafaelCaso, Richard-Zhang1019, Risuntsy, ymmmas, Allen-Scai, Senrian, Chieko-Seren, ShenMian, Shubham-Padkonde, paoxiaomooo, sulthonzh, Suremotoo, Turing-1024-Lee, Umer-Jahangir, Evilrabbit520, odysseusy, KawaiiAsh, KeiichiKasai, Keynman, kemlow, Kunchen-Luo, psychelzh, Lingxuan-Ye, logan-qiu, hugtyftg, ZnYang2018, martinx, imeerkhurram, CreatorMetaSky, MwumLi, Hun-Bot2, nidhoggfgg, Urbaner3, and primexiao.
 
-The code review work for this book was completed by coderonion, curtishd, Gonglja, gvenusleo, hpstory, justin-tse, khoaxuantu, krahets, night-cruise, nuomi1, Reanon and rongyi (in alphabetical order). Thanks to them for the time and effort they put in; they helped keep the code consistent and standardized across the different language versions.
+The code reviewers, in alphabetical order, were coderonion, curtishd, Gonglja, gvenusleo, hpstory, justin-tse, khoaxuantu, krahets, night-cruise, nuomi1, Reanon, and rongyi. Thank you for the time and care you put into keeping the code consistent and idiomatic across languages.
 
-The English version of this book was reviewed by yuelinxin, K3v123, magentaqin, QiLOL, Phoenix0415, SamJin98, yanedie, RafaelCaso, pengchzn and thomasq0; the Japanese version was reviewed by eltociear; the Russian version was reviewed by И. А. Шевкун and Yuyan Huang; and the Traditional Chinese version was reviewed by Shyam-Chen and Dr-XYZ. Thanks to their contributions, this book is able to serve a broader readership, and we are deeply grateful to them.
+The English edition was reviewed by yuelinxin, K3v123, magentaqin, QiLOL, Phoenix0415, SamJin98, yanedie, RafaelCaso, pengchzn, and thomasq0. The Japanese edition was reviewed by eltociear, the Russian edition by И. А. Шевкун and Yuyan Huang, and the Traditional Chinese edition by Shyam-Chen and Dr-XYZ. Thank you all for helping this book reach a wider audience.
 
-The ePub ebook generation tool for this book was developed by zhongfq. We thank him for his contribution, which provides readers with a more flexible way to read.
+zhongfq developed the tool that generates the EPUB edition. Thank you for giving readers another way to enjoy the book.
 
-During the creation of this book, I received help from many people.
+Many people helped me along the way as I wrote this book.
 
-- Thanks to my mentor at the company, Dr. Li Xi, who encouraged me to "take action quickly" during a conversation, strengthening my determination to write this book;
-- Thanks to my girlfriend Bubble, the first reader of this book, who provided many valuable suggestions from the perspective of an algorithm beginner, making this book more approachable for beginners;
-- Thanks to Tengbao, Qibao, and Feibao for coming up with a creative name for this book, evoking everyone's fond memories of writing their first line of code "Hello World!";
-- Thanks to Xiaoquan for providing professional help in intellectual property rights, which played an important role in the improvement of this open-source book;
-- Thanks to Sutong for designing the beautiful cover and logo for this book, and for patiently revising them many times at my perfectionist insistence;
-- Thanks to @squidfunk for the typesetting suggestions, as well as for developing the open-source documentation theme [Material-for-MkDocs](https://github.com/squidfunk/mkdocs-material).
+- Thank you to my mentor at work, Dr. Xi Li. During one long conversation, you encouraged me to “get moving,” strengthening my resolve to write the book.
+- Thank you to my girlfriend, Paopao, the book's first reader. Your suggestions from the perspective of someone new to algorithms made it more accessible to beginners.
+- Thank you to Tengbao, Qibao, and Feibao for coming up with a name that brings back the memory of writing that first line of code: “Hello World!”
+- Thank you to Xiaoquan for your professional advice on intellectual property, which played an important part in shaping this open-source book.
+- Thank you to Su Tong for designing the beautiful cover and logo and patiently revising them through all my exacting requests.
+- Thank you to @squidfunk for the typesetting advice and for developing the open-source documentation theme [Material-for-MkDocs](https://github.com/squidfunk/mkdocs-material).
 
-During the writing process, I read many textbooks and articles on data structures and algorithms. These works served as excellent models for this book and helped ensure the accuracy and quality of its content. I would like to thank all the teachers and predecessors for their outstanding contributions!
+While writing, I read many textbooks and articles on data structures and algorithms. They gave me excellent examples to follow and helped ensure the accuracy and quality of this book. I'm grateful to all the teachers and authors whose work paved the way.
 
-This book advocates a hands-on approach to learning, and in this respect I was deeply inspired by [Dive into Deep Learning](https://github.com/d2l-ai/d2l-zh). I highly recommend this excellent work to all readers.
+This book encourages learning by thinking and doing. A major inspiration was [Dive into Deep Learning](https://github.com/d2l-ai/d2l-zh), a book I wholeheartedly recommend.
 
-**Heartfelt thanks to my parents. It is your support and encouragement that gave me the opportunity to pursue this enjoyable project**.
+**My heartfelt thanks to my parents. Your constant support and encouragement gave me the opportunity to do something I find so rewarding**.

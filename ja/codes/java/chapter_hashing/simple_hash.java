@@ -34,32 +34,33 @@ public class simple_hash {
         for (char c : key.toCharArray()) {
             hash ^= (int) c;
         }
-        return hash & MODULUS;
+        return hash % MODULUS;
     }
 
     /* 回転ハッシュ */
     static int rotHash(String key) {
-        long hash = 0;
+        int hash = 0;
         final int MODULUS = 1000000007;
         for (char c : key.toCharArray()) {
-            hash = ((hash << 4) ^ (hash >> 28) ^ (int) c) % MODULUS;
+            hash = Integer.rotateLeft(hash, 4);
+            hash = Integer.remainderUnsigned(hash ^ c, MODULUS);
         }
-        return (int) hash;
+        return hash;
     }
 
     public static void main(String[] args) {
-        String key = "Hello アルゴリズム";
+        String key = "Hello Algo";
 
         int hash = addHash(key);
-        System.out.println("加算ハッシュ値は " + hash);
+        System.out.println("加算ハッシュの値は " + hash);
 
         hash = mulHash(key);
-        System.out.println("乗算ハッシュ値は " + hash);
+        System.out.println("乗算ハッシュの値は " + hash);
 
         hash = xorHash(key);
-        System.out.println("XOR ハッシュ値は " + hash);
+        System.out.println("XOR ハッシュの値は " + hash);
 
         hash = rotHash(key);
-        System.out.println("回転ハッシュ値は " + hash);
+        System.out.println("回転ハッシュの値は " + hash);
     }
 }

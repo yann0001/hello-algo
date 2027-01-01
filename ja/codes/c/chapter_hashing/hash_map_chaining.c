@@ -8,28 +8,28 @@
 #include <stdlib.h>
 #include <string.h>
 
-// val の最大長を 100 と仮定する
+// val の最大長を 100 とする
 #define MAX_SIZE 100
 
-/* キーと値の組 */
+/* キーと値のペア */
 typedef struct {
     int key;
-    char val[MAX_SIZE];
+    char val[MAX_SIZE + 1];
 } Pair;
 
-/* 連結リストノード */
+/* 連結リストのノード */
 typedef struct Node {
     Pair *pair;
     struct Node *next;
 } Node;
 
-/* チェイン法ハッシュテーブル */
+/* チェイン法によるハッシュ表 */
 typedef struct {
-    int size;         // キーと値のペア数
-    int capacity;     // ハッシュテーブル容量
-    double loadThres; // リサイズを発動する負荷率のしきい値
-    int extendRatio;  // 拡張倍率
-    Node **buckets;   // バケット配列
+    int size;         // キーと値のペアの数
+    int capacity;     // ハッシュ表の容量
+    double loadThres; // 表を拡張する負荷率のしきい値
+    int extendRatio;  // 容量の拡張倍率
+    Node **buckets;   // バケットの配列
 } HashMapChaining;
 
 /* コンストラクタ */
@@ -71,10 +71,10 @@ double loadFactor(HashMapChaining *hashMap) {
     return (double)hashMap->size / (double)hashMap->capacity;
 }
 
-/* 検索操作 */
+/* 検索 */
 char *get(HashMapChaining *hashMap, int key) {
     int index = hashFunc(hashMap, key);
-    // バケットを走査し、key が見つかれば対応する val を返す
+    // バケットを走査し、key が見つかったら対応する val を返す
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
@@ -82,25 +82,25 @@ char *get(HashMapChaining *hashMap, int key) {
         }
         cur = cur->next;
     }
-    return ""; // key が見つからない場合は空文字列を返す
+    return ""; // key が見つからなければ空文字列を返す
 }
 
-/* 追加操作 */
+/* 追加 */
 void put(HashMapChaining *hashMap, int key, const char *val);
 
-/* ハッシュテーブルを拡張 */
+/* ハッシュ表を拡張する */
 void extend(HashMapChaining *hashMap) {
-    // 元のハッシュテーブルを一時保存
+    // 元のハッシュ表を一時保存する
     int oldCapacity = hashMap->capacity;
     Node **oldBuckets = hashMap->buckets;
-    // リサイズ後の新しいハッシュテーブルを初期化
+    // 拡張後の新しいハッシュ表を初期化する
     hashMap->capacity *= hashMap->extendRatio;
     hashMap->buckets = (Node **)malloc(hashMap->capacity * sizeof(Node *));
     for (int i = 0; i < hashMap->capacity; i++) {
         hashMap->buckets[i] = NULL;
     }
     hashMap->size = 0;
-    // キーと値のペアを元のハッシュテーブルから新しいハッシュテーブルへ移す
+    // 元のハッシュ表から新しい表にペアを移す
     for (int i = 0; i < oldCapacity; i++) {
         Node *cur = oldBuckets[i];
         while (cur) {
@@ -116,26 +116,28 @@ void extend(HashMapChaining *hashMap) {
     free(oldBuckets);
 }
 
-/* 追加操作 */
+/* 追加 */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // 負荷率がしきい値を超えたら、リサイズを実行
+    // 拡張や更新で元の値が無効になる前に、val を文字配列にコピーする
+    Pair pair = {key, ""};
+    snprintf(pair.val, sizeof(pair.val), "%s", val);
+    // 負荷率がしきい値を超えたら表を拡張する
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
     }
     int index = hashFunc(hashMap, key);
-    // バケットを走査し、指定した key が見つかれば対応する val を更新して返す
+    // バケットを走査し、指定の key が見つかったら対応する val を更新して処理を終える
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // 指定した `key` に遭遇したら、対応する `val` を更新して返す
+            *cur->pair = pair; // 指定の key が見つかったら対応する val を更新して処理を終える
             return;
         }
         cur = cur->next;
     }
-    // 該当する `key` がなければ、キーと値のペアを連結リストの先頭に追加する
+    // key がなければ連結リストの先頭にペアを追加する
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
-    newPair->key = key;
-    strcpy(newPair->val, val);
+    *newPair = pair;
     Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->pair = newPair;
     newNode->next = hashMap->buckets[index];
@@ -143,14 +145,14 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     hashMap->size++;
 }
 
-/* 削除操作 */
+/* 削除 */
 void removeItem(HashMapChaining *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     Node *cur = hashMap->buckets[index];
     Node *pre = NULL;
     while (cur) {
         if (cur->pair->key == key) {
-            // そこからキーと値の組を削除する
+            // 該当するペアを削除する
             if (pre) {
                 pre->next = cur->next;
             } else {
@@ -167,7 +169,7 @@ void removeItem(HashMapChaining *hashMap, int key) {
     }
 }
 
-/* ハッシュテーブルを出力 */
+/* ハッシュ表を表示する */
 void print(HashMapChaining *hashMap) {
     for (int i = 0; i < hashMap->capacity; i++) {
         Node *cur = hashMap->buckets[i];
@@ -180,33 +182,33 @@ void print(HashMapChaining *hashMap) {
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    /* ハッシュテーブルを初期化 */
+    /* ハッシュ表を初期化する */
     HashMapChaining *hashMap = newHashMapChaining();
 
-    /* 追加操作 */
-    // ハッシュテーブルにキーと値のペア (key, value) を追加
-    put(hashMap, 12836, "シャオハー");
-    put(hashMap, 15937, "シャオルオ");
-    put(hashMap, 16750, "シャオスワン");
-    put(hashMap, 13276, "シャオファー");
-    put(hashMap, 10583, "シャオヤー");
-    printf("\n追加完了後、ハッシュテーブルは\nKey -> Value\n");
+    /* 追加 */
+    // ハッシュ表にペア (key, value) を追加する
+    put(hashMap, 12836, "小哈");
+    put(hashMap, 15937, "小啰");
+    put(hashMap, 16750, "小算");
+    put(hashMap, 13276, "小法");
+    put(hashMap, 10583, "小鸭");
+    printf("\n追加後のハッシュ表\nKey -> Value\n");
     print(hashMap);
 
-    /* 検索操作 */
-    // キー key をハッシュテーブルに渡し、値 value を取得
+    /* 検索 */
+    // ハッシュ表でキー key に対応する値 value を取得する
     char *name = get(hashMap, 13276);
-    printf("\n学籍番号 13276 を入力すると、名前 %s が見つかりました\n", name);
+    printf("\n学籍番号 13276 に対応する名前は %s\n", name);
 
-    /* 削除操作 */
-    // ハッシュテーブルからキーと値のペア (key, value) を削除
+    /* 削除 */
+    // ハッシュ表からペア (key, value) を削除する
     removeItem(hashMap, 12836);
-    printf("\n学籍番号 12836 を削除した後、ハッシュテーブルは\nKey -> Value\n");
+    printf("\n学籍番号 12836 を削除した後のハッシュ表\nKey -> Value\n");
     print(hashMap);
 
-    /* ハッシュテーブルの領域を解放する */
+    /* ハッシュ表のメモリを解放する */
     delHashMapChaining(hashMap);
 
     return 0;

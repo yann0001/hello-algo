@@ -18,7 +18,7 @@
 extern "C" {
 #endif
 
-/* 列印陣列 */
+/* 印出陣列 */
 void printArray(int arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -31,7 +31,7 @@ void printArray(int arr[], int size) {
     printf("%d]\n", arr[size - 1]);
 }
 
-/* 列印陣列 */
+/* 印出陣列 */
 void printArrayFloat(float arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -44,7 +44,7 @@ void printArrayFloat(float arr[], int size) {
     printf("%.2f]\n", arr[size - 1]);
 }
 
-/* 列印鏈結串列 */
+/* 印出鏈結串列 */
 void printLinkedList(ListNode *node) {
     if (node == NULL) {
         return;
@@ -58,16 +58,8 @@ void printLinkedList(ListNode *node) {
 
 typedef struct Trunk {
     struct Trunk *prev;
-    char *str;
+    const char *str;
 } Trunk;
-
-Trunk *newTrunk(Trunk *prev, char *str) {
-    Trunk *trunk = (Trunk *)malloc(sizeof(Trunk));
-    trunk->prev = prev;
-    trunk->str = (char *)malloc(sizeof(char) * 10);
-    strcpy(trunk->str, str);
-    return trunk;
-}
 
 void showTrunks(Trunk *trunk) {
     if (trunk == NULL) {
@@ -78,50 +70,51 @@ void showTrunks(Trunk *trunk) {
 }
 
 /**
- * 列印二元樹
- * This tree printer is borrowed from TECHIE DELIGHT
+ * 印出二元樹
+ * 這段印出樹狀結構的程式碼取自 TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
 void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     if (node == NULL) {
         return;
     }
-    char *prev_str = "    ";
-    Trunk *trunk = newTrunk(prev, prev_str);
-    printTreeHelper(node->right, trunk, true);
+    const char *prev_str = "    ";
+    Trunk trunk = {prev, prev_str};
+    printTreeHelper(node->right, &trunk, true);
     if (prev == NULL) {
-        trunk->str = "———";
+        trunk.str = "———";
     } else if (isRight) {
-        trunk->str = "/———";
+        trunk.str = "/———";
         prev_str = "   |";
     } else {
-        trunk->str = "\\———";
+        trunk.str = "\\———";
         prev->str = prev_str;
     }
-    showTrunks(trunk);
+    showTrunks(&trunk);
     printf("%d\n", node->val);
 
     if (prev != NULL) {
         prev->str = prev_str;
     }
-    trunk->str = "   |";
+    trunk.str = "   |";
 
-    printTreeHelper(node->left, trunk, false);
+    printTreeHelper(node->left, &trunk, false);
 }
 
-/* 列印二元樹 */
+/* 印出二元樹 */
 void printTree(TreeNode *root) {
     printTreeHelper(root, NULL, false);
 }
 
-/* 列印堆積 */
+/* 印出堆積 */
 void printHeap(int arr[], int size) {
     TreeNode *root;
-    printf("堆積的陣列表示：");
+    printf("堆積的陣列表示法：");
     printArray(arr, size);
-    printf("堆積的樹狀表示：\n");
+    printf("堆積的樹狀表示法：\n");
     root = arrayToTree(arr, size);
     printTree(root);
+    freeMemoryTree(root);
 }
 
 #ifdef __cplusplus

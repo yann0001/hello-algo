@@ -6,69 +6,90 @@
 
 #include "../utils/common.h"
 
+/* Board size limit and list of solutions */
 #define MAX_SIZE 100
 
-/* Backtracking algorithm: N queens */
-void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE], char ***res, int *resSize, bool cols[MAX_SIZE],
-               bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
-    // When all rows are placed, record the solution
+typedef struct {
+    char ***boards;
+    size_t size;
+    size_t capacity;
+} Solutions;
+
+/* Backtracking: n-queens */
+void backtrack(int row, int n, char state[MAX_SIZE][MAX_SIZE + 1], Solutions *res,
+               bool cols[MAX_SIZE], bool diags1[2 * MAX_SIZE - 1], bool diags2[2 * MAX_SIZE - 1]) {
+    // Record the solution once every row has a queen
     if (row == n) {
-        res[*resSize] = (char **)malloc(sizeof(char *) * n);
-        for (int i = 0; i < n; ++i) {
-            res[*resSize][i] = (char *)malloc(sizeof(char) * (n + 1));
-            strcpy(res[*resSize][i], state[i]);
+        // Double the capacity when the result array is full
+        if (res->size == res->capacity) {
+            res->capacity = res->capacity == 0 ? 4 : res->capacity * 2;
+            res->boards = realloc(res->boards, res->capacity * sizeof(char **));
+            if (res->boards == NULL)
+                exit(EXIT_FAILURE);
         }
-        (*resSize)++;
+        char **board = malloc(n * sizeof(char *));
+        if (board == NULL)
+            exit(EXIT_FAILURE);
+        for (int i = 0; i < n; ++i) {
+            board[i] = malloc(n + 1);
+            if (board[i] == NULL)
+                exit(EXIT_FAILURE);
+            strcpy(board[i], state[i]);
+        }
+        res->boards[res->size++] = board;
         return;
     }
-    // Traverse all columns
+    // Try each column
     for (int col = 0; col < n; col++) {
-        // Calculate the main diagonal and anti-diagonal corresponding to this cell
+        // Find the two diagonals through this square
         int diag1 = row - col + n - 1;
         int diag2 = row + col;
-        // Pruning: do not allow queens to exist in the column, main diagonal, and anti-diagonal of this cell
+        // Prune if the column or either diagonal already has a queen
         if (!cols[col] && !diags1[diag1] && !diags2[diag2]) {
-            // Attempt: place the queen in this cell
+            // Try placing a queen on this square
             state[row][col] = 'Q';
             cols[col] = diags1[diag1] = diags2[diag2] = true;
-            // Place the next row
-            backtrack(row + 1, n, state, res, resSize, cols, diags1, diags2);
-            // Backtrack: restore this cell to an empty cell
+            // Place a queen in the next row
+            backtrack(row + 1, n, state, res, cols, diags1, diags2);
+            // Backtrack: clear this square
             state[row][col] = '#';
             cols[col] = diags1[diag1] = diags2[diag2] = false;
         }
     }
 }
 
-/* Solve N queens */
-char ***nQueens(int n, int *returnSize) {
-    char state[MAX_SIZE][MAX_SIZE];
-    // Initialize an n*n chessboard, where 'Q' represents a queen and '#' represents an empty cell
+/* Solve the n-queens problem */
+char ***nQueens(int n, size_t *returnSize) {
+    *returnSize = 0;
+    if (n < 1 || n > MAX_SIZE)
+        return NULL;
+    char state[MAX_SIZE][MAX_SIZE + 1];
+    // Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
             state[i][j] = '#';
         }
         state[i][n] = '\0';
     }
-    bool cols[MAX_SIZE] = {false};           // Record whether there is a queen in the column
-    bool diags1[2 * MAX_SIZE - 1] = {false}; // Record whether there is a queen on the main diagonal
-    bool diags2[2 * MAX_SIZE - 1] = {false}; // Record whether there is a queen on the anti-diagonal
+    bool cols[MAX_SIZE] = {false};           // Track occupied columns
+    bool diags1[2 * MAX_SIZE - 1] = {false}; // Track occupied main diagonals
+    bool diags2[2 * MAX_SIZE - 1] = {false}; // Track occupied secondary diagonals
 
-    char ***res = (char ***)malloc(sizeof(char **) * MAX_SIZE);
-    *returnSize = 0;
-    backtrack(0, n, state, res, returnSize, cols, diags1, diags2);
-    return res;
+    Solutions res = {0};
+    backtrack(0, n, state, &res, cols, diags1, diags2);
+    *returnSize = res.size;
+    return res.boards;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
     int n = 4;
-    int returnSize;
+    size_t returnSize;
     char ***res = nQueens(n, &returnSize);
 
-    printf("Input board size is %d\n", n);
-    printf("Total queen placement solutions: %d\n", returnSize);
-    for (int i = 0; i < returnSize; ++i) {
+    printf("Board side length: %d\n", n);
+    printf("Number of queen arrangements: %zu\n", returnSize);
+    for (size_t i = 0; i < returnSize; ++i) {
         for (int j = 0; j < n; ++j) {
             printf("[");
             for (int k = 0; res[i][j][k] != '\0'; ++k) {
@@ -82,8 +103,8 @@ int main() {
         printf("---------------------\n");
     }
 
-    // Free memory
-    for (int i = 0; i < returnSize; ++i) {
+    // Free the memory
+    for (size_t i = 0; i < returnSize; ++i) {
         for (int j = 0; j < n; ++j) {
             free(res[i][j]);
         }

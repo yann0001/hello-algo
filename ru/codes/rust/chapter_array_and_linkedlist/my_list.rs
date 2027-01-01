@@ -9,10 +9,10 @@ use hello_algo_rust::include::print_util;
 /* Класс списка */
 #[allow(dead_code)]
 struct MyList {
-    arr: Vec<i32>,       // Массив (для хранения элементов списка)
-    capacity: usize,     // Вместимость списка
-    size: usize,         // Длина списка (текущее число элементов)
-    extend_ratio: usize, // Коэффициент увеличения списка при каждом расширении
+    arr: Vec<i32>,       // Массив для хранения элементов списка
+    capacity: usize,     // Ёмкость списка
+    size: usize,         // Длина списка (текущее количество элементов)
+    extend_ratio: usize, // Коэффициент увеличения ёмкости списка
 }
 
 #[allow(unused, unused_comparisons)]
@@ -28,90 +28,90 @@ impl MyList {
         }
     }
 
-    /* Получить длину списка (текущее число элементов) */
+    /* Получить длину списка (текущее количество элементов)*/
     pub fn size(&self) -> usize {
         return self.size;
     }
 
-    /* Получить вместимость списка */
+    /* Получить ёмкость списка */
     pub fn capacity(&self) -> usize {
         return self.capacity;
     }
 
     /* Доступ к элементу */
     pub fn get(&self, index: usize) -> i32 {
-        // Если индекс выходит за границы, выбрасывается исключение; далее аналогично
+        // При выходе индекса за границы выбросить исключение. То же правило действует ниже
         if index >= self.size {
-            panic!("индекс выходит за границы")
+            panic!("Индекс за пределами списка")
         };
         return self.arr[index];
     }
 
-    /* Обновление элемента */
+    /* Изменение элемента */
     pub fn set(&mut self, index: usize, num: i32) {
         if index >= self.size {
-            panic!("индекс выходит за границы")
+            panic!("Индекс за пределами списка")
         };
         self.arr[index] = num;
     }
 
     /* Добавление элемента в конец */
     pub fn add(&mut self, num: i32) {
-        // При превышении вместимости по числу элементов запускается расширение
+        // Если для элементов не хватает места, увеличить ёмкость
         if self.size == self.capacity() {
             self.extend_capacity();
         }
         self.arr[self.size] = num;
-        // Обновить число элементов
+        // Обновить количество элементов
         self.size += 1;
     }
 
     /* Вставка элемента в середину */
     pub fn insert(&mut self, index: usize, num: i32) {
         if index >= self.size() {
-            panic!("индекс выходит за границы")
+            panic!("Индекс за пределами списка")
         };
-        // При превышении вместимости по числу элементов запускается расширение
+        // Если для элементов не хватает места, увеличить ёмкость
         if self.size == self.capacity() {
             self.extend_capacity();
         }
-        // Сдвинуть элемент с индексом index и все следующие элементы на одну позицию назад
+        // Сдвинуть все элементы начиная с index на одну позицию вправо
         for j in (index..self.size).rev() {
             self.arr[j + 1] = self.arr[j];
         }
         self.arr[index] = num;
-        // Обновить число элементов
+        // Обновить количество элементов
         self.size += 1;
     }
 
     /* Удаление элемента */
     pub fn remove(&mut self, index: usize) -> i32 {
         if index >= self.size() {
-            panic!("индекс выходит за границы")
+            panic!("Индекс за пределами списка")
         };
         let num = self.arr[index];
-        // Сдвинуть все элементы после индекса index на одну позицию вперед
+        // Сдвинуть все элементы после index на одну позицию влево
         for j in index..self.size - 1 {
             self.arr[j] = self.arr[j + 1];
         }
-        // Обновить число элементов
+        // Обновить количество элементов
         self.size -= 1;
-        // Вернуть удаленный элемент
+        // Вернуть удалённый элемент
         return num;
     }
 
-    /* Расширение списка */
+    /* Увеличение ёмкости списка */
     pub fn extend_capacity(&mut self) {
-        // Создать новый массив длиной в extend_ratio раз больше исходного и скопировать в него исходный массив
-        let new_capacity = self.capacity * self.extend_ratio;
+        // Если ёмкость равна 0, увеличить её до 1, иначе умножить на extend_ratio
+        let new_capacity = (self.capacity * self.extend_ratio).max(1);
         self.arr.resize(new_capacity, 0);
-        // Обновить вместимость списка
+        // Обновить ёмкость списка
         self.capacity = new_capacity;
     }
 
     /* Преобразовать список в массив */
     pub fn to_array(&self) -> Vec<i32> {
-        // Преобразовывать только элементы списка в пределах фактической длины
+        // Преобразовать только используемую часть списка
         let mut arr = Vec::new();
         for i in 0..self.size {
             arr.push(self.get(i));
@@ -120,7 +120,7 @@ impl MyList {
     }
 }
 
-/* Driver Code */
+/* Демонстрационный код */
 fn main() {
     /* Инициализация списка */
     let mut nums = MyList::new(10);
@@ -132,7 +132,7 @@ fn main() {
     nums.add(4);
     print!("Список nums = ");
     print_util::print_array(&nums.to_array());
-    print!(" , вместимость = {} , длина = {}", nums.capacity(), nums.size());
+    print!(" | ёмкость = {}, длина = {}", nums.capacity(), nums.size());
 
     /* Вставка элемента в середину */
     nums.insert(3, 6);
@@ -148,17 +148,17 @@ fn main() {
     let num = nums.get(1);
     println!("\nЭлемент по индексу 1: num = {num}");
 
-    /* Обновление элемента */
+    /* Изменение элемента */
     nums.set(1, 0);
-    print!("После обновления элемента по индексу 1 до 0 nums = ");
+    print!("После записи 0 по индексу 1 nums = ");
     print_util::print_array(&nums.to_array());
 
-    /* Проверка механизма расширения */
+    /* Проверка увеличения ёмкости */
     for i in 0..10 {
-        // При i = 5 длина списка превысит его вместимость, и в этот момент сработает механизм расширения
+        // При i = 5 длина списка превысит его ёмкость, поэтому потребуется увеличить ёмкость
         nums.add(i);
     }
-    print!("\nСписок nums после увеличения вместимости = ");
+    print!("\nПосле увеличения ёмкости список nums = ");
     print_util::print_array(&nums.to_array());
-    print!(" , вместимость = {} , длина = {}", nums.capacity(), nums.size());
+    print!(" | ёмкость = {}, длина = {}", nums.capacity(), nums.size());
 }

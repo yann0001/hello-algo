@@ -6,18 +6,18 @@
 
 #include "../utils/common.hpp"
 
-/* 最大容量：貪欲法 */
+/* 最大容量（貪欲法） */
 int maxCapacity(vector<int> &ht) {
-    // i, j を初期化し、それぞれ配列の両端に置く
+    // i と j を配列の両端に置く
     int i = 0, j = ht.size() - 1;
-    // 初期の最大容量は 0
+    // 最大容量の初期値は 0
     int res = 0;
-    // 2 枚の板が出会うまで貪欲選択を繰り返す
+    // 両方の板が同じ位置に来るまで貪欲選択を繰り返す
     while (i < j) {
         // 最大容量を更新する
         int cap = min(ht[i], ht[j]) * (j - i);
         res = max(res, cap);
-        // 短い方を内側へ動かす
+        // 低い板のポインタを内側へ動かす
         if (ht[i] < ht[j]) {
             i++;
         } else {
@@ -27,7 +27,7 @@ int maxCapacity(vector<int> &ht) {
     return res;
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
     vector<int> ht = {3, 8, 5, 2, 7, 7, 3, 4};
 

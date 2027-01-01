@@ -7,14 +7,14 @@
 use hello_algo_rust::include::{print_util, vec_to_tree, TreeNode};
 use std::{cell::RefCell, rc::Rc};
 
-/* 前順走査：例題 1 */
+/* 行きがけ順走査：例題 1 */
 fn pre_order(res: &mut Vec<Rc<RefCell<TreeNode>>>, root: Option<&Rc<RefCell<TreeNode>>>) {
     if root.is_none() {
         return;
     }
     if let Some(node) = root {
         if node.borrow().val == 7 {
-            // 解を記録
+            // 解を記録する
             res.push(node.clone());
         }
         pre_order(res, node.borrow().left.as_ref());
@@ -22,13 +22,13 @@ fn pre_order(res: &mut Vec<Rc<RefCell<TreeNode>>>, root: Option<&Rc<RefCell<Tree
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 pub fn main() {
     let root = vec_to_tree([1, 7, 3, 4, 5, 6, 7].map(|x| Some(x)).to_vec());
     println!("二分木を初期化");
     print_util::print_tree(root.as_ref().unwrap());
 
-    // 先行順走査
+    // 行きがけ順走査
     let mut res = Vec::new();
     pre_order(&mut res, root.as_ref());
 

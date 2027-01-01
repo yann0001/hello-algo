@@ -6,13 +6,13 @@
 
 #include "../utils/common.h"
 
-/* 連結リストベースのキュー */
+/* 連結リストを使ったキュー */
 typedef struct {
     ListNode *front, *rear;
     int queSize;
 } LinkedListQueue;
 
-/* コンストラクタ */
+/* 生成関数 */
 LinkedListQueue *newLinkedListQueue() {
     LinkedListQueue *queue = (LinkedListQueue *)malloc(sizeof(LinkedListQueue));
     queue->front = NULL;
@@ -21,9 +21,9 @@ LinkedListQueue *newLinkedListQueue() {
     return queue;
 }
 
-/* デストラクタ */
+/* 解放関数 */
 void delLinkedListQueue(LinkedListQueue *queue) {
-    // すべてのノードを解放
+    // すべてのノードを解放する
     while (queue->front != NULL) {
         ListNode *tmp = queue->front;
         queue->front = queue->front->next;
@@ -33,26 +33,26 @@ void delLinkedListQueue(LinkedListQueue *queue) {
     free(queue);
 }
 
-/* キューの長さを取得 */
+/* キューの要素数を取得する */
 int size(LinkedListQueue *queue) {
     return queue->queSize;
 }
 
-/* キューが空かどうかを判定 */
+/* キューが空かどうかを判定する */
 bool empty(LinkedListQueue *queue) {
     return (size(queue) == 0);
 }
 
-/* エンキュー */
+/* エンキューする */
 void push(LinkedListQueue *queue, int num) {
-    // 末尾ノードに node を追加
+    // node をリストの末尾に追加する
     ListNode *node = newListNode(num);
-    // キューが空なら、先頭・末尾ノードをともにそのノードに設定
+    // キューが空なら、先頭と末尾の両方がこのノードを指すようにする
     if (queue->front == NULL) {
         queue->front = node;
         queue->rear = node;
     }
-    // キューが空でなければ、そのノードを末尾ノードの後ろに追加
+    // キューが空でなければ、このノードを末尾ノードの後ろにつなぐ
     else {
         queue->rear->next = node;
         queue->rear = node;
@@ -60,13 +60,13 @@ void push(LinkedListQueue *queue, int num) {
     queue->queSize++;
 }
 
-/* キュー先頭の要素にアクセス */
+/* キューの先頭要素を参照する */
 int peek(LinkedListQueue *queue) {
     assert(size(queue) && queue->front);
     return queue->front->val;
 }
 
-/* デキュー */
+/* デキューする */
 int pop(LinkedListQueue *queue) {
     int num = peek(queue);
     ListNode *tmp = queue->front;
@@ -76,10 +76,10 @@ int pop(LinkedListQueue *queue) {
     return num;
 }
 
-/* キューを出力する */
+/* キューを表示する */
 void printLinkedListQueue(LinkedListQueue *queue) {
     int *arr = malloc(sizeof(int) * queue->queSize);
-    // 連結リスト内のデータを配列にコピー
+    // 連結リストのデータを配列にコピーする
     int i;
     ListNode *node;
     for (i = 0, node = queue->front; i < queue->queSize; i++) {
@@ -90,12 +90,12 @@ void printLinkedListQueue(LinkedListQueue *queue) {
     free(arr);
 }
 
-/* Driver Code */
+/* 実行例 */
 int main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     LinkedListQueue *queue = newLinkedListQueue();
 
-    /* 要素をエンキュー */
+    /* 要素をキューに追加する */
     push(queue, 1);
     push(queue, 3);
     push(queue, 2);
@@ -104,22 +104,22 @@ int main() {
     printf("キュー queue = ");
     printLinkedListQueue(queue);
 
-    /* キュー先頭の要素にアクセス */
+    /* キューの先頭要素を参照する */
     int peekNum = peek(queue);
     printf("先頭要素 peek = %d\r\n", peekNum);
 
-    /* 要素をデキュー */
+    /* キューから要素を取り出す */
     peekNum = pop(queue);
-    printf("デキューした要素 pop = %d ，デキュー後 queue = ", peekNum);
+    printf("デキューした要素 pop = %d 、デキュー後の queue = ", peekNum);
     printLinkedListQueue(queue);
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     int queueSize = size(queue);
-    printf("キューの長さ size = %d\r\n", queueSize);
+    printf("キューの要素数 size = %d\r\n", queueSize);
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     bool isEmpty = empty(queue);
-    printf("キューが空かどうか = %s\r\n", isEmpty ? "true" : "false");
+    printf("キューは空か = %s\r\n", isEmpty ? "true" : "false");
 
     // メモリを解放する
     delLinkedListQueue(queue);

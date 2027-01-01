@@ -11,15 +11,15 @@
 extern "C" {
 #endif
 
-/* Define vector type */
+/* Define the vector type */
 typedef struct vector {
-    int size;     // Current vector size
-    int capacity; // Current vector capacity
-    int depth;    // Current vector depth
-    void **data;  // Pointer array to data
+    int size;     // Current size of the vector
+    int capacity; // Current capacity of the vector
+    int depth;    // Nesting depth of the vector
+    void **data;  // Array of pointers to the data
 } vector;
 
-/* Construct vector */
+/* Create a vector */
 vector *newVector() {
     vector *v = malloc(sizeof(vector));
     v->size = 0;
@@ -29,7 +29,7 @@ vector *newVector() {
     return v;
 }
 
-/* Construct vector with specified size and default value */
+/* Create a vector with the given size and default element value */
 vector *_newVector(int size, void *elem, int elemSize) {
     vector *v = malloc(sizeof(vector));
     v->size = size;
@@ -44,37 +44,47 @@ vector *_newVector(int size, void *elem, int elemSize) {
     return v;
 }
 
-/* Destruct vector */
-void delVector(vector *v) {
-    if (v) {
-        if (v->depth == 0) {
-            return;
-        } else if (v->depth == 1) {
-            for (int i = 0; i < v->size; i++) {
-                free(v->data[i]);
-            }
-            free(v);
+void delVector(vector *v);
+
+/* Clear the vector */
+void vectorClear(vector *v) {
+    for (int i = 0; i < v->size; i++) {
+        if (v->depth > 1) {
+            delVector(v->data[i]);
         } else {
-            for (int i = 0; i < v->size; i++) {
-                delVector(v->data[i]);
-            }
-            v->depth--;
+            free(v->data[i]);
         }
     }
+    v->size = 0;
+    v->depth = 1;
 }
 
-/* Add element (by copy) to vector tail */
+/* Destroy the vector */
+void delVector(vector *v) {
+    if (v == NULL)
+        return;
+    vectorClear(v);
+    free(v->data);
+    free(v);
+}
+
+/* Increase the capacity of the vector */
+void vectorExpand(vector *v) {
+    v->capacity = v->capacity == 0 ? 4 : v->capacity * 2;
+    v->data = realloc(v->data, v->capacity * sizeof(void *));
+}
+
+/*  Append a copy of the element to the vector */
 void vectorPushback(vector *v, void *elem, int elemSize) {
     if (v->size == v->capacity) {
-        v->capacity *= 2;
-        v->data = realloc(v->data, v->capacity * sizeof(void *));
+        vectorExpand(v);
     }
     void *tmp = malloc(sizeof(char) * elemSize);
     memcpy(tmp, elem, elemSize);
     v->data[v->size++] = tmp;
 }
 
-/* Pop element from vector tail */
+/* Pop the last element from the vector */
 void vectorPopback(vector *v) {
     if (v->size != 0) {
         free(v->data[v->size - 1]);
@@ -82,32 +92,23 @@ void vectorPopback(vector *v) {
     }
 }
 
-/* Clear vector */
-void vectorClear(vector *v) {
-    delVector(v);
-    v->size = 0;
-    v->capacity = 4;
-    v->depth = 1;
-    v->data = malloc(v->capacity * sizeof(void *));
-}
-
-/* Get vector size */
+/* Get the size of the vector */
 int vectorSize(vector *v) {
     return v->size;
 }
 
-/* Get vector tail element */
+/* Get the last element of the vector */
 void *vectorBack(vector *v) {
     int n = v->size;
     return n > 0 ? v->data[n - 1] : NULL;
 }
 
-/* Get vector head element */
+/* Get the first element of the vector */
 void *vectorFront(vector *v) {
     return v->size > 0 ? v->data[0] : NULL;
 }
 
-/* Get vector element at index pos */
+/* Get the element at index pos in the vector */
 void *vectorAt(vector *v, int pos) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorAt: out of range\n");
@@ -116,7 +117,7 @@ void *vectorAt(vector *v, int pos) {
     return v->data[pos];
 }
 
-/* Set vector element at index pos */
+/* Set the element at index pos in the vector */
 void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorSet: out of range\n");
@@ -128,19 +129,13 @@ void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     v->data[pos] = tmp;
 }
 
-/* Expand vector capacity */
-void vectorExpand(vector *v) {
-    v->capacity *= 2;
-    v->data = realloc(v->data, v->capacity * sizeof(void *));
-}
-
-/* Shrink vector capacity */
+/* Reduce the capacity of the vector */
 void vectorShrink(vector *v) {
     v->capacity /= 2;
     v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
-/* Insert element at vector index pos */
+/* Insert an element at index pos in the vector */
 void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     if (v->size == v->capacity) {
         vectorExpand(v);
@@ -154,7 +149,7 @@ void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     v->size++;
 }
 
-/* Delete element at vector index pos */
+/* Remove the element at index pos from the vector */
 void vectorErase(vector *v, int pos) {
     if (v->size != 0) {
         free(v->data[pos]);
@@ -165,24 +160,24 @@ void vectorErase(vector *v, int pos) {
     }
 }
 
-/* Swap vector elements */
+/* Swap two elements in the vector */
 void vectorSwap(vector *v, int i, int j) {
     void *tmp = v->data[i];
     v->data[i] = v->data[j];
     v->data[j] = tmp;
 }
 
-/* Is vector empty */
+/* Check whether the vector is empty */
 bool vectorEmpty(vector *v) {
     return v->size == 0;
 }
 
-/* Is vector full */
+/* Check whether the vector is full */
 bool vectorFull(vector *v) {
     return v->size == v->capacity;
 }
 
-/* Are vectors equal */
+/* Check whether two vectors are equal */
 bool vectorEqual(vector *v1, vector *v2) {
     if (v1->size != v2->size) {
         printf("size not equal\n");
@@ -199,13 +194,13 @@ bool vectorEqual(vector *v1, vector *v2) {
     return true;
 }
 
-/* Sort vector internally */
+/* Sort the elements of the vector */
 void vectorSort(vector *v, int (*cmp)(const void *, const void *)) {
     qsort(v->data, v->size, sizeof(void *), cmp);
 }
 
-/* Print function, need to pass a function to print variables */
-/* Currently only supports printing vector with depth 1 */
+/* Pass in a function that prints an individual element */
+/* This function currently prints only vectors of depth 1 */
 void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
     if (v) {
         if (v->depth == 0) {
@@ -230,12 +225,11 @@ void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
             for (int i = 0; i < v->size; i++) {
                 printVector(v->data[i], printFunc);
             }
-            v->depth--;
         }
     }
 }
 
-/* Currently only supports printing vector with depth 2 */
+/* This function currently prints only vectors of depth 2 */
 void printVectorMatrix(vector *vv, void (*printFunc)(vector *v, void *p)) {
     printf("[\n");
     for (int i = 0; i < vv->size; i++) {

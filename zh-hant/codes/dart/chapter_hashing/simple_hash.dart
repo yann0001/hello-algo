@@ -31,7 +31,7 @@ int xorHash(String key) {
   for (int i = 0; i < key.length; i++) {
     hash ^= key.codeUnitAt(i);
   }
-  return hash & MODULUS;
+  return hash % MODULUS;
 }
 
 /* 旋轉雜湊 */
@@ -39,14 +39,15 @@ int rotHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
   for (int i = 0; i < key.length; i++) {
-    hash = ((hash << 4) ^ (hash >> 28) ^ key.codeUnitAt(i)) % MODULUS;
+    hash = ((hash << 4) | (hash >> 28)) & 0xFFFFFFFF;
+    hash = (hash ^ key.codeUnitAt(i)) % MODULUS;
   }
   return hash;
 }
 
-/* Dirver Code */
+/* 主程式 */
 void main() {
-  String key = "Hello 演算法";
+  String key = "Hello Algo";
 
   int hash = addHash(key);
   print("加法雜湊值為 $hash");

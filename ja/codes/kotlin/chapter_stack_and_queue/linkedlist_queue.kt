@@ -6,33 +6,33 @@
 
 package chapter_stack_and_queue
 
-/* 連結リストベースのキュー */
+/* 連結リストを使ったキュー */
 class LinkedListQueue(
-    // 先頭ノード front、末尾ノード rear
+    // front は先頭ノード、rear は末尾ノードを指す
     private var front: ListNode? = null,
     private var rear: ListNode? = null,
     private var queSize: Int = 0
 ) {
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     fun size(): Int {
         return queSize
     }
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* エンキュー */
+    /* エンキューする */
     fun push(num: Int) {
-        // 末尾ノードの後ろに num を追加
+        // 値が num のノードを末尾ノードの後ろに追加する
         val node = ListNode(num)
-        // キューが空なら、先頭・末尾ノードをともにそのノードに設定
+        // キューが空なら、先頭と末尾の両方がこのノードを指すようにする
         if (front == null) {
             front = node
             rear = node
-            // キューが空でなければ、そのノードを末尾ノードの後ろに追加
+            // キューが空でなければ、このノードを末尾ノードの後ろにつなぐ
         } else {
             rear?.next = node
             rear = node
@@ -40,22 +40,22 @@ class LinkedListQueue(
         queSize++
     }
 
-    /* デキュー */
+    /* デキューする */
     fun pop(): Int {
         val num = peek()
-        // 先頭ノードを削除
+        // 先頭ノードを削除する
         front = front?.next
         queSize--
         return num
     }
 
-    /* キュー先頭の要素にアクセス */
+    /* キューの先頭要素を参照する */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* 連結リストを Array に変換して返す */
+    /* 連結リストを配列に変換して返す */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -67,12 +67,12 @@ class LinkedListQueue(
     }
 }
 
-/* Driver Code */
+/* 実行例 */
 fun main() {
-    /* キューを初期化 */
+    /* キューを初期化する */
     val queue = LinkedListQueue()
 
-    /* 要素をエンキュー */
+    /* 要素をキューに追加する */
     queue.push(1)
     queue.push(3)
     queue.push(2)
@@ -80,19 +80,19 @@ fun main() {
     queue.push(4)
     println("キュー queue = ${queue.toArray().contentToString()}")
 
-    /* キュー先頭の要素にアクセス */
+    /* キューの先頭要素を参照する */
     val peek = queue.peek()
     println("先頭要素 peek = $peek")
 
-    /* 要素をデキュー */
+    /* キューから要素を取り出す */
     val pop = queue.pop()
-    println("デキューした要素 pop = $pop、デキュー後 queue = ${queue.toArray().contentToString()}")
+    println("デキューした要素 pop = $pop、デキュー後の queue = ${queue.toArray().contentToString()}")
 
-    /* キューの長さを取得 */
+    /* キューの要素数を取得する */
     val size = queue.size()
-    println("キューの長さ size = $size")
+    println("キューの要素数 size = $size")
 
-    /* キューが空かどうかを判定 */
+    /* キューが空かどうかを判定する */
     val isEmpty = queue.isEmpty()
-    println("キューが空かどうか = $isEmpty")
+    println("キューは空か = $isEmpty")
 }

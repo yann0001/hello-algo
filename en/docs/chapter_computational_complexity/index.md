@@ -1,9 +1,9 @@
-# Complexity Analysis
+# Complexity analysis
 
 ![Complexity analysis](../assets/covers/chapter_complexity_analysis.jpg)
 
 !!! abstract
 
-    Complexity analysis is like a space-time guide in the vast universe of algorithms.
-
-    It leads us to explore deeply within the two dimensions of time and space, seeking more elegant solutions.
+    Feel the passage of time and measure the expanse of space.
+    
+    Complexity analysis finds elegant solutions where time and space intertwine.
